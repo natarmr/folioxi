@@ -65,3 +65,55 @@ Running log: decision, why, alternatives rejected. Update in place; newest at bo
   AMCs; naive state tracking produced 0 equity rows for Nippon and PPFAS. Negative
   derivative subtotals must also be excluded before overlap.
 - **Rejected:** row-range hardcoding (breaks monthly), name-only filtering.
+
+## 2026-11-22 — Contract v1.0 locked before parallel tracks
+- **Why:** two agents work in parallel and must share one shape for fund, plan, holdings,
+  TER, NAV and alias data; any ambiguity becomes two incompatible implementations.
+- **Rejected:** letting each track define its own loader, starting both tracks before a
+  frozen schema.
+
+## 2026-11-22 — Ranking source: AMFI Average AUM; HDFC bulk fetch approved
+- **Why:** user decision recorded verbatim; AUM is required to rank the top 100–150 and
+  HDFC's one-file-per-scheme layout is the only way to cover its 92 equity schemes.
+- **Rejected:** NAV/AUM proxies, limiting the universe to the 5 HDFC files already held.
+- **Deferred:** NSDL/CDSL code mapping (v1 is CAMS/KFintech CAS only).
+
+## 2026-11-22 — Foreign holdings included and flagged; overlap = Σmin(weight)
+- **Why:** user decision. Non-INE ISINs stay in `holdings` with `is_foreign=True` and
+  `instrument_type='foreign'`. Overlap is the smoke-test metric, computed on `weight_pct`.
+- **Rejected:** dropping foreign stocks, Jaccard-style overlap.
+
+## 2026-11-22 — Fee drag uses Total TER of the held plan
+- **Why:** user decision, consistent with EDA (components sum exactly to total; regular
+  median 2.15% vs direct 1.01%). BER alone understates cost.
+- **Rejected:** base TER, a single blended rate.
+
+## 2026-11-22 — Benchmark: HDFC Nifty 50 Index Fund Direct Growth (AMFI 119063)
+- **Why:** concrete, in one of the five target AMCs, direct/growth so it represents the
+  lowest-cost passive reference for RET (XIRR on identical cash flows).
+- **Rejected:** the Nifty 50 TRI index itself (not investable, no NAV series in NAVAll),
+  an index fund from an AMC outside the existing data set.
+
+## 2026-11-22 — Weights stored as `weight_pct` (0–100), residual in `fund_master`
+- **Why:** disclosures publish %-to-NAV; storing that number directly avoids a unit
+  conversion error at the source. Cash/debt/derivatives are excluded from `holdings`, so
+  `residual_pct = 100 - Σweight_pct` keeps the weights interpretable.
+- **Rejected:** storing fractions (EDA internal unit) in the shared contract, inventing a
+  synthetic "cash" stock row.
+
+## 2026-11-22 — Contract access layer uses pydantic + Parquet, not pandera
+- **Why:** row-level models give exact nullability/enum checks with a tiny dependency;
+  pyarrow handles Parquet. Fixtures are the default `DATA_ROOT`.
+- **Rejected:** pandera (heavier, version-sensitive), each track writing its own reader.
+
+## 2026-11-22 — Preserved pre-existing track work before creating clean worktrees
+- **Context:** two worktrees already existed with the requested branch names, uncommitted
+  parser/engine work, and a different, earlier contract implementation.
+- **Decision:** renamed their branches to `backup/track-a-precontract` and
+  `backup/track-b-precontract` (all files preserved), force-moved `contract-v1.0` to the
+  final contract commit, then created `../gitcas-track-a` and `../gitcas-track-b` from
+  clean `main`.
+- **Why:** deleting or overwriting unfamiliar uncommitted work is unsafe; the parallel
+  tracks must start from the frozen contract, not from a different one.
+- **Rejected:** removing the old worktrees, force-moving the branches onto main, running
+  the tracks against two different contracts.

@@ -1,0 +1,41 @@
+{
+  "contract_version": "1.0",
+  "pipeline_version": "0.1.0",
+  "source_month": "2026-10",
+  "generated_at": "2026-11-22T23:04:59.172000+05:30",
+  "input_hashes": {
+    "NAVAll.txt": "3a9f3b8df1234129121bfb27ba1ee5ac567cbfd66c2da284282d71cae6428628",
+    "NIPPON_monthly_portfolio_2026-10.xls": "b977e274f58608b800a6b8333df4d2f621ed3679e9a5bb0ee906414157cab111",
+    "AMFI_TER_11-2026.xlsx": "e2b64978907df5771ea4cae480d80124f273a7cfc5c1665d3d0e10dd929cf90d",
+    "SBI_monthly_portfolio_2026-10.xlsx": "3561f640a28a09e947b9bcd3516b7680a59a3849226b27d4d8023fcf2fddbf7f",
+    "AMFI_TER_10-2026.xlsx": "486df3d0da6887ec4f486fa7ccd60e815a4adca8ae214fa85c78901a11e18b8f",
+    "HDFC_flexi_cap_fund_2026-10.xlsx": "517038a59e783b383cf711868cbaddae9b59a49967e249917e275d21fc955d1a",
+    "HDFC_large_cap_fund_2026-10.xlsx": "47fd88d9222db9e3a8783518317bf8b662a65826503eb76ba96fbf57915ba9a5",
+    "HDFC_mid_cap_fund_2026-10.xlsx": "6938004a4d219e26bf5034de66e3194f2c0f0f1adbd3778af9f4e8d42eddf86a",
+    "HDFC_small_cap_fund_2026-10.xlsx": "ca05cb7a2e666ae30cffc69d3341f0a2586311e302e6118097d2ab31629dbba8",
+    "HDFC_multi_cap_fund_2026-10.xlsx": "f62ea3515595d5b9313d47d34666c03553d36a6b19135dc2efe0cf4bf15a9663",
+    "PPFAS_monthly_portfolio_2026-10.xls": "dd0f3e14c29d3f37df1248058a0663d0d11d2654fca5459463e1dc4f8460beb1",
+    "ICICI_monthly_portfolio_2026-10.zip": "3516af523457037984407ea60b3eac20983ac4440d4fb13982b43bd4f1386b9d"
+  },
+  "row_counts": {
+    "fund_master": 16,
+    "plan_isins": 215,
+    "holdings": 1341,
+    "ter": 30,
+    "nav_history": 1219,
+    "aliases": 14
+  },
+  "quality_summary": {
+    "equity_weight_sum_min": 90.17999999999999,
+    "equity_weight_sum_max": 99.86,
+    "invalid_isins": 0,
+    "duplicate_holding_keys": 0,
+    "foreign_holdings": 35,
+    "schemes": 15
+  },
+  "benchmark": {
+    "scheme_id": "BENCH_NIFTY50_HDFC_DG",
+    "amfi_code": "119063",
+    "name": "HDFC Nifty 50 Index Fund"
+  }
+}
