@@ -73,8 +73,20 @@ _TXN_RULES: tuple[tuple[str, TxnKind], ...] = (
 )
 
 
+_NON_INVESTMENT_TOKENS = (
+    "tax", "tds", "stt", "stamp", "segregation", "reversal", "misc", "unknown",
+)
+
+
+def _is_investment_txn(raw: Any) -> bool:
+    """casparser emits tax/segregation/reversal rows; they are not cash flows we model."""
+    text = str(raw or "").lower().replace("_", " ").replace("-", " ")
+    return not any(token in text for token in _NON_INVESTMENT_TOKENS)
+
+
 def _txn_kind(raw: Any) -> TxnKind:
-    text = str(raw or "").lower().strip()
+    # casparser's enum values look like "PURCHASE_SIP" / "SWITCH_OUT_MERGER".
+    text = str(raw or "").lower().replace("_", " ").replace("-", " ").strip()
     if "dividend" in text:
         if "reinvest" in text or "re-invest" in text or "re investment" in text:
             return TxnKind.DIVIDEND_REINVEST
@@ -85,6 +97,11 @@ def _txn_kind(raw: Any) -> TxnKind:
         if needle in text:
             return kind
     return TxnKind.PURCHASE  # safe default; callers can override via manual entries
+
+
+def _txn_label(raw: Any) -> str:
+    d = raw if isinstance(raw, Mapping) else _as_dict(raw)
+    return str(d.get("type") or d.get("description") or d.get("narration") or "")
 
 
 def _to_transaction(raw: Any) -> Transaction:
@@ -240,7 +257,7 @@ def portfolio_from_cas(
         isin = raw.get("isin") or raw.get("scheme_isin")
         plan = raw.get("plan") or raw.get("plan_type")
         option = raw.get("option")
-        txns = [_to_transaction(t) for t in (raw.get("transactions") or [])]
+        txns = [_to_transaction(t) for t in (raw.get("transactions") or []) if _is_investment_txn(_txn_label(t))]
         txns.sort(key=lambda t: t.date)
         units = _closing_units(raw, txns)
         prepared.append((raw, txns, units, mapper.match(isin, name)))

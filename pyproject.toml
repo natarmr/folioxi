@@ -13,7 +13,13 @@ dependencies = [
     "lxml>=5.0",
     "pydantic>=2.14.4",
     "pyarrow>=26.0.1",
+    # Default backend only. Do NOT add the mupdf/PyMuPDF extra: its GPL/AGPL
+    # licence is a risk for a hosted service.
+    "casparser>=0.6",
 ]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110"]
 
 [dependency-groups]
 dev = [

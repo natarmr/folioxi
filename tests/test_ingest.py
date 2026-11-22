@@ -89,6 +89,20 @@ def test_alias_match_without_isin():
     assert p.schemes[0].scheme_id == "FUND_A"
 
 
+def test_casparser_style_enum_types_and_tax_rows():
+    """casparser emits types like PURCHASE_SIP/SWITCH_OUT_MERGER and tax rows."""
+    cas = _cas()
+    txns = cas["data"]["folios"][0]["schemes"][0]["transactions"]
+    txns[0]["type"] = "PURCHASE_SIP"
+    txns[0].pop("description")
+    txns[1]["type"] = "SWITCH_OUT_MERGER"
+    txns[1].pop("description")
+    txns.append({"date": "15-Mar-2026", "type": "STT_TAX", "amount": 1})
+    p = portfolio_from_cas(cas, FakeReference(), valuation_date=AS_OF)
+    kinds = [t.kind for t in p.schemes[0].transactions]
+    assert kinds == [TxnKind.SIP, TxnKind.SWITCH_OUT, TxnKind.DIVIDEND_REINVEST, TxnKind.REDEMPTION]
+
+
 def test_manual_entry_missing_mapping_is_reported():
     entry = ManualEntry(scheme_name="Unknown", units=10.0, nav=100.0, isin="INF000X00")
     p = portfolio_from_manual([entry], FakeReference(), valuation_date=AS_OF)

@@ -1,7 +1,9 @@
 """fundface analysis engine -- stateless, tested, privacy-first."""
 
 from .analyze import SCHEMA_VERSION, Analytics, Result, analyze
+from .api import create_app
 from .benchmark import BenchmarkResult, replay_benchmark
+from .contract_adapter import ContractReference
 from .concentration import ConcentrationResult, concentration
 from .discipline import DisciplineResult, sip_discipline
 from .fees import FeeResult, fee_drag
@@ -26,11 +28,13 @@ from .xirr import XirrResult, npv, with_terminal_value, xirr, xirr_newton
 
 __all__ = [
     "SCHEMA_VERSION",
+    "create_app",
     "Analytics",
     "Result",
     "analyze",
     "BenchmarkResult",
     "replay_benchmark",
+    "ContractReference",
     "ConcentrationResult",
     "concentration",
     "DisciplineResult",

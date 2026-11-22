@@ -68,11 +68,10 @@ def get_reference() -> ReferenceData:
     so a caller can inject a fake provider for tests or for the local script).
     """
     try:
-        from fundface.contract import get_reference_data  # type: ignore[import-not-found]
-    except ImportError as exc:  # pragma: no cover - depends on Track A landing the package
+        from .contract_adapter import ContractReference
+    except ImportError as exc:  # pragma: no cover - only if contract deps are missing
         raise ContractUnavailable(
-            "The shared contract access layer (fundface.contract.get_reference_data) "
-            "is not available. Pass a ReferenceData provider explicitly or wait for "
-            "Track A's contract-v1.0 to land."
+            "The shared contract access layer (fundface.contract) is not importable. "
+            "Pass a ReferenceData provider explicitly."
         ) from exc
-    return get_reference_data()
+    return ContractReference()
