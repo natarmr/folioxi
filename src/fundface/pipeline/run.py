@@ -99,7 +99,14 @@ def _parse_files(amc_key: str, paths: list[Path]) -> tuple[list[pd.DataFrame], d
         return [], {"error": f"no parser for {amc_key}: {exc}"}
     frames: list[pd.DataFrame] = []
     notes: list[str] = []
+    seen_hashes: set[str] = set()
+    skipped = 0
     for path in paths:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest in seen_hashes:
+            skipped += 1
+            continue
+        seen_hashes.add(digest)
         try:
             df = parse(path)
         except Exception as exc:  # noqa: BLE001 - one bad file must not stop the run
@@ -107,7 +114,8 @@ def _parse_files(amc_key: str, paths: list[Path]) -> tuple[list[pd.DataFrame], d
             continue
         if df is not None and not df.empty:
             frames.append(df)
-    return frames, {"files": len(paths), "parsed": len(frames), "notes": notes}
+    return frames, {"files": len(paths), "parsed": len(frames),
+                    "duplicate_files_skipped": skipped, "notes": notes}
 
 
 def _ter_rows(raw: pd.DataFrame, candidates: pd.DataFrame, month: str) -> tuple[pd.DataFrame, dict[str, Any]]:
@@ -237,6 +245,11 @@ def run_month(month: str = DEFAULT_MONTH, *, amc: str | None = None,
     holdings["scheme_id"] = [mapping.get((str(a).upper(), str(k)), "")
                              for a, k in zip(holdings["amc"], holdings["scheme_key"])]
     holdings = holdings[holdings["scheme_id"].isin(set(candidates["scheme_id"]))].copy()
+    # Two disclosures for one portfolio (e.g. a legacy copy and a discovered copy)
+    # must not be summed: keep the first row for each (scheme, stock) pair.
+    cross_file_dupes = int(holdings.duplicated(["scheme_id", "stock_isin"]).sum())
+    holdings = holdings.drop_duplicates(["scheme_id", "stock_isin"], keep="first")
+    log["cross_file_duplicate_rows_dropped"] = cross_file_dupes
     holdings["month"] = month
     holdings["as_of_month"] = month
     log["alias"] = alias_mod.match_rate(aliases, unmatched)
