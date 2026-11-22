@@ -120,8 +120,14 @@ def download_links(
     *,
     wanted: set[str] | None = None,
     limit: int | None = None,
+    skip_existing: bool = True,
 ) -> tuple[list[Path], list[str], dict[str, Any]]:
-    """Download links, resuming from existing cache. Returns (paths, manual, stats)."""
+    """Download links, resuming from existing cache. Returns (paths, manual, stats).
+
+    Disclosure filenames carry the month, so an existing local file for this month
+    is already the right version. `skip_existing` avoids hammering AMC CDNs with
+    conditional revalidations on every rerun; clear data/raw to force a refresh.
+    """
     paths: list[Path] = []
     manual: list[str] = []
     stats: dict[str, Any] = {"discovered": len(links), "downloaded": 0, "cached": 0, "failed": 0}
@@ -133,6 +139,10 @@ def download_links(
             break
         n += 1
         dest_name = make_dest(amc_key, link, month)
+        if skip_existing and (RAW / dest_name).exists():
+            paths.append(RAW / dest_name)
+            stats["cached"] += 1
+            continue
         try:
             path, downloaded = fetcher.download(
                 link.url, dest_name,
