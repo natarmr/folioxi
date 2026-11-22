@@ -73,7 +73,11 @@ From `data/curated/2026-10/quality_report.json`:
    given a fabricated fee.
 3. **Historical months:** only 2026-10 is curated. The bad-month guard needs a
    previous month's Parquet to be present before it can replace a failed scheme.
-4. **AMFI AUM units:** the API reports ₹ lakh; the pipeline divides by 100 to store
+4. **NAV cadence:** AMFI's per-scheme history endpoint timed out on multi-year
+   ranges, so `nav_history` is sampled at **month ends** (25 dates, 2024-10..2026-10)
+   via AMFI's all-NAV-by-date endpoint. It is not a daily series. This is sufficient
+   for month-end SIP XIRR and monthly volatility, but not for daily risk measures.
+5. **AMFI AUM units:** the API reports ₹ lakh; the pipeline divides by 100 to store
    `aum_cr` in ₹ crore.
 5. Mojibake from some AMC sheets is preserved in `raw_name`; `canonical_name` uses
    the cleanest spelling for the ISIN.

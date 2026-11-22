@@ -25,3 +25,6 @@ NAVAll itself gets the EDA filter rules: keep the latest NAV date per scheme, dr
 zero/negative NAVs, drop names containing "segregat" or "illiquid", and require an
 `INF` growth ISIN. In this run 14,481 rows became 3,832 equity/index rows, then
 3,826 after stale/zero filtering.
+
+**Update (after the timeout dead end):** the per-scheme history endpoint took 45-60 s or timed out on a multi-year range. I switched to AMFI's all-NAV-by-date endpoint, which returns every scheme's NAV for one date in about 7 s. Sampling 25 month ends covers all 151 primary codes with 25 requests. The curated 
+av_history is therefore month-end, not daily - a documented limitation, not a silent downgrade.
