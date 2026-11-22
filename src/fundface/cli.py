@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"pipeline run failed: {type(exc).__name__}: {exc}", file=sys.stderr)
             return 1
         if args.quiet:
-            print(json.dumps({"run_id": manifest["run_id"], "counts": manifest["counts"]}))
+            print(json.dumps({"run_id": manifest["run_id"], "counts": manifest["row_counts"]}))
     return 0
 
 

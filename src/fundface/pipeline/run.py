@@ -133,8 +133,10 @@ def _ter_rows(raw: pd.DataFrame, candidates: pd.DataFrame, month: str) -> tuple[
     if not df.empty:
         df = df[df["total_ter_pct"].notna() & (df["total_ter_pct"] >= 0)]
         df = df.drop_duplicates(["month", "scheme_id", "plan"], keep="last").reset_index(drop=True)
+    schemes = set(df["scheme_id"]) if not df.empty else set()
     return df, {"source_rows": len(raw), "mapped_rows": len(df),
-                "match_rate_pct": round(100 * matched / max(len(raw), 1), 1)}
+                "matched_schemes": len(schemes),
+                "universe_coverage_pct": round(100 * len(schemes) / max(len(candidates), 1), 1)}
 
 
 def _fund_master(candidates: pd.DataFrame, holdings: pd.DataFrame, *, month: str
@@ -160,24 +162,19 @@ def _fund_master(candidates: pd.DataFrame, holdings: pd.DataFrame, *, month: str
 
 
 def _nav_plans(plans: pd.DataFrame, candidates: pd.DataFrame) -> dict[str, dict[str, Any]]:
-    """Primary AMFI code -> NAV metadata for each portfolio."""
+    """One primary AMFI code per portfolio -> NAV metadata for the history fetch."""
     out: dict[str, dict[str, Any]] = {}
-    primary = plans[plans["isin"].notna()]
-    for r in primary.itertuples(index=False):
-        if r.amfi_code in out:
-            continue
-        out[str(r.amfi_code)] = {
-            "scheme_id": str(r.scheme_id), "plan": str(r.plan),
-            "option": str(r.option), "is_benchmark": False,
-        }
-    # Also cover any portfolio whose primary row has no ISIN.
-    known = set(out.values())
+    plan_index: dict[tuple[str, str], tuple[str, str]] = {}
+    for r in plans.itertuples(index=False):
+        if r.key_type == "growth_isin":
+            plan_index[(str(r.scheme_id), str(r.amfi_code))] = (str(r.plan), str(r.option))
     for r in candidates.itertuples(index=False):
-        if str(r.amfi_code) not in out and r.amfi_code:
-            out[str(r.amfi_code)] = {
-                "scheme_id": str(r.scheme_id), "plan": "unknown",
-                "option": "unknown", "is_benchmark": False,
-            }
+        code = str(r.amfi_code)
+        if not code or code in out:
+            continue
+        plan, option = plan_index.get((str(r.scheme_id), code), ("unknown", "unknown"))
+        out[code] = {"scheme_id": str(r.scheme_id), "plan": plan,
+                     "option": option, "is_benchmark": False}
     out[BENCHMARK["amfi_code"]] = {
         "scheme_id": BENCHMARK["scheme_id"], "plan": "direct",
         "option": "growth", "is_benchmark": True,
