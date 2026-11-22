@@ -1,0 +1,170 @@
+amc,variant_name,suggested_scheme_id,score,reason
+ICICI,ICICI Prudential Arbitrage Fund,INF109K01415,0.7442,no plausible same-AMC candidate
+ICICI,ICICI Prudential Balanced Advantage Fund,INF109KC1GE9,0.7018,no plausible same-AMC candidate
+ICICI,ICICI Prudential Balanced Hybrid Fund,INF109KC1Q80,0.7308,no plausible same-AMC candidate
+ICICI,ICICI Prudential BSE 500 ETF,INF109K01415,0.7442,no plausible same-AMC candidate
+ICICI,ICICI Prudential BSE Insurance ETF,INF109KB17W7,0.7119,no plausible same-AMC candidate
+ICICI,ICICI Prudential BSE Midcap Select ETF,INF109KB17W7,0.7419,no plausible same-AMC candidate
+ICICI,ICICI Prudential BSE Sensex ETF,INF109KB17W7,0.8571,fuzzy candidate needs human review
+ICICI,ICICI Prudential Children Fund,INF109K1A393,0.7451,no plausible same-AMC candidate
+ICICI,ICICI Prudential Conservative Hybrid Fund,INF109K1A393,0.7667,no plausible same-AMC candidate
+ICICI,ICICI Prudential Contra Fund,INF109K1A393,0.8333,no plausible same-AMC candidate
+ICICI,ICICI Prudential Equity Savings Fund,INF109KC19H2,0.8462,fuzzy candidate needs human review
+ICICI,ICICI Prudential Life Cycle Fund 2031,INF109KC1O90,0.7143,no plausible same-AMC candidate
+ICICI,ICICI Prudential Life Cycle Fund 2036,INF109KC1O90,0.7143,no plausible same-AMC candidate
+ICICI,ICICI Prudential Life Cycle Fund 2041,INF109KC1O90,0.7143,no plausible same-AMC candidate
+ICICI,ICICI Prudential Long Term Wealth Enhancement Fund,INF109K01BI0,0.6032,no plausible same-AMC candidate
+ICICI,ICICI Prudential Multi Asset Allocation Fund,INF109K01613,0.7586,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty 50 ETF,INF109K01PI0,0.8462,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty 100 ETF,INF109K01PI0,0.7925,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty 100 Low Volatility 30 ETF,INF109KC10X8,0.6842,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty 200 Momentum 30 ETF,INF109KC18C5,0.8919,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty 200 Quality 30 ETF,INF109K1A211,0.7719,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty 500 Index Fund,INF109K01PI0,0.9818,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Alpha Low- Volatility 30 ETF,INF109KC10X8,0.6154,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Auto ETF,INF109KC13J1,0.8571,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Bank ETF,INF109KC1Z89,0.8571,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Commodities ETF,INF109KC1F67,0.8667,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty EV & New Age Automotive ETF,INF109KC13J1,0.7429,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Financial Services Ex-Bank ETF,INF109K01BU5,0.8471,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty FMCG ETF,INF109K01415,0.8261,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Healthcare ETF,INF109KC1GE9,0.8621,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty India Consumption ETF,INF109KC1YA0,0.7324,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Infrastructure ETF,INF109K01AV5,0.8788,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty IT ETF,INF109KC10E8,0.8462,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Metal ETF,INF109KC10E8,0.8,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Midcap 150 ETF,INF109KC1W25,0.8788,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Next 50 ETF,INF109K01PI0,0.8929,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Oil & Gas ETF,INF109KC1Z89,0.7241,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Pharma ETF,INF109KC13J1,0.7241,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Pharma Index Fund,INF109KC10E8,0.8621,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Private Bank ETF,INF109KC1Z89,0.7619,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Private Bank Index Fund,INF109KC1Z89,0.8923,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty PSU Bank ETF,INF109KC1Z89,0.8136,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Smallcap 250 ETF,INF109KC1U84,0.8857,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty Top 15 Equal Weight ETF,INF109KC17I4,0.8312,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty Top 15 Equal Weight Index Fund,INF109KC17I4,0.9367,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty50 Value 20 ETF,INF109KC10X8,0.8358,no plausible same-AMC candidate
+ICICI,ICICI Prudential Nifty50 Value 20 Index Fund,INF109KC10X8,0.9565,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty200 Quality 30 Index Fund,INF109KC10X8,0.8889,fuzzy candidate needs human review
+ICICI,ICICI Prudential Nifty200 Value 30 ETF,INF109KC10X8,0.8824,fuzzy candidate needs human review
+ICICI,ICICI Prudential Quant Fund,INF109K1A211,0.9048,fuzzy candidate needs human review
+ICICI,ICICI Prudential Retirement Fund - Hybrid Aggressive Plan,INF109K01464,0.5882,no plausible same-AMC candidate
+ICICI,ICICI Prudential Retirement Fund - Hybrid Conservative Plan,INF109K1A393,0.6571,no plausible same-AMC candidate
+ICICI,ICICI Prudential Retirement Fund - Pure Equity Plan,INF109KC19H2,0.7797,no plausible same-AMC candidate
+ICICI,BHARAT 22 ETF,INF109KC1YA0,0.3721,no plausible same-AMC candidate
+ICICI,ICICI Prudential Aggressive Hybrid Fund,INF109KC1Q80,0.6667,no plausible same-AMC candidate
+SBI,SEHF,INF200K01495,0.5294,no plausible same-AMC candidate
+SBI,SMCBF-SP,INF200K01495,0.4706,no plausible same-AMC candidate
+SBI,SCHF,INF200K01362,0.5333,no plausible same-AMC candidate
+SBI,SMAAF,INF200K01VR6,0.48,no plausible same-AMC candidate
+SBI,SAOF,INF200K01180,0.6087,no plausible same-AMC candidate
+SBI,SBISENSEX,INF200KA13Y1,0.8125,no plausible same-AMC candidate
+SBI,SETFNN50,INF200KA1V76,0.8333,no plausible same-AMC candidate
+SBI,SETFNIFBK,INF200KB1530,0.8125,no plausible same-AMC candidate
+SBI,SETFBSE100,INF200KA1V76,0.5161,no plausible same-AMC candidate
+SBI,SESF,INF200KB1AD3,0.6154,no plausible same-AMC candidate
+SBI,SETFNIF50,INF200KB1357,0.7586,no plausible same-AMC candidate
+SBI,SLTAF-IV,INF200KA1473,0.5091,no plausible same-AMC candidate
+SBI,SLTAF-V,INF200KA1473,0.4815,no plausible same-AMC candidate
+SBI,SLTAF-VI,INF200KA1473,0.4727,no plausible same-AMC candidate
+SBI,SETFSN50,INF200KA13Y1,0.7895,no plausible same-AMC candidate
+SBI,SBIETFQLTY,INF200KB1787,0.875,fuzzy candidate needs human review
+SBI,SMCBF-IP,INF200K01537,0.5143,no plausible same-AMC candidate
+SBI,SBIETFIT,INF200K01537,0.6923,no plausible same-AMC candidate
+SBI,SBIETFPB,INF200KB1530,0.6667,no plausible same-AMC candidate
+SBI,SRBF-AP,INF200K01495,0.4,no plausible same-AMC candidate
+SBI,SRBF-AHP,INF200K01495,0.3529,no plausible same-AMC candidate
+SBI,SRBF-CHP,INF200KB1290,0.5,no plausible same-AMC candidate
+SBI,SRBF-CP,INF200KB1290,0.5172,no plausible same-AMC candidate
+SBI,SBIETFCON,INF200KB1415,0.7843,no plausible same-AMC candidate
+SBI,SBAF,INF200K01180,0.4516,no plausible same-AMC candidate
+SBI,SN50EW-ETF,INF200KA18Z7,0.88,fuzzy candidate needs human review
+SBI,SNITIF,INF200K01537,0.9286,fuzzy candidate needs human review
+SBI,SBI BSE PSU Bank ETF,INF200KB1654,0.8235,no plausible same-AMC candidate
+SBI,SBI Nifty200 Mom 30,INF200KB1357,0.7143,no plausible same-AMC candidate
+SBI,SBI Nifty100 Low Vol 30,INF200KB1787,0.6786,no plausible same-AMC candidate
+SBI,SNM150M50ETF,INF200KA17O3,0.6923,no plausible same-AMC candidate
+SBI,SNM150ETF,INF200KA17O3,0.8571,fuzzy candidate needs human review
+SBI,Nifty200Value30,INF200KB1787,0.6087,no plausible same-AMC candidate
+SBI,NiftySmallCap250,INF200KA13P9,0.7391,no plausible same-AMC candidate
+SBI,SBHF,INF200K01305,0.5161,no plausible same-AMC candidate
+SBI,SBIDETF,INF200KB1530,0.4737,no plausible same-AMC candidate
+SBI,SBIRIOS,INF200KB1290,0.6786,no plausible same-AMC candidate
+HDFC,HDFC Aggressive Hybrid Fund (An open ended hybrid scheme investing predominantly in equity and equity related instruments). (Formerly known as HDFC Hybrid Equity Fund),INF179KC1AR9,0.4828,no plausible same-AMC candidate
+HDFC,HDFC Arbitrage Fund (An open ended scheme investing in arbitrage opportunities),INF179K01608,0.48,no plausible same-AMC candidate
+HDFC,HDFC Balanced Advantage Fund (An open ended Balanced Advantage Fund),INF179KC1GL9,0.5625,no plausible same-AMC candidate
+HDFC,HDFC BSE 500 ETF (An open ended scheme replicating/tracking S&P BSE 500 Index TRI),INF179KC1GH7,0.7143,no plausible same-AMC candidate
+HDFC,HDFC BSE India Sector Leaders Index Fund (An open ended scheme replicating/tracking BSE India Sector Leaders Index (TRI)),INF179K01LA9,0.5833,no plausible same-AMC candidate
+HDFC,HDFC BSE REITS and Commercial Real Estate Index Fund (An open ended scheme replicating/tracking BSE REITS and Commercial Real Estate Index (TRI)),INF179K01LA9,0.5091,no plausible same-AMC candidate
+HDFC,HDFC BSE SENSEX ETF (An open ended scheme replicating / tracking S&P BSE SENSEX index),INF179K01LA9,0.7647,no plausible same-AMC candidate
+HDFC,HDFC Children's Fund (An open ended fund for investment for children having a lock-in for at least 5 years or till the child attains age of majority whichever is earlier),INF179KC1GL9,0.5833,no plausible same-AMC candidate
+HDFC,HDFC Conservative Hybrid Fund (An open-ended hybrid scheme investing predominantly in debt instruments). (Formerly known as HDFC Hybrid Debt Fund),INF179KC1GR6,0.5405,no plausible same-AMC candidate
+HDFC,HDFC Dividend Yield Fund (An open ended equity scheme predominantly investing in dividend yielding stocks),INF179KC1AR9,0.6923,no plausible same-AMC candidate
+HDFC,"HDFC Equity Savings Fund (An open ended scheme investing in equity, arbitrage and debt)",INF179K01BB8,0.4848,no plausible same-AMC candidate
+HDFC,HDFC FTSE India Equity ETF (An Open Ended Scheme replicating/tracking the FTSE India Equity Index (TRI)),INF179KC1GH7,0.4865,no plausible same-AMC candidate
+HDFC,"HDFC Multi Asset Allocation Fund (An open ended scheme investing in Equity and Equity related instruments, Debt & Money Market Instruments and Gold). (Formerly known as HDFC Multi-Asset Allocation Fund)",INF179KC1BV9,0.6111,no plausible same-AMC candidate
+HDFC,HDFC NIFTY100 LOW VOLATILITY 30 ETF (An open ended scheme replicating/tracking NIFTY100 Low volatility 30 Index TRI),INF179KC1IL5,0.871,fuzzy candidate needs human review
+HDFC,HDFC Nifty100 Quality 30 ETF (An open ended scheme replicating/tracking NIFTY100 Quality 30 Index TRI),INF179KC1IL5,0.6786,no plausible same-AMC candidate
+HDFC,HDFC Nifty100 Quality 30 Index Fund (An open ended scheme replicating/tracking Nifty100 Quality 30 Index (TRI)),INF179KC1IL5,0.8276,no plausible same-AMC candidate
+HDFC,HDFC NIFTY200 MOMENTUM 30 ETF (An open ended scheme replicating/tracking NIFTY200 Momentum 30 Index TRI),INF179KC1IB6,0.8462,fuzzy candidate needs human review
+HDFC,HDFC Nifty50 Value 20 ETF (An open ended scheme replicating/tracking NIFTY50 Value 20 Index TRI),INF179KC1GF1,0.6087,no plausible same-AMC candidate
+HDFC,HDFC NIFTY 100 ETF (An open ended scheme replicating/tracking NIFTY 100 Index TRI),INF179KC1BZ0,0.75,no plausible same-AMC candidate
+HDFC,HDFC NIFTY 50 ETF (An open ended scheme replicating / tracking NIFTY 50 Index),INF179K01KZ8,0.7333,no plausible same-AMC candidate
+HDFC,HDFC Nifty Auto Index Fund (An open ended scheme replicating/tracking Nifty Auto Index (TRI)),INF179K01KZ8,0.8235,no plausible same-AMC candidate
+HDFC,HDFC NIFTY BANK ETF (An open ended scheme replicating / tracking NIFTY Bank Index),INF179K01KZ8,0.5625,no plausible same-AMC candidate
+HDFC,HDFC Nifty Growth Sectors 15 ETF (An open ended scheme replicating/tracking NIFTY Growth Sectors 15 Index TRI),INF179KC1BN6,0.5417,no plausible same-AMC candidate
+HDFC,HDFC Nifty India Consumption Index Fund (An open ended scheme replicating Nifty India Consumption Index TRI),INF179KC1GR6,0.6667,no plausible same-AMC candidate
+HDFC,HDFC Nifty India Digital Index Fund (An open ended scheme replicating/tracking Nifty India Digital Index (TRI)),INF179KC1GD6,0.6939,no plausible same-AMC candidate
+HDFC,HDFC NIFTY IT ETF (An open ended scheme replicating/tracking NIFTY IT Index TRI),INF179K01KZ8,0.6667,no plausible same-AMC candidate
+HDFC,HDFC Nifty LargeMidcap250 Plus 8-13 yr G-Sec 70.30 Index Fund (An open ended scheme replicating/tracking Nifty LargeMidcap250 Plus 8-13 yr G-Sec 70.30 Index (TRI)),INF179KC1IP6,0.7671,no plausible same-AMC candidate
+HDFC,HDFC Nifty Metal ETF (An open ended scheme replicating/tracking Nifty Metal Index (TRI)),INF179K01KZ8,0.6061,no plausible same-AMC candidate
+HDFC,HDFC NIFTY MIDCAP 150 ETF (An open ended scheme replicating/tracking NIFTY Midcap 150 Index TRI),INF179KC1GD6,0.8182,no plausible same-AMC candidate
+HDFC,HDFC NIFTY NEXT 50 ETF (An open ended scheme replicating/tracking NIFTY Next 50 Index TRI),INF179K01KZ8,0.8235,no plausible same-AMC candidate
+HDFC,HDFC NIFTY Private Bank ETF (An open ended scheme replicating/tracking NIFTY Private Bank Index TRI),INF179K01GF8,0.4878,no plausible same-AMC candidate
+HDFC,HDFC NIFTY PSU BANK ETF (An open ended scheme replicating/tracking NIFTY PSU Bank Index (TRI)),INF179K01KZ8,0.5143,no plausible same-AMC candidate
+HDFC,HDFC NIFTY REALTY INDEX FUND (An open ended scheme replicating / tracking NIFTY Reality Index),INF179K01KZ8,0.7778,no plausible same-AMC candidate
+HDFC,HDFC NIFTY SMALLCAP 250 ETF (An open ended scheme replicating/tracking NIFTY Small Cap 250 Index TRI),INF179KC1GF1,0.8333,no plausible same-AMC candidate
+HDFC,HDFC NIFTY Top 20 Equal Weight Index Fund (An open-ended scheme replicating / tracking NITFY Top 20 Equal Weight Index),INF179KC1BN6,0.9123,fuzzy candidate needs human review
+HDFC,HDFC Retirement Fund - Equity Plan (An open ended retirement solution oriented scheme having a lock-in of 5 years or till retirement age whichever is earlier),INF179KC1BN6,0.4681,no plausible same-AMC candidate
+HDFC,HDFC_monthly_hdfc_retirement_fund_hybrid_debt_plan_31_october_2026_2026-10,INF179KC1IB6,0.411,no plausible same-AMC candidate
+HDFC,HDFC Retirement Fund - Hybrid-Equity Plan (An open ended retirement solution oriented scheme having a lock-in of 5 years or till retirement age whichever is earlier),INF179K01LA9,0.4545,no plausible same-AMC candidate
+NIPPON,MI,INF204K01AQ4,0.6667,no plausible same-AMC candidate
+NIPPON,NE,INF204K01GE7,0.6087,no plausible same-AMC candidate
+NIPPON,SH,INF204KC1097,0.6087,no plausible same-AMC candidate
+NIPPON,QP,INF204K01GB3,0.75,no plausible same-AMC candidate
+NIPPON,AF,INF204KC1097,0.6667,no plausible same-AMC candidate
+NIPPON,CE,INF204K01IE3,0.8,no plausible same-AMC candidate
+NIPPON,CF,INF204K01AQ4,0.8462,fuzzy candidate needs human review
+NIPPON,RD,INF204KA12G2,0.7027,no plausible same-AMC candidate
+NIPPON,SX,INF204K01IM6,0.875,fuzzy candidate needs human review
+NIPPON,RW,INF204K01HY3,0.5926,no plausible same-AMC candidate
+NIPPON,RG,INF204K01AQ4,0.6038,no plausible same-AMC candidate
+NIPPON,ES,INF204KC1279,0.8511,fuzzy candidate needs human review
+NIPPON,NX,INF204KB19Y8,0.8966,fuzzy candidate needs human review
+NIPPON,NB,INF204K01IE3,0.7917,no plausible same-AMC candidate
+NIPPON,JZ,INF204KC1CB8,0.6552,no plausible same-AMC candidate
+NIPPON,PU,INF204KC1BV8,0.7636,no plausible same-AMC candidate
+NIPPON,BB,INF204KC1BV8,0.8077,no plausible same-AMC candidate
+NIPPON,SB,INF204K01IE3,0.6909,no plausible same-AMC candidate
+NIPPON,HS,INF204K01IM6,0.7059,no plausible same-AMC candidate
+NIPPON,IB,INF204KC1CB8,0.6333,no plausible same-AMC candidate
+NIPPON,CC,INF204K01GK4,0.2667,no plausible same-AMC candidate
+NIPPON,NM,INF204KB15Z3,0.8966,fuzzy candidate needs human review
+NIPPON,SN,INF204K01IM6,0.7778,no plausible same-AMC candidate
+NIPPON,NZ,INF204KC1CB8,0.8636,fuzzy candidate needs human review
+NIPPON,MF,INF204K01489,0.72,no plausible same-AMC candidate
+NIPPON,NH,INF204K01968,0.8095,no plausible same-AMC candidate
+NIPPON,NO,INF204KC1BV8,0.75,no plausible same-AMC candidate
+NIPPON,AN,INF204KC1BV8,0.88,fuzzy candidate needs human review
+NIPPON,RN,INF204KC1CB8,0.84,fuzzy candidate needs human review
+NIPPON,LV,INF204KC1550,0.875,fuzzy candidate needs human review
+NIPPON,QI,INF204KB19Y8,0.8254,no plausible same-AMC candidate
+NIPPON,BS,INF204K01IM6,0.8929,fuzzy candidate needs human review
+NIPPON,BZ,INF204K01IM6,0.7778,no plausible same-AMC candidate
+NIPPON,MC,INF204KC1FO4,0.8485,fuzzy candidate needs human review
+NIPPON,MG,INF204KC1CB8,0.7719,no plausible same-AMC candidate
+NIPPON,MZ,INF204KC1CB8,0.6545,no plausible same-AMC candidate
+PPFAS,PPCHF,INF879O01019,0.5833,no plausible same-AMC candidate
+PPFAS,PPAF,INF879O01365,0.7692,no plausible same-AMC candidate
+PPFAS,PPDAAF,INF879O01365,0.5769,no plausible same-AMC candidate
