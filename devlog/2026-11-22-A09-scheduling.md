@@ -19,5 +19,5 @@ have not tried to fake a GitHub IP, use a proxy or rotate addresses, and I would
 not: if a site blocks datacenter traffic, the right fallback is a self-hosted runner
 or a local cron job, documented in `PIPELINE_STATUS.md`.
 
-The workflow commits curated data back to `track-a/pipeline` and uploads the month
+The workflow commits curated data back to `track-a/pipeline-data` and uploads the month
 as an artifact. It never pushes to main.
