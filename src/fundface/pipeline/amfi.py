@@ -74,8 +74,20 @@ def select_aum_period(month: str, client: Any | None = None) -> tuple[int, int, 
 
 def fetch_aum(month: str) -> tuple[pd.DataFrame, dict[str, str]]:
     """Fetch (cached) scheme-wise AAUM and return one row per AMFI scheme code."""
-    client = AMFIClient()
-    fy_id, period_id, label, as_of = select_aum_period(month, client)
+    meta_path = RAW / "AMFI_AAUM_meta.json"
+    cached_meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else None
+    if cached_meta and cached_meta.get("as_of", "9999") <= f"{month}-31":
+        fy_id = int(cached_meta["fy_id"])
+        period_id = int(cached_meta["period_id"])
+        label = cached_meta["period"]
+        as_of = cached_meta["as_of"]
+        client = None
+    else:
+        client = AMFIClient()
+        fy_id, period_id, label, as_of = select_aum_period(month, client)
+        meta_path.write_text(json.dumps(
+            {"fy_id": str(fy_id), "period_id": str(period_id), "period": label, "as_of": as_of},
+            indent=2), encoding="utf-8")
     name = f"AMFI_AAUM_schemewise_{fy_id}_{period_id}.json"
     dest = RAW / name
     if dest.exists():
