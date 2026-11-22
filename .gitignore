@@ -1,0 +1,35 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+dist/
+build/
+
+# Data: raw and interim files can contain personal or licensed data. Never commit.
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+*.pdf
+*.xls
+*.xlsx
+*.xlsb
+*.csv
+!data/MANIFEST.csv
+*.zip
+*.gz
+
+# OS / editor / local config
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+.env
+*.local

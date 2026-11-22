@@ -1,0 +1,45 @@
+# Scope
+
+Working project name: **fundface** (recorded 2026-11-22).
+
+## v1 — in
+
+- Upload a CAS PDF (CAMS or KFintech) and parse it **in memory in the browser**; no
+  uploaded file or parsed holding is stored on our servers or persisted anywhere.
+- **Equity funds only**: large-cap, mid-cap, small-cap, flexi-cap, multi-cap, ELSS and
+  index funds. Roughly the top 100–150 funds by AUM.
+- Six stats on a 0–99 card: DIV (diversification / inverse of holdings overlap), RET
+  (XIRR vs a Nifty 50 index fund on the same cash flows), FEE (expense-ratio drag),
+  CON (concentration — top stocks and sectors), DSC (SIP discipline), RSK (volatility of
+  holdings).
+- An archetype label derived from the six stats (e.g. "The Overlapper") and a shareable
+  card image. Original art only.
+- A **manual 2–3 fund entry mode** (no PDF) as a friction-free demo / viral on-ramp.
+- Facts and math only. No buy/sell advice anywhere.
+
+## v1 — out
+
+- Debt and hybrid funds; demat stocks; percentiles or "accounts" features.
+- SEO pages; browser extension.
+- Any server-side storage of user data; any server that sees a CAS file.
+
+## Success criteria (whole project, not just this run)
+
+1. **Privacy:** verified that a CAS upload never leaves the browser and nothing is
+   stored — demonstrated by network inspection and by architecture (no persistence).
+2. **Correctness:** each stat reproduces from documented inputs and a fixed formula;
+   overlap and XIRR are unit-testable against disclosed holdings and known cash flows.
+3. **Coverage:** ≥90% of CAS equity schemes from the target AMCs map to a holdings
+   sheet (or are explicitly flagged "unmapped"), measured during EDA and re-checked
+   each monthly refresh.
+4. **Viral loop:** a card can be generated and shared without an account; the manual
+   entry mode produces a card in under a minute.
+5. **Scale:** 1000+ real users, with card shares as the primary acquisition signal.
+6. **Honesty:** every screen states that numbers are descriptive, not advice.
+
+## This run's definition of done
+
+Scaffold + docs + first commit; raw data for 5 AMCs, NAVAll and TER (or an explicit
+list of what is missing and why); EDA on every fetched file; two joins with numbers;
+smoke-test overlap; `docs/EDA_REPORT.md`; devlogs per phase; all committed. No product
+code beyond EDA utilities.
