@@ -21,6 +21,9 @@ dependencies = [
 [project.optional-dependencies]
 api = ["fastapi>=0.110"]
 
+[project.scripts]
+pipeline = "fundface.cli:main"
+
 [dependency-groups]
 dev = [
     "amfipy>=0.3.0",

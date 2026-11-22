@@ -1,0 +1,91 @@
+name: monthly-pipeline
+
+# AMCs publish within roughly 10 days of month end. The job is idempotent, so
+# several dates in the retry window are safe: the first successful run commits
+# the month, later runs are no-ops.
+on:
+  schedule:
+    - cron: '17 3 3 * *'    # 3rd of the month, 08:47 IST
+    - cron: '17 3 8 * *'    # retry, 8th
+    - cron: '17 3 13 * *'   # retry, 13th
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Month to curate (YYYY-MM); blank = previous month'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: track-a/pipeline-data
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Resolve month
+        id: month
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.month }}" ]; then
+            echo "value=${{ inputs.month }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=$(date -d 'last month' +%Y-%m)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Probe AMC reachability from this runner
+        shell: bash
+        run: |
+          mkdir -p docs/runtime
+          {
+            echo "# Runner reachability probe"
+            echo "run_at: $(date -u +%FT%TZ)"
+            echo "runner: GitHub-hosted ubuntu-latest"
+            for url in \
+              https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio \
+              https://www.sbimf.com/portfolios \
+              https://amc.ppfas.com/downloads/factsheet/ \
+              https://portal.amfiindia.com/spages/NAVAll.txt; do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' -A 'fundface-research/0.1' --max-time 30 "$url" || true)
+              echo "$code $url"
+            done
+          } > docs/runtime/reachability.txt
+          cat docs/runtime/reachability.txt
+
+      - name: Run pipeline
+        run: uv run pipeline run --month ${{ steps.month.outputs.value }}
+
+      - name: Upload curated month
+        uses: actions/upload-artifact@v4
+        with:
+          name: curated-${{ steps.month.outputs.value }}
+          path: data/curated/${{ steps.month.outputs.value }}/
+          if-no-files-found: error
+
+      - name: Commit curated data
+        shell: bash
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "pipeline-bot@users.noreply.github.com"
+          git add data/curated docs/runtime/reachability.txt
+          if git diff --cached --quiet; then
+            echo "No new curated data (idempotent no-op)."
+          else
+            git commit -m "Curate ${{ steps.month.outputs.value }} reference data"
+            git push origin HEAD:track-a/pipeline-data
+          fi

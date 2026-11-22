@@ -1,0 +1,21 @@
+TST,Nippon India Test Equity Fund (An open-ended equity scheme),,,,,,Index
+,"Monthly Portfolio Statement as on October 31,2026"
+
+,ISIN,Name of the Instrument,Industry / Rating,Quantity,"Market/Fair Value
+( Rs. in Lacs)",% to NAV,YIELD
+,,Equity & Equity related
+,,(a) Listed / awaiting listing on Stock Exchanges
+ALFA01,INE123456789,Alpha Manufacturing Ltd,Industrials,1000,120.5,5.0,
+BETA02,INE987654321,Beta Infotech Ltd,Information Technology,2000,90.25,3.0,
+GAMM03,INE456789123,Gamma Retail Ltd,Retailing,500,45.0,1.5,
+,,(b) UNLISTED NIL NIL NIL
+DELTA4,INE111222333,Delta Infra Ltd,Construction,300,30.0,1.0,
+,,(a) Listed Foreign Securities/Overseas ETFs
+OVRS01,US1234567890,Cobalt Skyline Systems Inc,Software,400,25.0,0.8,
+,,(a) Listed REIT / InvIT
+REIT01,INE555666777,Eta Property Trust,REIT,100,10.0,0.5,
+,,Debt Instruments
+,,(a) Listed / awaiting listing on Stock Exchange
+DEBT01,INE222333444,Epsilon Power Bonds,SOVEREIGN,1000,100.0,2.0,
+,,Derivatives disclosure Table
+DERI01,INE666777888,Theta Index Futures,Derivative,10,5.0,0.2,

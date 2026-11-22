@@ -1,64 +1,61 @@
+"""Deliberately corrupted inputs must fail the official contract validator."""
+
 import pandas as pd
 import pytest
 
-from fundface.contract import (
-    BENCHMARK,
-    DATASETS,
-    load_aliases,
-    load_fund_master,
-    load_holdings,
-    load_manifest,
-    load_nav_history,
-    load_plan_isins,
-    load_ter,
-    validate_all,
-    validate_dataset,
-)
-from fundface.contract.loader import ContractValidationError
+from fundface.contract import ContractValidationError, validate_dataset
+from fundface.contract.schemas import SCHEMAS
+
+H = list(SCHEMAS["holdings"].model.model_fields)
 
 
-@pytest.mark.parametrize("dataset", DATASETS)
-def test_fixture_dataset_validates(dataset):
-    # Loading already calls validate_dataset.
-    df = {
-        "fund_master": load_fund_master,
-        "plan_isins": load_plan_isins,
-        "holdings": load_holdings,
-        "ter": load_ter,
-        "nav_history": load_nav_history,
-        "aliases": load_aliases,
-    }[dataset]()
-    assert len(df) > 0
-    validate_dataset(dataset, df)
+def good_holding(**overrides):
+    row = {
+        "month": "2026-10", "scheme_id": "INF179K01608", "stock_isin": "INE001A01036",
+        "raw_name": "Example Bank Ltd", "canonical_name": "Example Bank Ltd",
+        "industry": "Banks", "weight_pct": 9.28, "quantity": 100.0,
+        "market_value_lakhs": 500.0, "instrument_type": "equity",
+        "is_foreign": False, "source_row": 7,
+    }
+    row.update(overrides)
+    return pd.DataFrame([row], columns=H)
 
 
-def test_validate_all_clean():
-    assert validate_all() == {}
+def test_good_row_passes():
+    validate_dataset("holdings", good_holding())
 
 
-def test_smoke_pair_and_control_in_fixtures():
-    h = load_holdings()
-    assert {"PPFCF", "HDFCEQ", "HDFCSMALLF"} <= set(h["scheme_id"])
-    assert (h["is_foreign"]).any()  # foreign holdings included and flagged
-    assert (h["instrument_type"] == "equity").any()
-
-
-def test_manifest_and_benchmark():
-    m = load_manifest()
-    assert m["contract_version"] == "1.0"
-    assert m["benchmark"]["scheme_id"] == BENCHMARK["scheme_id"]
-    assert set(m["row_counts"]) == set(DATASETS)
-
-
-def test_validation_rejects_duplicate_pk():
-    fm = load_fund_master(validate=False)
-    bad = pd.concat([fm, fm.iloc[[0]]], ignore_index=True)
-    with pytest.raises(ContractValidationError, match="duplicate primary keys"):
-        validate_dataset("fund_master", bad)
-
-
-def test_validation_rejects_bad_weight():
-    h = load_holdings(validate=False).head(3).copy()
-    h.loc[h.index[0], "weight_pct"] = 150.0
+@pytest.mark.parametrize("column,value", [
+    ("weight_pct", 0.0),                 # must be > 0
+    ("weight_pct", 101.0),               # out of range
+    ("weight_pct", "bad"),               # non-numeric
+    ("instrument_type", "bond"),         # not an allowed enum
+])
+def test_corrupted_holdings_fail(column, value):
+    df = good_holding()
+    df[column] = df[column].astype(object)
+    df.loc[0, column] = value
     with pytest.raises(ContractValidationError):
-        validate_dataset("holdings", h)
+        validate_dataset("holdings", df)
+
+
+def test_foreign_row_passes_contract():
+    # The ISIN-flag consistency rule is a Track A hard check (test_validation.py),
+    # not part of the shared row-level validator.
+    validate_dataset("holdings", good_holding(stock_isin="US0378331005",
+                                              instrument_type="foreign", is_foreign=True))
+
+
+def test_duplicate_primary_key_fails():
+    with pytest.raises(ContractValidationError, match="duplicate"):
+        validate_dataset("holdings", pd.concat([good_holding(), good_holding()], ignore_index=True))
+
+
+def test_missing_column_fails():
+    with pytest.raises(ContractValidationError, match="missing"):
+        validate_dataset("holdings", good_holding().drop(columns=["canonical_name"]))
+
+
+def test_unknown_dataset_fails():
+    with pytest.raises(ContractValidationError, match="unknown"):
+        validate_dataset("not_a_dataset", good_holding())

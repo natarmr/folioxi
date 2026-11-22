@@ -22,6 +22,11 @@ data/interim/*
 *.xlsb
 *.csv
 !data/MANIFEST.csv
+# Curated contract datasets, audit tables and the reviewed alias seed are deliverables.
+!data/curated/**
+!data/aliases_committed.csv
+!tests/fixtures/**/*.csv
+!tests/fixtures/*.csv
 *.zip
 *.gz
 

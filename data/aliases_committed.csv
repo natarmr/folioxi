@@ -1,0 +1,8 @@
+scheme_key,amc_key,scheme_id,notes,reviewed_by
+PPFCF,PPFAS,INF879O01019,Sheet PPFCF is Parag Parikh Flexi Cap Fund; verified against NAVAll entry,track-a-review
+PPTSF,PPFAS,INF879O01092,Sheet PPTSF is Parag Parikh ELSS Tax Saver Fund; verified by sheet contents and NAVAll category,track-a-review
+PPLCF,PPFAS,INF879O01365,Sheet PPLCF is Parag Parikh Large Cap Fund; verified against NAVAll entry,track-a-review
+SBI Smallcap Fund,SBI,INF200K01T28,Disclosure sheet SSCF uses Smallcap; NAVAll uses SMALL CAP,track-a-review
+"Nippon India Flexi Cap Fund (An open ended dynamic equity scheme investing across large cap, mid cap, small cap stocks)",NIPPON,INF204KC1097,Disclosure sheet LC; parenthetical category text spans lines,track-a-review
+SBI Dividend Yield Fund,SBI,INF200KA11W9,Disclosure sheet SDYF; NAVAll lists SBI Yield Fund in Dividend Yield category,track-a-review
+ICICI Prudential Dividend Yield Fund,ICICI,INF109KA1TX4,Disclosure name uses Dividend Yield; NAVAll lists ICICI Prudential Yield Fund,track-a-review

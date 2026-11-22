@@ -1,0 +1,4578 @@
+{
+  "month": "2026-10",
+  "generated_at": "2026-11-22T19:20:11+00:00",
+  "run_id": "2026-10-20261122T191822Z-be0f5c",
+  "totals": {
+    "hard_fail": 1,
+    "warn": 6,
+    "passed": 445
+  },
+  "checks": [
+    {
+      "scope": "run",
+      "scheme_id": "",
+      "check": "contract_holdings",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "fundface.contract.validate_dataset('holdings')",
+      "detail": "official contract validator"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BU5",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.17,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BU5",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BU5",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1YA0",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 94.26,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1YA0",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1YA0",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KB17W7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.99,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KB17W7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KB17W7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1O90",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 89.03,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1O90",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1O90",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1F67",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.06,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1F67",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1F67",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A393",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.2,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A393",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A393",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KA1TX4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.71,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KA1TX4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KA1TX4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01464",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.24,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01464",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01464",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC15W9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 94.9,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC15W9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC15W9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17X3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 86.88,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17X3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17X3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1N75",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 94.02,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1N75",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1N75",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BB5",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.59,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BB5",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BB5",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1Q80",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.54,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1Q80",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1Q80",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01415",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.26,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01415",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01415",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BZ4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 94.88,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BZ4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BZ4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1GE9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.45,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1GE9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1GE9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17B9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.43,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17B9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17B9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1RE6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 94.81,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1RE6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1RE6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AV5",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.82,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AV5",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AV5",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19S9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.7,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19S9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19S9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01431",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.36,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01431",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01431",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BL4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.8,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BL4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BL4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1LG4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.32,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1LG4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1LG4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AN2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.77,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AN2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AN2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1D69",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.3,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1D69",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1D69",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01613",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.83,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01613",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01613",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1U27",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.94,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1U27",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1U27",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01PI0",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.97,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01PI0",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01PI0",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC18C5",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.98,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC18C5",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC18C5",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC13J1",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.91,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC13J1",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC13J1",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1Z89",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.98,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1Z89",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1Z89",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC10E8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.2,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC10E8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC10E8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC15U3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.43,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC15U3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC15U3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1W25",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.13,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1W25",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1W25",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01IF1",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.95,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01IF1",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01IF1",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1U84",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.59,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1U84",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC1U84",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17I4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.92,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17I4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC17I4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC10X8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 101.41,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC10X8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC10X8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19H2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.29,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19H2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19H2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A211",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.73,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A211",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A211",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19Y7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.76,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19Y7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19Y7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BI0",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.02,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BI0",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01BI0",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01506",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.3,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01506",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01506",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19J8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.54,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19J8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109KC19J8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01E35",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01E35",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01E35",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AF8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.38,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AF8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K01AF8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A377",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 94.32,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A377",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF109K1A377",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01214",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.89,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01214",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01214",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01305",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.72,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01305",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01305",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01495",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.72,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01495",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01495",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01271",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.18,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01271",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01271",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01VR6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.75,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01VR6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01VR6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01VS4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.7,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01VS4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01VS4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01446",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01446",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01446",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01362",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 87.18,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01362",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01362",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01537",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.95,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01537",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01537",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01370",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 91.65,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01370",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01370",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01560",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.47,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01560",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01560",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01339",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 89.72,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01339",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01339",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01222",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 94.21,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01222",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01222",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01180",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.73,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01180",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01180",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01CT2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.15,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01CT2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01CT2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01BC0",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.95,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01BC0",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01BC0",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01T28",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 83.88,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01T28",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200K01T28",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1473",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 91.68,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1473",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1473",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1A48",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.19,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1A48",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1A48",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1V76",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.07,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1V76",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA1V76",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA15E8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.16,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA15E8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA15E8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA17O3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.1,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA17O3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA17O3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA13P9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.45,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA13P9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA13P9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA11W9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 89.53,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA11W9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA11W9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA13Y1",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.09,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA13Y1",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA13Y1",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA18Z7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.02,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA18Z7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KA18Z7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1092",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.08,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1092",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1092",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1159",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.65,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1159",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1159",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1290",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.72,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1290",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1290",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1357",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.62,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1357",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1357",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1415",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.03,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1415",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1415",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1472",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.94,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1472",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1472",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1530",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.0,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1530",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1530",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1654",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.99,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1654",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1654",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1787",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.97,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1787",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1787",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1AD3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.98,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1AD3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF200KB1AD3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01608",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 95.43,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01608",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01608",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01BE2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.07,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01BE2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01BE2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01CR2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 93.09,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01CR2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01CR2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BJ4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.85,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BJ4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BJ4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GH7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.62,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GH7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GH7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01LA9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.01,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01LA9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01LA9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1EB5",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 89.25,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1EB5",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1EB5",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GR6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.67,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GR6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GR6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GL9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GL9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GL9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01BB8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.91,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01BB8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01BB8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01574",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 93.35,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01574",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01574",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1AX7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.86,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1AX7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1AX7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01GF8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.09,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01GF8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01GF8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1JL3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1JL3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1JL3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KA1RT1",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.99,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KA1RT1",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KA1RT1",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IF7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.57,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IF7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IF7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1FF3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.75,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1FF3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1FF3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BV9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.49,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BV9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BV9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IL5",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IL5",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IL5",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IB6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.03,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IB6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IB6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IN1",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.34,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IN1",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IN1",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BN6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.97,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BN6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BN6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1CB9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "fail",
+      "value": 9975.0,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1CB9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1CB9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BZ0",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.92,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BZ0",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BZ0",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01KZ8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.02,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01KZ8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01KZ8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IP6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.46,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IP6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1IP6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GD6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GD6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GD6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BR7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BR7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1BR7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GF1",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.57,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GF1",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GF1",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1HL7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.79,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1HL7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1HL7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KA1RZ8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 90.18,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KA1RZ8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KA1RZ8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1HF9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.3,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1HF9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1HF9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GX4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.75,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GX4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1GX4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01426",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.4,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01426",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179K01426",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01323",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.86,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01323",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01323",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01406",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 93.77,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01406",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01406",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01927",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.02,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01927",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01927",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01AE0",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.36,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01AE0",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01AE0",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01968",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.62,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01968",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01968",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01AQ4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.89,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01AQ4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01AQ4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01489",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.8,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01489",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01489",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GB3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.94,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GB3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GB3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GK4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.12,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GK4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GK4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GE7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.8,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GE7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01GE7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01562",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.78,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01562",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01562",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01IE3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.95,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01IE3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01IE3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01HY3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 97.36,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01HY3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01HY3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01IM6",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.99,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01IM6",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204K01IM6",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KA1SH3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 91.64,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KA1SH3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KA1SH3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KA12G2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 88.55,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KA12G2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KA12G2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB12W7",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.44,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB12W7",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB12W7",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB15Z3",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.05,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB15Z3",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB15Z3",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB19Y8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.93,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB19Y8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KB19Y8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1097",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.09,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1097",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1097",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1279",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 89.1,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1279",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1279",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1550",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.98,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1550",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1550",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1BL9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.86,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1BL9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1BL9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1CB8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.53,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1CB8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1CB8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1BV8",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.96,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1BV8",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1BV8",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1CX2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.02,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1CX2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1CX2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1DD2",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 100.0,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1DD2",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1DD2",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1EH1",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 92.34,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1EH1",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF204KC1EH1",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01019",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 86.66,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01019",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01019",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01092",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 90.22,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01092",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01092",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01365",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.36,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01365",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF879O01365",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA11W9",
+      "check": "coverage_ter",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no TER row mapped to this portfolio"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KA1TX4",
+      "check": "coverage_ter",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no TER row mapped to this portfolio"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1AR9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1AR9",
+      "check": "coverage_ter",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no TER row mapped to this portfolio"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1CB9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1FO4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "BENCH_NIFTY50_HDFC_DG",
+      "check": "coverage_benchmark",
+      "level": "hard",
+      "status": "pass",
+      "value": true,
+      "threshold": "",
+      "detail": "benchmark NAV series present"
+    }
+  ],
+  "exceptions": [
+    {
+      "scheme_id": "INF109KA1TX4",
+      "reason": "no TER row mapped to this portfolio"
+    },
+    {
+      "scheme_id": "INF179KC1AR9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1CB9",
+      "reason": "hard check failed; no previous month available, row dropped"
+    },
+    {
+      "scheme_id": "INF200KA11W9",
+      "reason": "no TER row mapped to this portfolio"
+    },
+    {
+      "scheme_id": "INF204KC1FO4",
+      "reason": "no holdings rows in curated output"
+    }
+  ],
+  "replaced_from_previous": [],
+  "hard_failed_schemes": [
+    "INF179KC1CB9"
+  ],
+  "levels": {
+    "weight_sum": "hard",
+    "isin_format": "hard",
+    "duplicate_isin": "hard_unless_aggregated",
+    "contract_holdings": "hard",
+    "positive_weight": "hard",
+    "row_drift": "warn",
+    "coverage_holdings": "warn",
+    "coverage_ter": "warn",
+    "coverage_nav": "warn",
+    "coverage_benchmark": "hard"
+  },
+  "thresholds": {
+    "weight_sum": "80.0..105.0 pct of NAV",
+    "isin_format": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+    "duplicate_isin": "aggregated by sum before validation",
+    "row_drift": "+/-30% vs previous month",
+    "contract_holdings": "fundface.contract.validate_dataset('holdings')",
+    "positive_weight": "0 < weight_pct <= 100"
+  }
+}

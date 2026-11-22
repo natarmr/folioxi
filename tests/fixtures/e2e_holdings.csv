@@ -1,0 +1,4 @@
+as_of_month,scheme_id,amc,scheme_key,scheme_name,isin,name,industry,quantity,market_value_lakhs,weight,section,is_foreign,source_file,source_sheet,source_row
+2026-10,,HDFC,HDFC Flexi Cap Fund,HDFC Flexi Cap Fund,INE001A01036,Example Bank Ltd,Banks,100.0,500.0,0.45,Equity & Equity related | Listed,False,fixture.xlsx,EQ,7
+2026-10,,HDFC,HDFC Flexi Cap Fund,HDFC Flexi Cap Fund,INE002A01018,Example Steel Ltd,Steel,50.0,300.0,0.30,Equity & Equity related | Listed,False,fixture.xlsx,EQ,8
+2026-10,,HDFC,HDFC Flexi Cap Fund,HDFC Flexi Cap Fund,US0378331005,Example Technologies Inc,Technology,10.0,200.0,0.15,Equity & Equity related | Foreign Investments,True,fixture.xlsx,EQ,9

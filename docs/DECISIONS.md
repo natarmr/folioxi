@@ -161,3 +161,53 @@ Running log: decision, why, alternatives rejected. Update in place; newest at bo
   PII-checked Portfolio, rechecks output, and keeps nothing after the response. FastAPI is
   an optional extra because this run has no frontend.
 - **Rejected:** accepting PDF uploads server-side, adding FastAPI as a hard dependency.
+
+## 2026-11-22 — Track A ported onto the frozen v1 contract (no contract edits)
+- **Context:** my first pass used a self-authored interim contract before the shared
+  `src/fundface/contract/` package existed. That work is preserved on
+  `backup/track-a-precontract`; the live pipeline now writes Parquet datasets that
+  pass the shared `validate_dataset` with no changes to contract files.
+- **Why:** Track B consumes the frozen contract; a second schema would silently break
+  the engine.
+- **Rejected:** editing `docs/CONTRACT.md` to fit my interim columns; shipping the
+  old CSV datasets.
+
+## 2026-11-22 — Universe = top 150 by AMFI AAUM within the five target AMCs
+- **Why:** the global top-150 portfolio ranking spans ~25 AMCs; only 20–31% sits in
+  the five AMCs whose disclosures Track A fetches, which makes a 90% parse target
+  impossible. The five AMCs hold 215 equity/index portfolios (841 NAVAll rows),
+  enough for 150. Index funds are included: NAVAll files them under "Other Scheme -
+  Index Funds", not "Equity Scheme".
+- **Rejected:** reporting ~25% coverage against a 25-AMC universe. The global
+  ranking is recorded as a known gap in `PIPELINE_STATUS.md`.
+- **Note:** AMFI AAUM is reported in ₹ lakh; the pipeline divides by 100 for the
+  contract's `aum_cr` (₹ crore).
+
+## 2026-11-22 — Parser order by universe coverage: ICICI, HDFC, SBI, NIPPON, PPFAS
+- **Why:** the selected universe holds 47/38/35/27/3 schemes in those AMCs. The
+  earlier EDA order was by format complexity, not coverage.
+
+## 2026-11-22 — HDFC bulk fetch uses discovered links, never URL templates
+- **Why:** the disclosure page embeds its file list as JSON; 112 October files were
+  scraped and downloaded with a 1.2 s per-host gap, hash/ETag caching and
+  retry/backoff. Blocked hosts are reported as manual steps, not circumvented.
+
+## 2026-11-22 — Parser frames are a contract superset
+- **Why:** parsers cannot know a portfolio `scheme_id` before alias resolution, so
+  their frames carry both the official `holdings` columns and audit fields
+  (`scheme_key`, `source_file`, ...). Contract v1 allows additive columns; the
+  curated Parquet dataset contains exactly the official columns.
+
+## 2026-11-22 — Duplicate stock ISINs are aggregated, not dropped
+- **Why:** the contract key is `(month, scheme_id, stock_isin)`. A repeated ISIN in
+  one disclosure is summed into one `weight_pct` and the count is recorded in the
+  quality report, so no weight silently disappears.
+
+## 2026-11-22 — Hard checks replace a bad month with the previous good month
+- **Why:** weight sum, ISIN format, positive weight and contract validation are hard;
+  row drift and missing TER/NAV are warnings with an explained exception.
+
+## 2026-11-22 — Scheduling prepared; datacenter blocking untested
+- **Why:** no GitHub remote exists here, so a hosted-runner probe cannot be run. The
+  workflow records HTTP status from every run; fallback is a self-hosted runner or
+  local schedule. No evasion is attempted.
