@@ -25,6 +25,13 @@ WEIGHTS = {
     "RSK": 0.20,
 }
 
+# FEE anchors: 0.5% TER scores 99, 3.0% TER scores 1 (linear, slope 4000).
+# The contract's v1.0 ter dataset contains no benchmark row, so the stat must
+# not depend on it. The excess-vs-benchmark rupees are still reported when the
+# benchmark TER is available (e.g. from an injected provider).
+FEE_FLOOR_TER = 0.005
+FEE_SLOPE = 4000.0
+
 
 class Stats(BaseModel):
     model_config = ConfigDict(frozen=True)
@@ -88,17 +95,24 @@ def score_stats(
     else:
         ret = _score(50.0 + 490.0 * excess_return)
 
-    # FEE -- steeper slope than RET: fees are certain, returns are noisy.
-    if fees.excess_ter is None:
+    # FEE -- scored from absolute value-weighted Total TER so it works with the
+    # frozen v1.0 contract, which has no benchmark TER row. Steeper than RET:
+    # fees are certain and compound, returns are noisy.
+    if fees.weighted_ter is None:
         fee = None
         if fees.total_value <= 0:
             needs.append("FEE unavailable: current holding value is zero, so there is no base to weight fees by.")
         else:
-            needs.append("FEE unavailable: need Total TER for the held plan and for the benchmark fund.")
+            needs.append("FEE unavailable: need Total TER for the held plan.")
     else:
-        fee = _score(99.0 - 3000.0 * fees.excess_ter)
-        if fees.excess_ter < 0:
-            notes.append("Portfolio TER is below the benchmark; FEE is capped at 99.")
+        fee = _score(99.0 - FEE_SLOPE * max(0.0, fees.weighted_ter - FEE_FLOOR_TER))
+        if fees.weighted_ter <= FEE_FLOOR_TER:
+            notes.append("Portfolio TER is at or below the 0.5% anchor; FEE is capped at 99.")
+        if fees.excess_ter is None:
+            notes.append(
+                "FEE scored on absolute TER; benchmark TER absent from the contract, "
+                "so excess cost vs benchmark is not reported."
+            )
 
     # CON -- top-10 stock share and largest sector share, weighted 60/40.
     if concentration.total_exposure <= 0:

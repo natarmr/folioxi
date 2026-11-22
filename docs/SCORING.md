@@ -92,8 +92,12 @@ percent to a fraction) and compute:
 - `weighted_ter = Σ(value_f × TER_f) / Σ(value_f)` (schemes without a TER row are
   excluded and flagged),
 - `annual_cost_inr = Σ(value_f × TER_f)`,
-- `excess_ter = weighted_ter − benchmark_ter`,
-- `excess_cost_inr = excess_ter × total_value`.
+- `excess_ter = weighted_ter − benchmark_ter`, **when the benchmark TER is
+  available**, and `excess_cost_inr = excess_ter × total_value`.
+
+The frozen v1.0 contract has no benchmark row in its `ter` dataset, so the
+excess-cost analytic is `null` against real fixtures. The FEE *stat* is scored
+from the absolute `weighted_ter` (below) and does not depend on that row.
 
 Projection (explicit assumption, **not a forecast**): with 0% gross return and
 no further investments, `n-year cost = total_value × (1 − (1 − TER)^n)`. We
@@ -145,7 +149,7 @@ addition is a daily NAV series per scheme for the trailing 365 days.
 |---|---|---|
 | **DIV** | 1 fund → `60`; else `clamp(99 × (1 − (0.5·mean_pairwise + 0.5·duplicated_share)))` | Single fund is neutral because overlap needs 2+ funds. |
 | **RET** | `null` if XIRR missing; else `clamp(50 + 490·excess_return)` | ±1 percentage point of annual excess ≈ ∓5 points. |
-| **FEE** | `null` if TER or benchmark TER missing; else `clamp(99 − 3000·excess_ter)` | Each 1 pp of extra fee ≈ 30 points. Capped at 99 if cheaper than benchmark. |
+| **FEE** | `null` if no TER data; else `clamp(99 − 4000·max(weighted_ter − 0.005, 0))` | 0.5% TER → 99; 3.0% TER → 1. Each extra 1 pp costs 40 points. |
 | **CON** | `null` if no holdings; else `clamp(99 × (1 − (0.6·top10_share + 0.4·top_sector_share)))` | Foreign is reported but not penalised by itself. |
 | **DSC** | 0 SIPs → `0`; else `clamp(99 × (0.6·continuity + 0.4·regularity))` | Brand-new SIPs score low on continuity by design. |
 | **RSK** | `null` if no NAV history; else `clamp(99 − 490·max(0, vol − 0.10))` | 10% vol → 99 (calm); 30% vol → 1 (wild). |
@@ -182,13 +186,16 @@ the Result says how many of six were used.
 
 1. **Single fund → DIV 60, not 99.** Overlap is undefined with one fund; a
    neutral score avoids rewarding an empty comparison.
-2. **RET/FEE slopes are different (490 vs 3000).** Returns are noisy, so ±10 pp
-   of excess moves the score ~49 points. Fees are certain, so 1 pp of excess
-   cost moves ~30 points. A typical Regular plan (~1.5 pp above a Direct index
-   fund) scores ~55.
-3. **FEE is relative to the benchmark fund's TER**, not absolute. A Direct
-   index-fund investor scores near 99 by construction. We still disclose the
-   rupee cost and the 10/20-year projections.
+2. **RET/FEE slopes are different (490 vs 4000).** Returns are noisy, so ±10 pp
+   of excess moves the score ~49 points. Fees are certain, so 1 pp above the
+   0.5% anchor moves 40 points. A typical Regular plan (~2.1%) scores ~33; a
+   cheap Direct plan (~0.7%) scores ~91.
+3. **FEE is scored on absolute weighted TER**, not relative to the benchmark.
+   This is deliberate: Track A's frozen v1.0 `ter` dataset has no benchmark row,
+   so a relative score would make FEE unavailable against the real contract.
+   The benchmark comparison is still reported in `analytics.fees` when a
+   provider supplies it, and the rupee cost plus 10/20-year projections are
+   always shown. No benchmark TER is invented.
 4. **CON ignores a single large sector only through `top_sector_share` (40%).**
    Top-10 is weighted 60%. Foreign exposure is reported but not penalised.
 5. **RSK assumes constant current weights** and a 10% "calm" threshold.
@@ -207,7 +214,8 @@ the Result says how many of six were used.
 - **RET was pinned at 1 or 99** because synthetic purchase prices made returns
   extreme. Re-centred the synthetic buy prices; the clamp remains intentional.
 - **FEE was 83 for two Regular plans** with the original 1000 slope. Raised the
-  slope to 3000 so a typical Regular plan lands near 55.
+  slope to 3000, then to 4000 with an absolute-TER anchor so a typical Regular
+  plan lands near 33 and no benchmark TER row is needed.
 - **"SIP Machine" swallowed every archetype** when it was checked early. Moved
   it near the end of the priority list.
 - **A fully redeemed portfolio scored gold.** Now produces blank stats and
@@ -222,16 +230,16 @@ used or committed. These results are from the committed code at this revision.
 
 | portfolio | DIV | RET | FEE | CON | DSC | RSK | overall | tier | archetype |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| good_diversified | 70 | 99 | 77 | 67 | 92 | 99 | 86 | icon | The All-Rounder |
-| bad_overlapper (8 near-identical large caps) | 20 | 99 | 84 | 53 | 92 | 99 | 77 | gold | The Overlapper |
-| brand_new_sip (1 installment) | 60 | 56 | 87 | 49 | 59 | 86 | 67 | gold | The Mixed Bag |
-| heavy_redemptions | 60 | 1 | 87 | 49 | 97 | 86 | 61 | gold | The Underperformer |
+| good_diversified | 70 | 99 | 66 | 67 | 92 | 99 | 84 | icon | The All-Rounder |
+| bad_overlapper (8 near-identical large caps) | 20 | 99 | 75 | 53 | 92 | 99 | 76 | gold | The Overlapper |
+| brand_new_sip (1 installment) | 60 | 56 | 79 | 49 | 59 | 86 | 65 | gold | The Mixed Bag |
+| heavy_redemptions | 60 | 1 | 79 | 49 | 97 | 86 | 60 | gold | The Underperformer |
 | single_index | 60 | 99 | 99 | 83 | 92 | 97 | 89 | icon | The All-Rounder |
-| only_index_funds | 2 | 99 | 99 | 83 | 92 | 99 | 81 | icon | Index Hugger |
-| single_fund | 60 | 52 | 87 | 49 | 92 | 86 | 71 | gold | SIP Machine |
-| concentrated | 60 | 99 | 72 | 29 | 92 | 48 | 67 | gold | The Concentrator |
-| high_fee (Regular plans) | 2 | 67 | 52 | 49 | 92 | 99 | 62 | gold | The Fee Payer |
-| volatile | 60 | 99 | 69 | 24 | 92 | 1 | 57 | silver | The Rollercoaster |
+| only_index_funds | 2 | 99 | 97 | 83 | 92 | 99 | 81 | icon | Index Hugger |
+| single_fund | 60 | 52 | 79 | 49 | 92 | 86 | 70 | gold | SIP Machine |
+| concentrated | 60 | 99 | 59 | 29 | 92 | 48 | 65 | gold | The Concentrator |
+| high_fee (Regular plans) | 2 | 67 | 33 | 49 | 92 | 99 | 60 | gold | The Fee Payer |
+| volatile | 60 | 99 | 55 | 24 | 92 | 1 | 55 | silver | The Rollercoaster |
 | unmapped_scheme | — | — | — | — | — | — | 0 | bronze | No Open Holdings |
 | zero_value | — | — | — | — | — | — | 0 | bronze | No Open Holdings |
 
@@ -241,10 +249,11 @@ RSK 1; the concentrated fund gets CON 29; the Regular-plan portfolio gets FEE 52
 a brand-new SIP gets DSC 59; heavy redemptions get RET 1. Single-fund cases show
 DIV 60 by design. The two empty portfolios are flagged rather than scored.
 
-### Known data gap from Track A's v1.0 fixture
+### Known data gap from Track A's v1.0 fixture (closed for scoring)
 The curated `ter` dataset has no row for the benchmark fund
-(`BENCH_NIFTY50_HDFC_DG`), so **`benchmark_ter()` returns `None` and FEE is
-unavailable when running against the real fixtures**. The synthetic test
-provider supplies a benchmark TER so the FEE formula is fully tested. Smallest
-data addition: one row in `data/curated/<month>/ter.parquet` for the benchmark
-scheme, Direct plan, Oct 2026 Total TER.
+(`BENCH_NIFTY50_HDFC_DG`), so `benchmark_ter()` returns `None` and the
+**excess-cost-vs-benchmark analytic** is `null` against real fixtures. FEE is no
+longer blocked by this: it is scored from absolute value-weighted TER. The
+synthetic provider still supplies a benchmark TER, so the excess-cost arithmetic
+is tested too. If the benchmark row is later added to `ter.parquet`, the rupee
+difference appears automatically with no engine change.

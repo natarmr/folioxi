@@ -135,12 +135,15 @@ response.
 - **Verified:** XIRR golden values and independent solver agreement; overlap
   symmetry/bounds; fee projection arithmetic; 12 synthetic portfolios; full
   end-to-end from a casparser-shaped dict; adapter reads real v1.0 fixtures.
-- **Missing from Track A's v1.0 fixture:** the `ter` dataset has **no benchmark
-  row**, so `benchmark_ter()` is `None` and **FEE is unavailable** when using
-  the real contract data. The synthetic provider covers the formula. Smallest
-  addition: one benchmark row in `ter.parquet` (Direct plan, Oct 2026 Total TER).
+- **Benchmark TER missing from Track A's v1.0 fixture:** the `ter` dataset has
+  **no benchmark row**, so `benchmark_ter()` is `None` and
+  `analytics.fees.excess_ter` / `excess_cost_inr` are `null` against real
+  fixtures. FEE is **not** blocked: it is scored from absolute value-weighted
+  TER with a documented 0.5%–3.0% anchor. Adding one benchmark row to
+  `ter.parquet` would populate the excess-cost fields with no engine change.
 - **Assumed:** contract weights are percent (the adapter divides by 100); the
   benchmark is the fund identified by `BENCHMARK` in the contract. Both are
   taken from the tagged contract, not guessed.
-- **Not built:** frontend/card rendering (out of scope this run); the HTTP
-  endpoint is optional and untested here because FastAPI is not installed.
+- **Not built:** frontend/card rendering (out of scope this run). The HTTP
+  endpoint is optional; its test skips when the `api` extra is absent and passes
+  under `uv run --extra api python -m pytest -q`.

@@ -145,11 +145,24 @@ Running log: decision, why, alternatives rejected. Update in place; newest at bo
   reference bundle. We say so and name the data addition instead of inventing a proxy.
 - **Rejected:** using fund-category volatility as a stand-in, silently ignoring the gap.
 
-## 2026-11-22 — Scoring slopes: RET 490, FEE 3000; FEE benchmark row missing in fixture
+## 2026-11-22 — Scoring slopes: RET 490, FEE 4000 on absolute TER
 - **Why:** returns are noisy (±10pp ≈ ±49 points), fees are certain and compound
-  (1pp ≈ 30 points). The committed v1.0 `ter` dataset has no benchmark row, so FEE is
-  `null` against real fixtures; the synthetic provider tests the formula fully.
-- **Rejected:** inventing a benchmark TER, using base TER, hiding the unavailability.
+  (1pp above a 0.5% anchor ≈ 40 points). Score FEE from absolute value-weighted TER
+  so it works with the frozen v1.0 contract, which has no benchmark TER row.
+- **Rejected:** making FEE depend on a missing row, inventing a benchmark TER,
+  using base TER.
+
+## 2026-11-23 — Closed the fee gap after Track A finished
+- **Context:** Track A's final curated `ter` dataset still has no benchmark row; they
+  treat the benchmark as a NAV-only reference. Rather than edit a frozen contract
+  dataset, the engine scores FEE from absolute TER and keeps the benchmark comparison
+  as optional analytics when a provider supplies it.
+- **Why:** a card stat must be computable from the shipped contract without fabricating
+  data. The rupee cost and 10/20-year projections are unchanged.
+- **Rejected:** adding a guessed benchmark TER row to the contract fixture, leaving FEE
+  blank on real portfolios.
+- **Also:** merged Track A's final branch, split the two `test_e2e.py` files into
+  engine/pipeline versions, and added a tested optional `POST /analyze` endpoint.
 
 ## 2026-11-22 — Zero-value portfolios get blank stats and "No Open Holdings"
 - **Why:** a fully redeemed portfolio has nothing to describe for DIV/CON/FEE/RSK; scoring

@@ -76,6 +76,12 @@ def fee_drag(portfolio: Portfolio, reference: ReferenceData, horizons: tuple[int
     excess_cost = (
         excess_ter * total_value if excess_ter is not None else None
     )
+    if benchmark_ter is None:
+        notes.append(
+            "Benchmark Total TER is not in the curated contract; the rupee "
+            "difference vs benchmark is not reported. The FEE stat is scored "
+            "from the absolute value-weighted TER instead."
+        )
 
     projection: dict[str, float] = {}
     if weighted_ter is not None:
