@@ -19,8 +19,18 @@ ALIAS_COLUMNS = ["variant_name", "scheme_id", "match_score", "method"]
 UNMATCHED_COLUMNS = ["amc", "variant_name", "suggested_scheme_id", "score", "reason"]
 
 
+EXTRA_STOP = {"and", "the", "for", "with", "via", "of"}
+
+
 def compact(name: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", normalize_name(str(name)))
+    """Order-independent token key. Splits `nifty50` into `nifty 50` and drops
+    conjunctions, so `Exports & Services` and `Exports and Services` match exactly.
+    """
+    s = str(name).lower()
+    s = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", s)
+    s = normalize_name(s)
+    tokens = [t for t in re.findall(r"[a-z0-9]+", s) if t not in EXTRA_STOP]
+    return "".join(sorted(set(tokens)))
 
 
 def load_committed(path: Path = SEED_PATH) -> pd.DataFrame:
