@@ -72,7 +72,17 @@ Within 1.x, additive only. Anything that removes or reinterprets a column needs 
 bump and an entry in `docs/CONTRACT_CHANGES.md`. Neither track edits contract files;
 they propose changes in that changelog and I apply them.
 
+## An awkward discovery
+
+When I went to create the worktrees, two already existed with the branch names I needed.
+They held uncommitted parser and engine files, and Track A's branch was built on an
+earlier, different contract module. I did not delete any of it. I renamed those branches
+to `backup/track-a-precontract` and `backup/track-b-precontract`, moved the
+`contract-v1.0` tag to the final commit, and created two clean worktrees from `main`.
+The old work is still there if anyone wants it; the new tracks share exactly one
+contract.
+
 ## What's next
 
-Tag `contract-v1.0`, create the two worktrees, and let Track A and Track B start with
-nothing but this contract and the fixtures in common.
+Track A and Track B can start now, each with nothing but this contract and the fixtures
+in common.

@@ -105,3 +105,15 @@ Running log: decision, why, alternatives rejected. Update in place; newest at bo
 - **Why:** row-level models give exact nullability/enum checks with a tiny dependency;
   pyarrow handles Parquet. Fixtures are the default `DATA_ROOT`.
 - **Rejected:** pandera (heavier, version-sensitive), each track writing its own reader.
+
+## 2026-11-22 — Preserved pre-existing track work before creating clean worktrees
+- **Context:** two worktrees already existed with the requested branch names, uncommitted
+  parser/engine work, and a different, earlier contract implementation.
+- **Decision:** renamed their branches to `backup/track-a-precontract` and
+  `backup/track-b-precontract` (all files preserved), force-moved `contract-v1.0` to the
+  final contract commit, then created `../gitcas-track-a` and `../gitcas-track-b` from
+  clean `main`.
+- **Why:** deleting or overwriting unfamiliar uncommitted work is unsafe; the parallel
+  tracks must start from the frozen contract, not from a different one.
+- **Rejected:** removing the old worktrees, force-moving the branches onto main, running
+  the tracks against two different contracts.
