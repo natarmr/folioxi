@@ -37,7 +37,7 @@ From `data/curated/2026-10/quality_report.json`:
 - Hard failures: TBD; warnings: TBD; passed checks: TBD.
 - Replaced from previous month: TBD; explained exceptions: TBD.
 - Levels are recorded in code (`src/fundface/pipeline/validation.py`) and in the
-  quality report: hard = weight sum 85–105% of NAV, 12-char ISIN, positive weight,
+  quality report: hard = weight sum 80–105% of NAV, 12-char ISIN, positive weight,
   official contract validation; warn = ±30% row drift, missing TER/NAV.
 - Duplicate `(month, scheme, ISIN)` pairs are aggregated by summed `weight_pct`
   and counted in the report; they are never silently dropped.

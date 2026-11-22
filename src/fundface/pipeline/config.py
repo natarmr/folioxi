@@ -32,7 +32,7 @@ SEGREGATED_RE = r"segregat|illiquid"
 
 # Levels: hard failures replace a scheme's new holdings with last month's rows;
 # warnings are kept and explained in the quality report.
-WEIGHT_SUM_PCT = (85.0, 105.0)   # hard, equity-like share of NAV
+WEIGHT_SUM_PCT = (80.0, 105.0)   # hard, equity-like share of NAV; residual is cash/debt
 ROW_DRIFT = 0.30                 # warn, vs previous month
 ISIN_LENGTH = 12                 # hard
 

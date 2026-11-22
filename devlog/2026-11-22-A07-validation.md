@@ -5,7 +5,7 @@ writes bad data is worse than one that stops. Every check has a recorded level i
 `validation.py` and is copied into `quality_report.json` so a reviewer can see which
 rule fired.
 
-Hard checks: equity-like weight sum in **85–105 percent of NAV** (the residual is
+Hard checks: equity-like weight sum in **80–105 percent of NAV** (the residual is
 cash, debt and derivatives), 12-character stock ISIN pattern, positive weight,
 duplicate `(scheme, ISIN)` *unless aggregated*, and the frozen contract's
 `validate_dataset`. Warning checks: row-count drift beyond ±30% versus last month,

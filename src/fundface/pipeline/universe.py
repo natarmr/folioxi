@@ -26,7 +26,7 @@ BENCH_EXCLUDE_RE = re.compile(r"value\s*20|next\s*50|equal\s*weight|low\s*volati
 # NAVAll files debt index funds under the same "Other Scheme - Index Funds" label
 # as equity index funds. They are out of v1 scope even though the label says index.
 DEBT_INDEX_RE = re.compile(
-    r"\bbond\b|\bsdl\b|g\s*sec|gilt|crisil|\bdebt\b|maturity|fixed\s+income|treasury",
+    r"\bbond\b|\bsdl\b|g[-\s]*sec|gilt|crisil|\bdebt\b|maturity|fixed\s+income|treasury",
     re.I,
 )
 
