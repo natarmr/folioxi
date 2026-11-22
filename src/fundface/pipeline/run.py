@@ -258,7 +258,7 @@ def run_month(month: str = DEFAULT_MONTH, *, amc: str | None = None,
     if verbose:
         print(f"  fetching NAV history for {len(nav_plans)} codes", flush=True)
     nav_hist, nav_missing = amfi.fetch_nav_history(
-        nav_plans, from_date=f"{int(month[:4]) - 3}-{month[5:]}-01", to_date=month_end(month)
+        nav_plans, from_date=f"{int(month[:4]) - 2}-{month[5:]}-01", to_date=month_end(month)
     )
     log["nav"] = {"rows": len(nav_hist), "codes": nav_hist["amfi_code"].nunique(),
                   "fetch_errors": len(nav_missing)}

@@ -195,59 +195,78 @@ def parse_ter(path: Path, month: str) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ NAV history
+def month_end_dates(from_date: str, to_date: str) -> list[str]:
+    """Calendar month ends in [from_date, to_date], inclusive."""
+    import calendar
+
+    out: list[str] = []
+    y, m = int(from_date[:4]), int(from_date[5:7])
+    end_y, end_m = int(to_date[:4]), int(to_date[5:7])
+    while (y, m) <= (end_y, end_m):
+        day = calendar.monthrange(y, m)[1]
+        d = f"{y:04d}-{m:02d}-{day:02d}"
+        if from_date <= d <= to_date:
+            out.append(d)
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    return out
+
+
 def fetch_nav_history(
     scheme_plans: dict[str, dict[str, Any]],
     *,
     from_date: str,
     to_date: str,
-    pause: float = 0.35,
+    pause: float = 0.5,
 ) -> tuple[pd.DataFrame, list[str]]:
-    """Daily NAV in the contract `nav_history` schema.
+    """NAV history in the contract schema, sampled at month ends.
 
-    `scheme_plans` maps a primary AMFI code to `{scheme_id, plan, option,
-    is_benchmark}`. Responses are cached per code under data/interim/nav_history
-    so a rerun resumes without re-fetching.
+    The per-scheme `history` endpoint times out on multi-year ranges in this
+    environment, so we use AMFI's `all_navs_for_date` endpoint once per month end.
+    That covers every in-universe code with ~24 requests instead of 150 slow ones.
+    Responses are cached per date under data/interim/nav_dates for resumability.
     """
-    cache = INTERIM / "nav_history"
+    cache = INTERIM / "nav_dates"
     cache.mkdir(parents=True, exist_ok=True)
     client = AMFIClient()
     rows: list[dict[str, Any]] = []
     missing: list[str] = []
-    for code, meta in sorted(scheme_plans.items()):
-        dest = cache / f"{code}.json"
+    dates = month_end_dates(from_date, to_date)
+    for date_str in dates:
+        dest = cache / f"{date_str}.json"
         if dest.exists():
             payload = json.loads(dest.read_text(encoding="utf-8"))
         else:
             try:
-                payload = retry_call(client.nav.history, sd_id=code,
-                                     from_date=from_date, to_date=to_date, attempts=3)
-            except Exception as exc:  # noqa: BLE001 - one bad scheme must not stop the run
-                missing.append(f"{code}: {type(exc).__name__}: {exc}")
+                payload = retry_call(client.nav.all_navs_for_date, date_str, attempts=2)
+            except Exception as exc:  # noqa: BLE001 - one bad date must not stop the run
+                missing.append(f"{date_str}: {type(exc).__name__}: {exc}")
                 continue
             dest.write_text(json.dumps(payload), encoding="utf-8")
             time.sleep(pause)
-        groups = (payload or {}).get("nav_groups", []) if isinstance(payload, dict) else []
-        for record in (groups[0].get("historical_records", []) if groups else []):
-            value = record.get("nav")
-            if value in (None, "", "-"):
-                continue
-            try:
-                nav = float(str(value).replace(",", ""))
-            except ValueError:
-                continue
-            if nav <= 0:
-                continue
-            d = str(record.get("date", ""))[:10]
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
-                rows.append({
-                    "date": d,
-                    "amfi_code": str(code),
-                    "scheme_id": str(meta.get("scheme_id") or ""),
-                    "nav": nav,
-                    "plan": str(meta.get("plan") or "unknown"),
-                    "option": str(meta.get("option") or "unknown"),
-                    "is_benchmark": bool(meta.get("is_benchmark", False)),
-                })
+        for amc_group in payload if isinstance(payload, list) else []:
+            for scheme in amc_group.get("schemes", []):
+                for nav_row in scheme.get("navs", []):
+                    code = str(nav_row.get("SD_ID", "")).strip()
+                    meta = scheme_plans.get(code)
+                    if not meta:
+                        continue
+                    try:
+                        value = float(str(nav_row.get("hNAV_Amt", "")).replace(",", ""))
+                    except (TypeError, ValueError):
+                        continue
+                    if value <= 0:
+                        continue
+                    rows.append({
+                        "date": date_str,
+                        "amfi_code": code,
+                        "scheme_id": str(meta.get("scheme_id") or ""),
+                        "nav": value,
+                        "plan": str(meta.get("plan") or "unknown"),
+                        "option": str(meta.get("option") or "unknown"),
+                        "is_benchmark": bool(meta.get("is_benchmark", False)),
+                    })
     df = pd.DataFrame(rows, columns=NAV_COLUMNS)
     if not df.empty:
         df = df.drop_duplicates(["date", "amfi_code"], keep="last").sort_values(["amfi_code", "date"])
