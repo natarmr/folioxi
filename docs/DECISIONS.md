@@ -117,3 +117,47 @@ Running log: decision, why, alternatives rejected. Update in place; newest at bo
   tracks must start from the frozen contract, not from a different one.
 - **Rejected:** removing the old worktrees, force-moving the branches onto main, running
   the tracks against two different contracts.
+
+## 2026-11-22 — Engine reads data only through the shared contract adapter
+- **Why:** CONTRACT.md v1.0 and `fundface.contract` are the single source of truth;
+  the engine maps their rows/units to its own small `ReferenceData` protocol in one
+  file (`engine/contract_adapter.py`). Contract weights/TER are percent and are
+  divided by 100 in that adapter only.
+- **Rejected:** reading Parquet files in the engine, duplicating loaders, guessing units.
+
+## 2026-11-22 — Unmapped schemes are reported, never silently dropped
+- **Why:** a joined-away scheme would silently corrupt overlap, concentration and fees;
+  the Result has an explicit `unmapped_schemes` list and a warning count.
+- **Rejected:** skipping unmapped schemes without a trace, faking a mapping by fuzzy name.
+
+## 2026-11-22 — Repeated holdings of the same scheme are merged before overlap
+- **Why:** two CAS folios of one scheme are one fund economically; leaving them separate
+  made every stock look "duplicated" and collapsed DIV to ~20 for a single fund.
+- **Rejected:** treating each folio as a distinct fund (false overlap signal).
+
+## 2026-11-22 — XIRR uses grid bracketing + bisection; Newton is only a cross-check
+- **Why:** bisection cannot diverge near r=-1 and handles all-negative/short/zero-value
+  flows without a guess; the independent Newton solver agrees to 1e-6 on random sets.
+- **Rejected:** Newton as the production solver, returning a rate when no sign change exists.
+
+## 2026-11-22 — RSK is current-basket constant-weight volatility, not historical account risk
+- **Why:** account-level unit history (past SIPs/switches/redemptions) is not in the
+  reference bundle. We say so and name the data addition instead of inventing a proxy.
+- **Rejected:** using fund-category volatility as a stand-in, silently ignoring the gap.
+
+## 2026-11-22 — Scoring slopes: RET 490, FEE 3000; FEE benchmark row missing in fixture
+- **Why:** returns are noisy (±10pp ≈ ±49 points), fees are certain and compound
+  (1pp ≈ 30 points). The committed v1.0 `ter` dataset has no benchmark row, so FEE is
+  `null` against real fixtures; the synthetic provider tests the formula fully.
+- **Rejected:** inventing a benchmark TER, using base TER, hiding the unavailability.
+
+## 2026-11-22 — Zero-value portfolios get blank stats and "No Open Holdings"
+- **Why:** a fully redeemed portfolio has nothing to describe for DIV/CON/FEE/RSK; scoring
+  it from leftover realised return produced a misleading gold rating.
+- **Rejected:** assigning arbitrary neutral values, keeping the old gold rating.
+
+## 2026-11-22 — Optional FastAPI endpoint accepts no CAS file
+- **Why:** a CAS must never reach a server (v1 scope). The endpoint takes an already-reduced
+  PII-checked Portfolio, rechecks output, and keeps nothing after the response. FastAPI is
+  an optional extra because this run has no frontend.
+- **Rejected:** accepting PDF uploads server-side, adding FastAPI as a hard dependency.

@@ -1,0 +1,739 @@
+{
+  "$defs": {
+    "AggregateStock": {
+      "properties": {
+        "isin": {
+          "title": "Isin",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "industry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Industry"
+        },
+        "exposure": {
+          "title": "Exposure",
+          "type": "number"
+        },
+        "fund_count": {
+          "title": "Fund Count",
+          "type": "integer"
+        },
+        "is_foreign": {
+          "default": false,
+          "title": "Is Foreign",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "isin",
+        "exposure",
+        "fund_count"
+      ],
+      "title": "AggregateStock",
+      "type": "object"
+    },
+    "Analytics": {
+      "properties": {
+        "xirr": {
+          "$ref": "#/$defs/XirrResult"
+        },
+        "benchmark": {
+          "$ref": "#/$defs/BenchmarkResult"
+        },
+        "excess_return": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excess Return"
+        },
+        "overlap": {
+          "$ref": "#/$defs/OverlapResult"
+        },
+        "fees": {
+          "$ref": "#/$defs/FeeResult"
+        },
+        "concentration": {
+          "$ref": "#/$defs/ConcentrationResult"
+        },
+        "discipline": {
+          "$ref": "#/$defs/DisciplineResult"
+        },
+        "volatility": {
+          "$ref": "#/$defs/VolatilityResult"
+        }
+      },
+      "required": [
+        "xirr",
+        "benchmark",
+        "overlap",
+        "fees",
+        "concentration",
+        "discipline",
+        "volatility"
+      ],
+      "title": "Analytics",
+      "type": "object"
+    },
+    "BenchmarkResult": {
+      "properties": {
+        "benchmark_xirr": {
+          "$ref": "#/$defs/XirrResult"
+        },
+        "terminal_value": {
+          "default": 0.0,
+          "title": "Terminal Value",
+          "type": "number"
+        },
+        "units_tracked": {
+          "default": 0.0,
+          "title": "Units Tracked",
+          "type": "number"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "benchmark_xirr"
+      ],
+      "title": "BenchmarkResult",
+      "type": "object"
+    },
+    "ConcentrationResult": {
+      "properties": {
+        "top10_share": {
+          "default": 0.0,
+          "title": "Top10 Share",
+          "type": "number"
+        },
+        "top10_stocks": {
+          "items": {
+            "$ref": "#/$defs/AggregateStock"
+          },
+          "title": "Top10 Stocks",
+          "type": "array"
+        },
+        "sectors": {
+          "items": {
+            "$ref": "#/$defs/SectorExposure"
+          },
+          "title": "Sectors",
+          "type": "array"
+        },
+        "foreign_share": {
+          "default": 0.0,
+          "title": "Foreign Share",
+          "type": "number"
+        },
+        "hhi": {
+          "default": 0.0,
+          "title": "Hhi",
+          "type": "number"
+        },
+        "total_exposure": {
+          "default": 0.0,
+          "title": "Total Exposure",
+          "type": "number"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "ConcentrationResult",
+      "type": "object"
+    },
+    "DisciplineResult": {
+      "properties": {
+        "sip_count": {
+          "default": 0,
+          "title": "Sip Count",
+          "type": "integer"
+        },
+        "active_months": {
+          "default": 0,
+          "title": "Active Months",
+          "type": "integer"
+        },
+        "span_months": {
+          "default": 0,
+          "title": "Span Months",
+          "type": "integer"
+        },
+        "continuity": {
+          "default": 0.0,
+          "title": "Continuity",
+          "type": "number"
+        },
+        "regularity": {
+          "default": 0.0,
+          "title": "Regularity",
+          "type": "number"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "DisciplineResult",
+      "type": "object"
+    },
+    "FeeResult": {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/FeeRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "total_value": {
+          "default": 0.0,
+          "title": "Total Value",
+          "type": "number"
+        },
+        "weighted_ter": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weighted Ter"
+        },
+        "annual_cost_inr": {
+          "default": 0.0,
+          "title": "Annual Cost Inr",
+          "type": "number"
+        },
+        "benchmark_ter": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benchmark Ter"
+        },
+        "excess_ter": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excess Ter"
+        },
+        "excess_cost_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excess Cost Inr"
+        },
+        "projection": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Projection",
+          "type": "object"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "FeeResult",
+      "type": "object"
+    },
+    "FeeRow": {
+      "properties": {
+        "scheme_id": {
+          "title": "Scheme Id",
+          "type": "string"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Plan"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "ter": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ter"
+        },
+        "annual_cost_inr": {
+          "title": "Annual Cost Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scheme_id",
+        "plan",
+        "value",
+        "ter",
+        "annual_cost_inr"
+      ],
+      "title": "FeeRow",
+      "type": "object"
+    },
+    "OverlapResult": {
+      "properties": {
+        "pairs": {
+          "items": {
+            "$ref": "#/$defs/PairOverlap"
+          },
+          "title": "Pairs",
+          "type": "array"
+        },
+        "n_funds": {
+          "default": 0,
+          "title": "N Funds",
+          "type": "integer"
+        },
+        "mean_pairwise": {
+          "default": 0.0,
+          "title": "Mean Pairwise",
+          "type": "number"
+        },
+        "max_pairwise": {
+          "default": 0.0,
+          "title": "Max Pairwise",
+          "type": "number"
+        },
+        "duplicated_share": {
+          "default": 0.0,
+          "title": "Duplicated Share",
+          "type": "number"
+        },
+        "top_duplicated": {
+          "items": {
+            "$ref": "#/$defs/AggregateStock"
+          },
+          "title": "Top Duplicated",
+          "type": "array"
+        },
+        "total_exposure": {
+          "default": 0.0,
+          "title": "Total Exposure",
+          "type": "number"
+        },
+        "equity_coverage": {
+          "default": 0.0,
+          "title": "Equity Coverage",
+          "type": "number"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "OverlapResult",
+      "type": "object"
+    },
+    "PairOverlap": {
+      "properties": {
+        "scheme_a": {
+          "title": "Scheme A",
+          "type": "string"
+        },
+        "scheme_b": {
+          "title": "Scheme B",
+          "type": "string"
+        },
+        "overlap": {
+          "title": "Overlap",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scheme_a",
+        "scheme_b",
+        "overlap"
+      ],
+      "title": "PairOverlap",
+      "type": "object"
+    },
+    "SectorExposure": {
+      "properties": {
+        "sector": {
+          "title": "Sector",
+          "type": "string"
+        },
+        "exposure": {
+          "title": "Exposure",
+          "type": "number"
+        }
+      },
+      "required": [
+        "sector",
+        "exposure"
+      ],
+      "title": "SectorExposure",
+      "type": "object"
+    },
+    "Stats": {
+      "properties": {
+        "DIV": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Div"
+        },
+        "RET": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ret"
+        },
+        "FEE": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fee"
+        },
+        "CON": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Con"
+        },
+        "DSC": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dsc"
+        },
+        "RSK": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rsk"
+        }
+      },
+      "title": "Stats",
+      "type": "object"
+    },
+    "UnmappedScheme": {
+      "description": "A CAS scheme we could not join to a canonical scheme_id.\n\nWe report these rather than dropping them, so the caller can see exactly what\nthe engine did not understand. No folio or investor data is stored here.",
+      "properties": {
+        "scheme_name": {
+          "title": "Scheme Name",
+          "type": "string"
+        },
+        "isin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isin"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scheme_name",
+        "reason"
+      ],
+      "title": "UnmappedScheme",
+      "type": "object"
+    },
+    "VolatilityResult": {
+      "properties": {
+        "annualized_vol": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annualized Vol"
+        },
+        "daily_obs": {
+          "default": 0,
+          "title": "Daily Obs",
+          "type": "integer"
+        },
+        "coverage": {
+          "default": 0.0,
+          "title": "Coverage",
+          "type": "number"
+        },
+        "window_days": {
+          "default": 365,
+          "title": "Window Days",
+          "type": "integer"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "VolatilityResult",
+      "type": "object"
+    },
+    "XirrResult": {
+      "properties": {
+        "rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate"
+        },
+        "npv_at_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Npv At Rate"
+        },
+        "iterations": {
+          "default": 0,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "span_days": {
+          "default": 0,
+          "title": "Span Days",
+          "type": "integer"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "XirrResult",
+      "type": "object"
+    }
+  },
+  "description": "Everything on the card, plus the numbers needed to reproduce it.\n\nDeliberately free of PAN / name / email / phone / address / folio. Only public\nfund identifiers and derived numbers appear.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "as_of": {
+      "title": "As Of",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "n_schemes": {
+      "title": "N Schemes",
+      "type": "integer"
+    },
+    "unmapped_schemes": {
+      "items": {
+        "$ref": "#/$defs/UnmappedScheme"
+      },
+      "title": "Unmapped Schemes",
+      "type": "array"
+    },
+    "stats": {
+      "$ref": "#/$defs/Stats"
+    },
+    "overall": {
+      "title": "Overall",
+      "type": "integer"
+    },
+    "tier": {
+      "title": "Tier",
+      "type": "string"
+    },
+    "archetype": {
+      "title": "Archetype",
+      "type": "string"
+    },
+    "analytics": {
+      "$ref": "#/$defs/Analytics"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "data_needs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Data Needs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "as_of",
+    "source",
+    "n_schemes",
+    "stats",
+    "overall",
+    "tier",
+    "archetype",
+    "analytics"
+  ],
+  "title": "Result",
+  "type": "object"
+}
