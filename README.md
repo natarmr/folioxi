@@ -28,3 +28,16 @@ uv run pytest      # run tests
 
 Raw data lives in `data/raw/` and is gitignored; every download is recorded in
 `data/MANIFEST.csv`. No personal CAS data is ever fetched or committed in this repo.
+
+## Track A — monthly data pipeline
+
+This branch builds the frozen contract datasets in `docs/CONTRACT.md`.
+
+```bash
+uv run pipeline run --month 2026-10          # idempotent; no-op if inputs unchanged
+uv run pipeline run --month 2026-10 --amc HDFC --resume
+```
+
+Outputs are Parquet under `data/curated/<YYYY-MM>/`, with `quality_report.json/md`,
+`unmatched.csv` and `manifest.json`. See [PIPELINE_STATUS.md](docs/PIPELINE_STATUS.md)
+for coverage and known gaps.
