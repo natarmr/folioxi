@@ -107,20 +107,24 @@ TER_HEADERS = {
 
 
 def fetch_ter(month: str, fetcher: Any | None = None) -> Path:
-    """Fetch (or reuse) the AMFI TER workbook for a MM-YYYY month."""
+    """Fetch (or reuse) the AMFI TER workbook for a YYYY-MM month."""
     import requests
 
-    dest = RAW / f"AMFI_TER_{month}.xlsx"
-    if dest.exists():
-        return dest
+    # AMFI names files MM-YYYY and expects Month in that format too.
+    yyyy, mm = month.split("-")
+    amfi_month = f"{mm}-{yyyy}"
+    candidates = [RAW / f"AMFI_TER_{amfi_month}.xlsx", RAW / f"AMFI_TER_{month}.xlsx"]
+    for path in candidates:
+        if path.exists():
+            return path
     response = requests.get(
         TER_URL,
-        params={"MF_ID": "All", "Month": month, "strCat": "-1", "strType": "-1", "excel": "true"},
+        params={"MF_ID": "All", "Month": amfi_month, "strCat": "-1", "strType": "-1", "excel": "true"},
         headers=TER_HEADERS, timeout=300,
     )
     response.raise_for_status()
     return save_raw(
-        dest.name, response.content,
+        f"AMFI_TER_{amfi_month}.xlsx", response.content,
         source="AMFI TER (public API, endpoint from amfipy)",
         url=response.url,
         notes="2026 restructured TER: base + brokerage + transaction + statutory",

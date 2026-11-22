@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: track-a/pipeline
+          ref: track-a/pipeline-data
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v5
@@ -87,5 +87,5 @@ jobs:
             echo "No new curated data (idempotent no-op)."
           else
             git commit -m "Curate ${{ steps.month.outputs.value }} reference data"
-            git push origin HEAD:track-a/pipeline
+            git push origin HEAD:track-a/pipeline-data
           fi
