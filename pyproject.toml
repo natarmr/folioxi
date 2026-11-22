@@ -15,6 +15,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "amfipy>=0.3.0",
     "pytest>=8.0",
 ]
 
