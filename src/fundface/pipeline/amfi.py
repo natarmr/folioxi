@@ -27,6 +27,22 @@ MONTHS = {m: i + 1 for i, m in enumerate(
 AUM_URL = "https://www.amfiindia.com/api/average-aum-schemewise"
 
 
+def retry_call(fn: Any, *args: Any, attempts: int = 4, base: float = 1.5, **kwargs: Any) -> Any:
+    """Retry a transient amfipy/network failure with exponential backoff."""
+    import time
+
+    last: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            return fn(*args, **kwargs)
+        except Exception as exc:  # noqa: BLE001 - transient network errors
+            last = exc
+            if attempt < attempts - 1:
+                time.sleep(base * (2 ** attempt))
+    assert last is not None
+    raise last
+
+
 def period_end(period: str) -> str:
     """'July - September 2026' -> '2026-09-30'."""
     m = re.search(r"-\s*([A-Za-z]+)\s+(\d{4})", period)
@@ -44,8 +60,8 @@ def select_aum_period(month: str, client: Any | None = None) -> tuple[int, int, 
     client = client or AMFIClient()
     target = f"{month}-01"
     choices: list[tuple[str, int, int, str, str]] = []
-    for fy in client.aum.financial_years():
-        periods = client.aum.periods(fy["id"])
+    for fy in retry_call(client.aum.financial_years):
+        periods = retry_call(client.aum.periods, fy["id"])
         for p in periods.get("periods", []):
             end = period_end(p["period"])
             if end and end <= target:
@@ -65,8 +81,9 @@ def fetch_aum(month: str) -> tuple[pd.DataFrame, dict[str, str]]:
     if dest.exists():
         payload = json.loads(dest.read_text(encoding="utf-8"))
     else:
-        payload = client.aum.average_aum_schemewise(
-            fy_id=fy_id, period_id=period_id, str_type="Categorywise", mf_id=0
+        payload = retry_call(
+            client.aum.average_aum_schemewise,
+            fy_id=fy_id, period_id=period_id, str_type="Categorywise", mf_id=0,
         )
         save_raw(
             name,
@@ -202,7 +219,8 @@ def fetch_nav_history(
             payload = json.loads(dest.read_text(encoding="utf-8"))
         else:
             try:
-                payload = client.nav.history(sd_id=code, from_date=from_date, to_date=to_date)
+                payload = retry_call(client.nav.history, sd_id=code,
+                                     from_date=from_date, to_date=to_date, attempts=3)
             except Exception as exc:  # noqa: BLE001 - one bad scheme must not stop the run
                 missing.append(f"{code}: {type(exc).__name__}: {exc}")
                 continue
