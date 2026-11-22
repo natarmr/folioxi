@@ -27,6 +27,9 @@ def compact(name: str) -> str:
     conjunctions, so `Exports & Services` and `Exports and Services` match exactly.
     """
     s = str(name).lower()
+    # Disclosure names often carry category text in parentheses spanning newlines;
+    # DOTALL is required or only the first line is removed.
+    s = re.sub(r"\(.*?\)", " ", s, flags=re.S)
     s = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", s)
     s = normalize_name(s)
     tokens = [t for t in re.findall(r"[a-z0-9]+", s) if t not in EXTRA_STOP]

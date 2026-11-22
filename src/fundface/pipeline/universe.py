@@ -23,6 +23,12 @@ OPTION_RE = re.compile(
 )
 BENCH_RE = re.compile(r"nifty\s*50.*index|index\s*fund.*nifty\s*50", re.I)
 BENCH_EXCLUDE_RE = re.compile(r"value\s*20|next\s*50|equal\s*weight|low\s*volatility|energy|pharma", re.I)
+# NAVAll files debt index funds under the same "Other Scheme - Index Funds" label
+# as equity index funds. They are out of v1 scope even though the label says index.
+DEBT_INDEX_RE = re.compile(
+    r"\bbond\b|\bsdl\b|g\s*sec|gilt|crisil|\bdebt\b|maturity|fixed\s+income|treasury",
+    re.I,
+)
 
 
 def base_name(name: str) -> str:
@@ -56,7 +62,12 @@ def build_universe(aum: pd.DataFrame, aum_meta: dict[str, str], *,
                    size: int = UNIVERSE_SIZE) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     nav = parse_navall(RAW / "NAVAll.txt")
     eq = nav[nav["category"].str.contains(EQUITY_CATEGORY, case=False, na=False, regex=True)].copy()
-    stats: dict[str, Any] = {"navall_rows": len(nav), "equity_rows": len(eq)}
+    stats: dict[str, Any] = {"navall_rows": len(nav), "equity_rows_raw": len(eq)}
+    idx_rows = eq["category"].str.contains("Index Fund", case=False, na=False)
+    debt_idx = idx_rows & eq["scheme_name"].str.contains(DEBT_INDEX_RE, na=False)
+    stats["debt_index_rows_excluded"] = int(debt_idx.sum())
+    eq = eq[~debt_idx]
+    stats["equity_rows"] = len(eq)
     eq = eq[~eq["scheme_name"].str.contains(SEGREGATED_RE, case=False, na=False, regex=True)]
     latest = eq.copy()
     latest["dt"] = pd.to_datetime(latest["nav_date"], format="%d-%b-%Y", errors="coerce")
