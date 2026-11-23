@@ -245,7 +245,7 @@ used or committed. These results are from the committed code at this revision.
 
 **Reading the table.** The diversified portfolio beats the 8-fund overlapper
 on DIV (70 vs 20); two identical index funds score DIV 2; the volatile fund gets
-RSK 1; the concentrated fund gets CON 29; the Regular-plan portfolio gets FEE 52;
+RSK 1; the concentrated fund gets CON 29; the Regular-plan portfolio gets FEE 33;
 a brand-new SIP gets DSC 59; heavy redemptions get RET 1. Single-fund cases show
 DIV 60 by design. The two empty portfolios are flagged rather than scored.
 

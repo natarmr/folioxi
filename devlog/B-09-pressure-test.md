@@ -30,7 +30,7 @@ The first run was a catalogue of mistakes, which is exactly why I wanted it.
 
 The final table reads the way I hope a reader expects: diversified beats
 overlapper on DIV (70 vs 20), two identical index funds get DIV 2, the volatile
-fund gets RSK 1, the concentrated fund CON 29, the Regular-plan portfolio FEE 52,
+fund gets RSK 1, the concentrated fund CON 29, the Regular-plan portfolio FEE 33,
 the brand-new SIP DSC 59, heavy redemptions RET 1. The two empty portfolios are
 flagged rather than scored.
 
