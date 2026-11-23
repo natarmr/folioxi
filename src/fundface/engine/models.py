@@ -119,6 +119,7 @@ class PlanIsinEntry(BaseModel):
 
     scheme_id: str
     isins: list[str] = Field(default_factory=list)
+    amfi_codes: list[str] = Field(default_factory=list)
     aliases: list[str] = Field(default_factory=list)
     plan: str | None = None
     option: str | None = None

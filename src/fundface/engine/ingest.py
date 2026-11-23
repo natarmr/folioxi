@@ -171,14 +171,23 @@ class _SchemeMapper:
     def __init__(self, entries: Sequence[PlanIsinEntry]):
         self.entries = list(entries)
         self._by_isin: dict[str, PlanIsinEntry] = {}
+        self._by_amfi: dict[str, PlanIsinEntry] = {}
         self._by_alias: dict[str, PlanIsinEntry] = {}
         for entry in self.entries:
             for isin in entry.isins:
                 self._by_isin.setdefault(isin.strip().upper(), entry)
+            for code in entry.amfi_codes:
+                self._by_amfi.setdefault(str(code).strip(), entry)
             for alias in entry.aliases:
                 self._by_alias.setdefault(_norm(alias), entry)
 
-    def match(self, isin: str | None, name: str | None) -> PlanIsinEntry | None:
+    def match(
+        self, isin: str | None, name: str | None, amfi: str | None = None
+    ) -> PlanIsinEntry | None:
+        if amfi:
+            hit = self._by_amfi.get(str(amfi).strip())
+            if hit is not None:
+                return hit
         if isin:
             hit = self._by_isin.get(isin.strip().upper())
             if hit is not None:
@@ -306,6 +315,111 @@ def portfolio_from_cas(
         unmapped_schemes=unmapped,
         valuation_date=valuation_date,
         source="cas",
+        warnings=warnings,
+    )
+
+
+def portfolio_from_cdsl_cas(
+    cas_data: Any,
+    reference: ReferenceData,
+    valuation_date: date | None = None,
+) -> Portfolio:
+    """Reduce a CDSL/NSDL holdings CAS to the same internal Portfolio model.
+
+    This is an *additive* extension for holdings-only statements. Unlike CAMS,
+    a CDSL CAS has no dated transaction tape, so RET and DSC cannot be computed;
+    the engine reports them as unavailable with the smallest data addition named.
+    Demat equity and bond rows are out of v1 scope and are counted in warnings,
+    never silently mixed into mutual-fund holdings.
+    """
+    root = _as_dict(cas_data)
+    data = _as_dict(root.get("data", root))
+    accounts = data.get("accounts") or []
+    if isinstance(accounts, Mapping):
+        accounts = [accounts]
+
+    funds: list[dict[str, Any]] = []
+    ignored_equities = 0
+    ignored_bonds = 0
+    for account in accounts:
+        acc = _as_dict(account)
+        ignored_equities += len(acc.get("equities") or [])
+        ignored_bonds += len(acc.get("bonds") or [])
+        for raw in acc.get("mutual_funds") or []:
+            funds.append(_as_dict(raw))
+
+    mapper = _SchemeMapper(reference.plan_isins())
+    prepared: list[tuple[dict[str, Any], float, float | None, PlanIsinEntry | None]] = []
+    for raw in funds:
+        isin = raw.get("isin")
+        amfi = raw.get("amfi")
+        name = str(raw.get("name") or "Unknown scheme")
+        entry = mapper.match(str(isin) if isin else None, name,
+                             str(amfi) if amfi else None)
+        try:
+            units = abs(float(raw.get("balance") or 0.0))
+        except (TypeError, ValueError):
+            units = 0.0
+        try:
+            cas_nav = float(raw.get("nav")) if raw.get("nav") not in (None, "") else None
+        except (TypeError, ValueError):
+            cas_nav = None
+        prepared.append((raw, units, cas_nav, entry))
+
+    mapped_ids = [e.scheme_id for _, _, _, e in prepared if e is not None]
+    nav_by_id = reference.latest_nav(mapped_ids)
+    if valuation_date is None:
+        valuation_date = date.today()
+
+    warnings: list[str] = []
+    if ignored_equities:
+        warnings.append(
+            f"{ignored_equities} demat equity position(s) ignored: out of v1 scope."
+        )
+    if ignored_bonds:
+        warnings.append(f"{ignored_bonds} bond position(s) ignored: out of v1 scope.")
+    if funds:
+        warnings.append(
+            "CDSL/NSDL holdings CAS has no transaction tape: RET and DSC are "
+            "unavailable. Smallest data addition: a CAMS/KFintech CAS with "
+            "dated transactions."
+        )
+
+    schemes: list[SchemeHolding] = []
+    unmapped: list[UnmappedScheme] = []
+    for raw, units, cas_nav, entry in prepared:
+        name = str(raw.get("name") or "Unknown scheme")
+        isin = raw.get("isin")
+        amfi = raw.get("amfi")
+        if entry is None:
+            unmapped.append(UnmappedScheme(
+                scheme_name=name,
+                isin=str(isin) if isin else None,
+                plan=None,
+                reason="No matching AMFI code, ISIN or alias in plan_isins.",
+            ))
+            continue
+        nav = nav_by_id.get(entry.scheme_id) or cas_nav
+        if nav is None:
+            warnings.append(f"No NAV for mapped scheme {entry.scheme_id}; value set to zero.")
+        schemes.append(SchemeHolding(
+            scheme_id=entry.scheme_id,
+            scheme_name=name,
+            isin=str(isin) if isin else (entry.isins[0] if entry.isins else None),
+            plan=entry.plan,
+            option=entry.option,
+            is_index=entry.is_index,
+            transactions=[],
+            closing_units=units,
+            nav=nav,
+            value=units * (nav or 0.0),
+        ))
+
+    return Portfolio(
+        schemes=_merge_duplicates(schemes),
+        unmapped_schemes=unmapped,
+        valuation_date=valuation_date,
+        source="cdsl",
         warnings=warnings,
     )
 

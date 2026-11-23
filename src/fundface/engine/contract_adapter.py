@@ -78,6 +78,10 @@ class ContractReference(ReferenceData):
             sid = str(fund.scheme_id)
             plan_rows = self._plans[self._plans["scheme_id"] == sid]
             isins = [str(v) for v in plan_rows["isin"].dropna().tolist()]
+            amfi_codes = [
+                str(v).strip() for v in plan_rows["amfi_code"].dropna().tolist()
+                if str(v).strip()
+            ]
             primary = plan_rows[plan_rows.get("plan", pd.Series(dtype=str)) == "direct"]
             source = primary if not primary.empty else plan_rows
             plan = _title(source.iloc[0]["plan"]) if not source.empty else None
@@ -92,6 +96,7 @@ class ContractReference(ReferenceData):
                 PlanIsinEntry(
                     scheme_id=sid,
                     isins=isins,
+                    amfi_codes=amfi_codes,
                     aliases=names,
                     plan=plan,
                     option=option,

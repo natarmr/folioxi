@@ -7,7 +7,7 @@ from .contract_adapter import ContractReference
 from .concentration import ConcentrationResult, concentration
 from .discipline import DisciplineResult, sip_discipline
 from .fees import FeeResult, fee_drag
-from .ingest import portfolio_from_cas, portfolio_from_manual
+from .ingest import portfolio_from_cas, portfolio_from_cdsl_cas, portfolio_from_manual
 from .models import (
     Holding,
     ManualEntry,
@@ -42,6 +42,7 @@ __all__ = [
     "FeeResult",
     "fee_drag",
     "portfolio_from_cas",
+    "portfolio_from_cdsl_cas",
     "portfolio_from_manual",
     "Holding",
     "ManualEntry",
