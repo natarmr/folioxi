@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+import requests
 from amfipy import AMFIClient
 
 TER_COLUMNS = [
@@ -249,6 +250,34 @@ def _select_nav_group(
     return groups[0]
 
 
+NAV_HISTORY_URL = "https://www.amfiindia.com/api/nav-history"
+NAV_HISTORY_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) fundface-research/0.1",
+    "Accept": "application/json, text/plain, */*",
+    "Referer": "https://www.amfiindia.com/nav-history",
+}
+
+
+def _history_payload(client, code: str, start: str, end: str):
+    """Get one history response; injected test clients use their own method.
+
+    We call the public endpoint directly with `requests` instead of amfipy's
+    wrapper: amfipy hardcodes a 60 s timeout and rejects a timeout override,
+    which lets a single bad code stall a whole run.
+    """
+    if client is not None:
+        return retry_call(client.nav.history, code, start, end, attempts=2)
+    response = retry_call(
+        requests.get, NAV_HISTORY_URL,
+        params={"query_type": "historical_period", "sd_id": str(code),
+                "from_date": start, "to_date": end},
+        headers=NAV_HISTORY_HEADERS, timeout=15, attempts=2,
+    )
+    response.raise_for_status()
+    data = response.json()
+    return data.get("data", data) if isinstance(data, dict) else data
+
+
 def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
                      meta: dict[str, Any], pause: float) -> tuple[list[dict[str, Any]], str | None]:
     """Fetch and parse one cached (scheme, window) chunk; never raise."""
@@ -257,7 +286,7 @@ def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
         payload = json.loads(dest.read_text(encoding="utf-8"))
     else:
         try:
-            payload = retry_call(client.nav.history, code, start, end, attempts=2)
+            payload = _history_payload(client, code, start, end)
         except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the run
             return [], f"{code} {start}..{end}: {type(exc).__name__}: {exc}"
         dest.write_text(json.dumps(payload), encoding="utf-8")
@@ -310,7 +339,7 @@ def fetch_nav_history(
     """
     cache = INTERIM / "nav_history"
     cache.mkdir(parents=True, exist_ok=True)
-    client = client or AMFIClient(timeout=15)
+    # None means use the direct, timeout-bounded HTTP call defined above.
     tasks = [
         (str(code).strip(), start, end, meta)
         for code, meta in sorted(scheme_plans.items())

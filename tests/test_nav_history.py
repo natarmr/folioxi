@@ -71,6 +71,22 @@ def test_fetches_in_bounded_chunks_and_caches(cached_interim):
     assert cached.equals(first)
 
 
+def test_direct_endpoint_payload(monkeypatch):
+    """The production path (no injected client) parses AMFI's envelope."""
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"data": {"mf_name": "X", "nav_groups": [
+                {"nav_name": "Direct", "historical_records": []}
+            ]}}
+
+    monkeypatch.setattr(amfi.requests, "get", lambda *a, **k: Response())
+    payload = amfi._history_payload(None, "119063", "2026-01-01", "2026-01-31")
+    assert "nav_groups" in payload
+
+
 def test_cadence_guard_accepts_daily_rejects_month_end():
     daily = pd.DataFrame({"date": pd.bdate_range("2025-11-01", "2026-10-31")})
     daily_check = nav_cadence_checks(daily, "2026-10")[0]
