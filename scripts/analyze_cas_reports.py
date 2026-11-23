@@ -35,22 +35,47 @@ def _statement(raw):
     return data, bool(isinstance(data, dict) and "accounts" in data)
 
 
-def _load_password(env_file: Path) -> str:
-    """Read CAS_PASSWORD from a local KEY=VALUE file; env var wins."""
+def _load_passwords(env_file: Path) -> list[str]:
+    """All CAS_PASSWORD* values from the environment and the local env file.
+
+    A CDSL statement and a CAMS statement often use different passwords. Every
+    candidate is tried on each file; no value is ever printed.
+    """
     import os
 
-    if os.environ.get("CAS_PASSWORD"):
-        return os.environ["CAS_PASSWORD"]
-    if not env_file.is_file():
-        return ""
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        text = line.strip()
-        if text.startswith("#") or "=" not in text:
+    candidates: list[str] = []
+
+    def add(key: str, value: str) -> None:
+        if "PASSWORD" in key.upper() and value.strip():
+            candidates.append(value.strip().strip('"').strip("'"))
+
+    for key, value in os.environ.items():
+        add(key, value)
+    if env_file.is_file():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            text = line.strip()
+            if text.startswith("#"):
+                continue
+            if "=" in text:
+                key, value = text.split("=", 1)
+            elif ":" in text:
+                key, value = text.split(":", 1)
+            else:
+                continue
+            add(key.strip(), value.strip())
+    return list(dict.fromkeys(candidates))
+
+
+def _read_cas(pdf: Path, passwords: list[str]):
+    """Try each local password; never echo parser errors (they can quote CAS text)."""
+    import casparser  # default backend, no extras
+
+    for password in passwords:
+        try:
+            return casparser.read_cas_pdf(str(pdf), password)
+        except Exception:
             continue
-        key, value = text.split("=", 1)
-        if key.strip() == "CAS_PASSWORD":
-            return value.strip().strip('"').strip("'")
-    return ""
+    return None
 
 
 def _pct(value: float | None) -> str:
@@ -62,9 +87,10 @@ def _num(value: float | None) -> str:
 
 
 def _list(items, limit: int = 5) -> str:
-    if not items:
+    values = list(items)
+    if not values:
         return "—"
-    return "; ".join(str(x) for x in items[:limit])
+    return "; ".join(str(x) for x in values[:limit])
 
 
 def build_report(label: str, result, portfolio, *, as_of: date) -> str:
@@ -204,10 +230,11 @@ def main() -> int:
     cas_dir = Path(args.cas_dir)
     env_file = Path(args.env_file) if args.env_file else cas_dir / ".env"
     out_dir = Path(args.out_dir) if args.out_dir else cas_dir / "reports"
-    password = _load_password(env_file)
+    passwords = _load_passwords(env_file)
+    if not passwords:
+        print("No CAS_PASSWORD* value found in the environment or the env file.")
+        return 2
     valuation = date.fromisoformat(args.as_of)
-
-    import casparser  # default backend, no extras
 
     reference = get_reference()
     pdfs = sorted(cas_dir.glob("*.pdf"))
@@ -217,13 +244,12 @@ def main() -> int:
 
     summaries: list[tuple[str, object]] = []
     for index, pdf in enumerate(pdfs, start=1):
-        label = f"CAS {index}"
-        try:
-            cas = casparser.read_cas_pdf(str(pdf), password)
-        except Exception:
-            print(f"{label}: could not parse (check the file and password)")
+        cas = _read_cas(pdf, passwords)
+        if cas is None:
+            print(f"CAS {index}: could not parse with any configured password")
             return 2
         data, is_cdsl = _statement(cas)
+        label = f"CAS {index} ({'CDSL' if is_cdsl else 'CAMS'})"
         if args.preflight:
             if is_cdsl:
                 accounts = data.get("accounts", []) or []
