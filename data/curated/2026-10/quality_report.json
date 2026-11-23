@@ -1,11 +1,11 @@
 {
   "month": "2026-10",
-  "generated_at": "2026-11-22T19:20:11+00:00",
-  "run_id": "2026-10-20261122T191822Z-be0f5c",
+  "generated_at": "2026-11-23T19:39:09+00:00",
+  "run_id": "2026-10-20261123T191110Z-be0f5c",
   "totals": {
-    "hard_fail": 1,
-    "warn": 6,
-    "passed": 445
+    "hard_fail": 0,
+    "warn": 5,
+    "passed": 447
   },
   "checks": [
     {
@@ -17,6 +17,19 @@
       "value": 0,
       "threshold": "fundface.contract.validate_dataset('holdings')",
       "detail": "official contract validator"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "",
+      "check": "nav_cadence",
+      "level": "hard",
+      "status": "pass",
+      "value": {
+        "dates": 252,
+        "median_gap_days": 1.0
+      },
+      "threshold": ">=200 distinct NAV dates and median gap <=7 days in trailing 365 days",
+      "detail": "trailing 365 days ending 2026-10-31; expected daily trading series"
     },
     {
       "scope": "scheme",
@@ -3173,8 +3186,8 @@
       "scheme_id": "INF179KC1CB9",
       "check": "weight_sum",
       "level": "hard",
-      "status": "fail",
-      "value": 9975.0,
+      "status": "pass",
+      "value": 99.75,
       "threshold": "80.0..105.0 pct of NAV",
       "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
     },
@@ -4500,16 +4513,6 @@
     },
     {
       "scope": "run",
-      "scheme_id": "INF179KC1CB9",
-      "check": "coverage_holdings",
-      "level": "warn",
-      "status": "warn",
-      "value": false,
-      "threshold": "",
-      "detail": "no holdings rows in curated output"
-    },
-    {
-      "scope": "run",
       "scheme_id": "INF204KC1FO4",
       "check": "coverage_holdings",
       "level": "warn",
@@ -4539,10 +4542,6 @@
       "reason": "no holdings rows in curated output"
     },
     {
-      "scheme_id": "INF179KC1CB9",
-      "reason": "hard check failed; no previous month available, row dropped"
-    },
-    {
       "scheme_id": "INF200KA11W9",
       "reason": "no TER row mapped to this portfolio"
     },
@@ -4552,9 +4551,7 @@
     }
   ],
   "replaced_from_previous": [],
-  "hard_failed_schemes": [
-    "INF179KC1CB9"
-  ],
+  "hard_failed_schemes": [],
   "levels": {
     "weight_sum": "hard",
     "isin_format": "hard",
@@ -4565,7 +4562,8 @@
     "coverage_holdings": "warn",
     "coverage_ter": "warn",
     "coverage_nav": "warn",
-    "coverage_benchmark": "hard"
+    "coverage_benchmark": "hard",
+    "nav_cadence": "hard"
   },
   "thresholds": {
     "weight_sum": "80.0..105.0 pct of NAV",
@@ -4573,6 +4571,7 @@
     "duplicate_isin": "aggregated by sum before validation",
     "row_drift": "+/-30% vs previous month",
     "contract_holdings": "fundface.contract.validate_dataset('holdings')",
-    "positive_weight": "0 < weight_pct <= 100"
+    "positive_weight": "0 < weight_pct <= 100",
+    "nav_cadence": ">=200 distinct NAV dates and median gap <=7 days in trailing 365 days"
   }
 }
