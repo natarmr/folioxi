@@ -230,6 +230,8 @@ def main() -> int:
     parser.add_argument("--as-of", default="2026-10-31")
     parser.add_argument("--month", default="2026-10")
     parser.add_argument("--preflight", action="store_true", help="only count parsed objects")
+    parser.add_argument("--emit-json", action="store_true",
+                        help="also write a PII-scanned Result JSON for the web card")
     args = parser.parse_args()
 
     cas_dir = Path(args.cas_dir)
@@ -282,6 +284,14 @@ def main() -> int:
         path = out_dir / f"cas_{index}_{args.month}_analysis.md"
         path.write_text(report, encoding="utf-8")
         print(f"{label}: wrote {path.name}")
+        if args.emit_json:
+            payload = result.model_dump_json(indent=2)
+            found = find_pii(payload)
+            if found:
+                raise RuntimeError(f"refusing to write Result JSON: PII patterns {found}")
+            json_path = out_dir / f"cas_{index}_{args.month}_result.json"
+            json_path.write_text(payload, encoding="utf-8")
+            print(f"{label}: wrote {json_path.name}")
         summaries.append((label, result))
 
     if args.preflight or not summaries:

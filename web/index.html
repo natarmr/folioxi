@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fundface — portfolio player card</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ff</span>
+      <div>
+        <h1>fundface</h1>
+        <p>FIFA-style player cards for mutual fund portfolios</p>
+      </div>
+    </div>
+    <span class="privacy-pill">local only · no upload</span>
+  </header>
+
+  <main>
+    <section class="loader" aria-labelledby="loader-title">
+      <h2 id="loader-title">Load an engine result</h2>
+      <p>Pick a PII-scanned <code>Result</code> JSON file from the analysis engine.</p>
+      <div class="loader-row">
+        <label class="file-button" for="file-input">Choose JSON file
+          <input id="file-input" type="file" accept=".json,application/json" hidden>
+        </label>
+        <button id="sample-button" type="button">Load synthetic sample</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+      <div id="drop-zone" class="drop-zone">…or drop a Result JSON here</div>
+    </section>
+
+    <article id="card" class="card" hidden>
+      <div class="card-glow" aria-hidden="true"></div>
+      <header class="card-head">
+        <div class="rating-block">
+          <div class="rating-ring">
+            <span id="overall">—</span>
+            <small>overall</small>
+          </div>
+          <div class="tier" id="tier">—</div>
+        </div>
+        <div class="identity">
+          <p class="eyebrow">portfolio card</p>
+          <h2 id="archetype">—</h2>
+          <div class="badges">
+            <span id="composition" class="badge">—</span>
+            <span id="schema-version" class="badge subtle">schema —</span>
+          </div>
+          <dl class="meta">
+            <div><dt>as of</dt><dd id="as-of">—</dd></div>
+            <div><dt>source</dt><dd id="source">—</dd></div>
+            <div><dt>mapped funds</dt><dd id="n-schemes">—</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <section class="stats" aria-labelledby="stats-title">
+        <h3 id="stats-title">Six card stats</h3>
+        <div id="stats-grid" class="stats-grid"></div>
+      </section>
+
+      <section class="analytics" aria-labelledby="analytics-title">
+        <h3 id="analytics-title">Under the hood</h3>
+        <div id="analytics-grid" class="analytics-grid"></div>
+      </section>
+
+      <details class="notes" id="notes">
+        <summary>Notes, warnings &amp; data needs</summary>
+        <div id="notes-body"></div>
+      </details>
+
+      <footer class="card-foot">
+        Portfolio-health signals, not buy/sell advice. RSK is current-basket
+        volatility at constant weights — not your historical account risk.
+      </footer>
+    </article>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
