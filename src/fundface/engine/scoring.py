@@ -26,9 +26,9 @@ WEIGHTS = {
 }
 
 # FEE anchors: 0.5% TER scores 99, 3.0% TER scores 1 (linear, slope 4000).
-# The contract's v1.0 ter dataset contains no benchmark row, so the stat must
-# not depend on it. The excess-vs-benchmark rupees are still reported when the
-# benchmark TER is available (e.g. from an injected provider).
+# The stat is deliberately absolute for v1 by product decision, even though
+# contract change 1.0.1 now supplies the benchmark TER. The excess-vs-benchmark
+# rupees are reported whenever the provider can supply that fee.
 FEE_FLOOR_TER = 0.005
 FEE_SLOPE = 4000.0
 
@@ -95,8 +95,8 @@ def score_stats(
     else:
         ret = _score(50.0 + 490.0 * excess_return)
 
-    # FEE -- scored from absolute value-weighted Total TER so it works with the
-    # frozen v1.0 contract, which has no benchmark TER row. Steeper than RET:
+    # FEE -- scored from absolute value-weighted Total TER by product decision
+    # for v1, not because the benchmark fee is unavailable. Steeper than RET:
     # fees are certain and compound, returns are noisy.
     if fees.weighted_ter is None:
         fee = None
@@ -110,8 +110,8 @@ def score_stats(
             notes.append("Portfolio TER is at or below the 0.5% anchor; FEE is capped at 99.")
         if fees.excess_ter is None:
             notes.append(
-                "FEE scored on absolute TER; benchmark TER absent from the contract, "
-                "so excess cost vs benchmark is not reported."
+                "FEE scored on absolute TER by product decision; this provider has "
+                "no benchmark TER, so excess cost vs benchmark is not reported."
             )
 
     # CON -- top-10 stock share and largest sector share, weighted 60/40.

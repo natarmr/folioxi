@@ -52,9 +52,8 @@ def test_real_fixture_end_to_end():
     assert result.stats.CON is not None
     assert result.analytics.xirr.rate is not None
     assert find_pii(result.model_dump_json()) == []
-    # The v1.0 fixture has no benchmark TER row. FEE is still scored from the
-    # absolute weighted TER; only the excess-cost analytic is unavailable.
-    if REF.benchmark_ter() is None:
-        assert result.stats.FEE is not None
-        assert result.analytics.fees.excess_ter is None
-        assert any("benchmark TER absent" in w for w in result.warnings)
+    # Contract 1.0.1 supplies the benchmark TER, so the relative analytic is
+    # populated while the FEE stat remains scored on absolute TER.
+    assert REF.benchmark_ter() is not None
+    assert result.stats.FEE is not None
+    assert result.analytics.fees.excess_ter is not None

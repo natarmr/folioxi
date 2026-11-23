@@ -133,20 +133,30 @@ def _ter_rows(raw: pd.DataFrame, candidates: pd.DataFrame, month: str) -> tuple[
     lookup: dict[str, str] = {}
     for r in candidates.itertuples(index=False):
         lookup.setdefault(normalize_name(str(r.scheme_name)), str(r.scheme_id))
+    # The benchmark is a NAV reference, not a disclosure-backed portfolio, so it
+    # is not in `candidates`. Its TER is still published by AMFI; emit it under
+    # the canonical benchmark id as an additive row (contract change 1.0.1).
+    benchmark_key = normalize_name("HDFC Nifty 50 Index Fund")
     rows: list[dict[str, Any]] = []
     matched = 0
     for r in raw.itertuples(index=False):
-        sid = lookup.get(normalize_name(str(r.scheme_name)))
-        if not sid:
+        key = normalize_name(str(r.scheme_name))
+        sid = lookup.get(key)
+        if not sid and key != benchmark_key:
             continue
-        matched += 1
-        rows.append({
-            "month": month, "scheme_id": sid, "plan": str(r.plan).lower(),
+        if sid:
+            matched += 1
+        values = {
+            "month": month, "plan": str(r.plan).lower(),
             "base_ter_pct": r.ber, "brokerage_pct": r.brokerage,
             "transaction_cost_pct": r.transaction_cost,
             "statutory_levies_pct": r.statutory_levies,
             "total_ter_pct": r.total_ter,
-        })
+        }
+        if sid:
+            rows.append({**values, "scheme_id": sid})
+        if key == benchmark_key:
+            rows.append({**values, "scheme_id": BENCHMARK["scheme_id"]})
     df = pd.DataFrame(rows, columns=list(SCHEMAS["ter"].model.model_fields))
     if not df.empty:
         df = df[df["total_ter_pct"].notna() & (df["total_ter_pct"] >= 0)]

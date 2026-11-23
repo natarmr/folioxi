@@ -668,7 +668,7 @@
   "description": "Everything on the card, plus the numbers needed to reproduce it.\n\nDeliberately free of PAN / name / email / phone / address / folio. Only public\nfund identifiers and derived numbers appear.",
   "properties": {
     "schema_version": {
-      "default": "1.0",
+      "default": "1.1",
       "title": "Schema Version",
       "type": "string"
     },
@@ -705,6 +705,18 @@
     "archetype": {
       "title": "Archetype",
       "type": "string"
+    },
+    "composition": {
+      "default": "mixed",
+      "title": "Composition",
+      "type": "string"
+    },
+    "stat_labels": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Stat Labels",
+      "type": "object"
     },
     "analytics": {
       "$ref": "#/$defs/Analytics"

@@ -164,10 +164,10 @@ class ContractReference(ReferenceData):
         return None if pd.isna(value) else float(value) / 100.0
 
     def benchmark_ter(self) -> float | None:
-        """Benchmark TER, or None when the curated `ter` dataset has no benchmark row.
+        """Benchmark TER from the contract's additive 1.0.1 benchmark row.
 
-        Track A's v1.0 fixture currently omits it; FEE then reports 'unavailable'
-        rather than inventing a number. This is flagged in docs/ENGINE.md.
+        A provider without that row still returns None rather than inventing a
+        number; the FEE stat does not depend on this method.
         """
         direct = self.total_ter(self._bench_id, "Direct")
         if direct is not None:

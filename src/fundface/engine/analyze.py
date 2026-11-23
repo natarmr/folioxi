@@ -22,7 +22,16 @@ from .scoring import Rating, Stats, benchmark_excess, score_stats
 from .volatility import VolatilityResult, portfolio_volatility
 from .xirr import XirrResult, with_terminal_value, xirr
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
+
+STAT_LABELS: dict[str, str] = {
+    "DIV": "Diversification (overlap)",
+    "RET": "Return vs benchmark",
+    "FEE": "Annual fee drag",
+    "CON": "Concentration",
+    "DSC": "SIP discipline",
+    "RSK": "Current-basket volatility (constant weights, not your historical risk)",
+}
 
 
 class Analytics(BaseModel):
@@ -54,6 +63,8 @@ class Result(BaseModel):
     overall: int
     tier: str
     archetype: str
+    composition: str = "mixed"
+    stat_labels: dict[str, str] = Field(default_factory=lambda: dict(STAT_LABELS))
     analytics: Analytics
     warnings: list[str] = Field(default_factory=list)
     data_needs: list[str] = Field(default_factory=list)
@@ -105,6 +116,17 @@ def analyze(portfolio: Portfolio, reference: ReferenceData | None = None) -> Res
         )
         needs.append("No current holdings: add an open position to compute card stats.")
 
+    mapped = portfolio.mapped_schemes
+    if mapped:
+        index_share = sum(1 for s in mapped if s.is_index) / len(mapped)
+        composition = (
+            "index_only" if index_share >= 0.999
+            else "index_majority" if index_share >= 0.5
+            else "mixed"
+        )
+    else:
+        composition = "none"
+
     warnings: list[str] = list(portfolio.warnings)
     for block in (portfolio_xirr.notes, benchmark.notes, overlap.notes, fees.notes, conc.notes, disc.notes, vol.notes, rating.notes):
         warnings.extend(block)
@@ -120,6 +142,7 @@ def analyze(portfolio: Portfolio, reference: ReferenceData | None = None) -> Res
         overall=rating.overall,
         tier=rating.tier,
         archetype=rating.archetype,
+        composition=composition,
         analytics=Analytics(
             xirr=portfolio_xirr,
             benchmark=benchmark,

@@ -135,12 +135,11 @@ response.
 - **Verified:** XIRR golden values and independent solver agreement; overlap
   symmetry/bounds; fee projection arithmetic; 12 synthetic portfolios; full
   end-to-end from a casparser-shaped dict; adapter reads real v1.0 fixtures.
-- **Benchmark TER missing from Track A's v1.0 fixture:** the `ter` dataset has
-  **no benchmark row**, so `benchmark_ter()` is `None` and
-  `analytics.fees.excess_ter` / `excess_cost_inr` are `null` against real
-  fixtures. FEE is **not** blocked: it is scored from absolute value-weighted
-  TER with a documented 0.5%–3.0% anchor. Adding one benchmark row to
-  `ter.parquet` would populate the excess-cost fields with no engine change.
+- **Benchmark TER (closed in 1.0.1):** the `ter` dataset now carries the
+  benchmark fund's Direct/Regular rows, so `benchmark_ter()` resolves and
+  `analytics.fees.excess_ter` / `excess_cost_inr` populate against real data.
+  FEE remains scored from absolute value-weighted TER with a documented
+  0.5%–3.0% anchor by product decision.
 - **Assumed:** contract weights are percent (the adapter divides by 100); the
   benchmark is the fund identified by `BENCHMARK` in the contract. Both are
   taken from the tagged contract, not guessed.

@@ -71,6 +71,18 @@ def test_tier_thresholds():
     assert tier(90) == "icon"
 
 
+def test_composition_tag_carries_index_signal_even_for_all_rounders():
+    assert RESULTS["single_index"].composition == "index_only"
+    assert RESULTS["only_index_funds"].composition == "index_only"
+    assert RESULTS["good_diversified"].composition == "mixed"
+
+
+def test_stat_labels_warn_about_current_basket_volatility():
+    labels = RESULTS["single_index"].stat_labels
+    assert "historical risk" in labels["RSK"]
+    assert "benchmark" in labels["RET"]
+
+
 def test_archetype_priority_is_deterministic():
     p = Portfolio(
         schemes=[SchemeHolding(scheme_id=s, scheme_name=s, is_index=False) for s in "XYZ"],

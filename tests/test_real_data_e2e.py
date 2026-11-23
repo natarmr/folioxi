@@ -88,4 +88,5 @@ def test_engine_on_real_curated_data() -> None:
     assert result.stats.RSK is not None
     assert result.analytics.volatility.daily_obs >= 200
     assert result.analytics.fees.benchmark_ter is not None
+    assert result.analytics.fees.benchmark_ter == pytest.approx(0.0029)
     assert find_pii(result.model_dump_json()) == []

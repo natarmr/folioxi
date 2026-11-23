@@ -95,9 +95,11 @@ percent to a fraction) and compute:
 - `excess_ter = weighted_ter − benchmark_ter`, **when the benchmark TER is
   available**, and `excess_cost_inr = excess_ter × total_value`.
 
-The frozen v1.0 contract has no benchmark row in its `ter` dataset, so the
-excess-cost analytic is `null` against real fixtures. The FEE *stat* is scored
-from the absolute `weighted_ter` (below) and does not depend on that row.
+Since contract change 1.0.1 the `ter` dataset includes the benchmark fund's
+published TER, so the excess-cost analytic is available against real data and
+fixtures. The FEE *stat* is still scored from the absolute `weighted_ter`
+(below) by product decision; the benchmark comparison remains an analytic, not
+a precondition.
 
 Projection (explicit assumption, **not a forecast**): with 0% gross return and
 no further investments, `n-year cost = total_value × (1 − (1 − TER)^n)`. We
@@ -191,17 +193,21 @@ the Result says how many of six were used.
    0.5% anchor moves 40 points. A typical Regular plan (~2.1%) scores ~33; a
    cheap Direct plan (~0.7%) scores ~91.
 3. **FEE is scored on absolute weighted TER**, not relative to the benchmark.
-   This is deliberate: Track A's frozen v1.0 `ter` dataset has no benchmark row,
-   so a relative score would make FEE unavailable against the real contract.
-   The benchmark comparison is still reported in `analytics.fees` when a
-   provider supplies it, and the rupee cost plus 10/20-year projections are
-   always shown. No benchmark TER is invented.
+   This is kept for v1 because "your funds cost X% a year" is easier to explain.
+   Contract change 1.0.1 now supplies the benchmark's published TER, so the
+   relative comparison *is* reported in `analytics.fees` against real data too,
+   alongside the rupee cost and 10/20-year projections. The stat itself stays
+   absolute for v1 by decision, not by data necessity.
 4. **CON ignores a single large sector only through `top_sector_share` (40%).**
    Top-10 is weighted 60%. Foreign exposure is reported but not penalised.
 5. **RSK assumes constant current weights** and a 10% "calm" threshold.
    This is a limitation of available data, not a proxy for historical risk.
 6. **Archetype priority puts overall health first** (All-Rounder beats Index
-   Hugger). A healthy all-index portfolio is therefore labelled All-Rounder.
+   Hugger). A healthy all-index portfolio is therefore labelled All-Rounder,
+   but the `composition` field on `Result` still says `index_only` (or
+   `index_majority`), so the card can show the composition signal without
+   losing the health signal. Index Hugger remains the archetype only when a
+   lower score elsewhere prevents All-Rounder.
 7. **Two holdings of the same scheme are merged** before overlap. Two
    *different* schemes with identical portfolios still register as full overlap.
 8. **Zero-value portfolios get blank stats.** Realised XIRR stays in the
@@ -215,7 +221,7 @@ the Result says how many of six were used.
   extreme. Re-centred the synthetic buy prices; the clamp remains intentional.
 - **FEE was 83 for two Regular plans** with the original 1000 slope. Raised the
   slope to 3000, then to 4000 with an absolute-TER anchor so a typical Regular
-  plan lands near 33 and no benchmark TER row is needed.
+  plan lands near 33. Kept as a product decision after the benchmark TER row was added in 1.0.1.
 - **"SIP Machine" swallowed every archetype** when it was checked early. Moved
   it near the end of the priority list.
 - **A fully redeemed portfolio scored gold.** Now produces blank stats and
@@ -249,11 +255,10 @@ RSK 1; the concentrated fund gets CON 29; the Regular-plan portfolio gets FEE 33
 a brand-new SIP gets DSC 59; heavy redemptions get RET 1. Single-fund cases show
 DIV 60 by design. The two empty portfolios are flagged rather than scored.
 
-### Known data gap from Track A's v1.0 fixture (closed for scoring)
-The curated `ter` dataset has no row for the benchmark fund
-(`BENCH_NIFTY50_HDFC_DG`), so `benchmark_ter()` returns `None` and the
-**excess-cost-vs-benchmark analytic** is `null` against real fixtures. FEE is no
-longer blocked by this: it is scored from absolute value-weighted TER. The
-synthetic provider still supplies a benchmark TER, so the excess-cost arithmetic
-is tested too. If the benchmark row is later added to `ter.parquet`, the rupee
-difference appears automatically with no engine change.
+### Former data gap, now closed
+The v1.0 `ter` dataset originally had no benchmark row. Contract change 1.0.1
+adds the benchmark's Direct and Regular TER rows, so `benchmark_ter()` resolves
+and the **excess-cost-vs-benchmark analytic** now appears in real reports. The
+FEE stat stays on absolute value-weighted TER for v1 by product decision; the
+synthetic provider still supplies its own benchmark TER so that arithmetic is
+tested independently of the curated data.
