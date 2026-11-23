@@ -257,7 +257,7 @@ def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
         payload = json.loads(dest.read_text(encoding="utf-8"))
     else:
         try:
-            payload = retry_call(client.nav.history, code, start, end, attempts=3)
+            payload = retry_call(client.nav.history, code, start, end, attempts=2)
         except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the run
             return [], f"{code} {start}..{end}: {type(exc).__name__}: {exc}"
         dest.write_text(json.dumps(payload), encoding="utf-8")
@@ -299,7 +299,7 @@ def fetch_nav_history(
     pause: float = 0.2,
     chunk_days: int = 365,
     client: Any | None = None,
-    workers: int = 3,
+    workers: int = 4,
 ) -> tuple[pd.DataFrame, list[str]]:
     """Fetch DAILY NAV history in the contract schema, in bounded chunks.
 
@@ -310,7 +310,7 @@ def fetch_nav_history(
     """
     cache = INTERIM / "nav_history"
     cache.mkdir(parents=True, exist_ok=True)
-    client = client or AMFIClient()
+    client = client or AMFIClient(timeout=15)
     tasks = [
         (str(code).strip(), start, end, meta)
         for code, meta in sorted(scheme_plans.items())
