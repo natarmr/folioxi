@@ -1,0 +1,6 @@
+# Personal CAS files must never enter git. Ignore everything in this folder
+# except the three documentation/placeholder text files.
+*
+!/.gitkeep
+!/.gitignore
+!/README.md
