@@ -118,6 +118,16 @@ def _parse_files(amc_key: str, paths: list[Path]) -> tuple[list[pd.DataFrame], d
                     "duplicate_files_skipped": skipped, "notes": notes}
 
 
+def dedupe_holdings(holdings: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Two disclosures for one portfolio must not double-count the same stock.
+
+    The hash-level dedupe in `_parse_files` catches identical downloads; this
+    catches different files that resolve to the same (scheme_id, stock_isin).
+    """
+    dupes = int(holdings.duplicated(["scheme_id", "stock_isin"]).sum())
+    return holdings.drop_duplicates(["scheme_id", "stock_isin"], keep="first"), dupes
+
+
 def _ter_rows(raw: pd.DataFrame, candidates: pd.DataFrame, month: str) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Map TER's NSDL-code file to portfolios by scheme name."""
     lookup: dict[str, str] = {}
@@ -247,8 +257,7 @@ def run_month(month: str = DEFAULT_MONTH, *, amc: str | None = None,
     holdings = holdings[holdings["scheme_id"].isin(set(candidates["scheme_id"]))].copy()
     # Two disclosures for one portfolio (e.g. a legacy copy and a discovered copy)
     # must not be summed: keep the first row for each (scheme, stock) pair.
-    cross_file_dupes = int(holdings.duplicated(["scheme_id", "stock_isin"]).sum())
-    holdings = holdings.drop_duplicates(["scheme_id", "stock_isin"], keep="first")
+    holdings, cross_file_dupes = dedupe_holdings(holdings)
     log["cross_file_duplicate_rows_dropped"] = cross_file_dupes
     holdings["month"] = month
     holdings["as_of_month"] = month
@@ -286,7 +295,7 @@ def run_month(month: str = DEFAULT_MONTH, *, amc: str | None = None,
     clean, report = validation.validate_run(
         month=month, holdings=prepared, previous=previous, fund_master=fund_master,
         ter_codes=set(ter["scheme_id"].astype(str)), nav_ids=set(nav_hist["scheme_id"].astype(str)),
-        run_id=run_id,
+        run_id=run_id, nav_history=nav_hist,
     )
     log["quality"] = report["totals"]
     # Recompute fund_master sums from the validated holdings.

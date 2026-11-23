@@ -2,7 +2,7 @@
   "contract_version": "1.0",
   "pipeline_version": "0.2.0",
   "source_month": "2026-10",
-  "generated_at": "2026-11-22T19:20:12+00:00",
+  "generated_at": "2026-11-23T19:39:11+00:00",
   "input_hashes": {
     ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "AMFI_AAUM_meta.json": "e75d0f3a7e264860fdeec9554c2b0ae758bbf8d2d3ea823acf8af43a059f0f9b",
@@ -135,15 +135,15 @@
   "row_counts": {
     "fund_master": 151,
     "plan_isins": 864,
-    "holdings": 11655,
+    "holdings": 11755,
     "ter": 294,
-    "nav_history": 2761,
+    "nav_history": 75364,
     "aliases": 148
   },
   "quality_summary": {
-    "hard_fail": 1,
-    "warn": 6,
-    "passed": 445
+    "hard_fail": 0,
+    "warn": 5,
+    "passed": 447
   },
   "benchmark": {
     "scheme_id": "BENCH_NIFTY50_HDFC_DG",
@@ -151,9 +151,9 @@
     "name": "HDFC Nifty 50 Index Fund - Direct Plan - Growth Option"
   },
   "fingerprint": "be0f5ccac86bfe6e",
-  "run_id": "2026-10-20261122T191822Z-be0f5c",
+  "run_id": "2026-10-20261123T191110Z-be0f5c",
   "log": {
-    "run_id": "2026-10-20261122T191822Z-be0f5c",
+    "run_id": "2026-10-20261123T191110Z-be0f5c",
     "month": "2026-10",
     "universe": {
       "navall_rows": 14481,
@@ -251,14 +251,14 @@
       "universe_coverage_pct": 98.0
     },
     "nav": {
-      "rows": 2761,
+      "rows": 75364,
       "codes": 151,
       "fetch_errors": 0
     },
     "quality": {
-      "hard_fail": 1,
-      "warn": 6,
-      "passed": 445
+      "hard_fail": 0,
+      "warn": 5,
+      "passed": 447
     }
   }
 }

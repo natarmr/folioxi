@@ -1,14 +1,14 @@
 # Quality report — 2026-10
 
-Run `2026-10-20261122T191822Z-be0f5c` at 2026-11-22T19:20:11+00:00.
+Run `2026-10-20261123T191110Z-be0f5c` at 2026-11-23T19:39:09+00:00.
 
-- Hard failures: **1**
-- Warnings: **6**
-- Passed checks: **445**
+- Hard failures: **0**
+- Warnings: **5**
+- Passed checks: **447**
 
 ## Failed or replaced schemes
 
-- `INF179KC1CB9` — hard check failed; no previous month available, row dropped
+- none
 
 ## Levels
 
@@ -22,3 +22,4 @@ Run `2026-10-20261122T191822Z-be0f5c` at 2026-11-22T19:20:11+00:00.
 - `coverage_ter`: warn
 - `coverage_nav`: warn
 - `coverage_benchmark`: hard
+- `nav_cadence`: hard (>=200 distinct NAV dates and median gap <=7 days in trailing 365 days)

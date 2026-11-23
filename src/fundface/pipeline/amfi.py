@@ -5,11 +5,13 @@ from __future__ import annotations
 import json
 import re
 import time
-from datetime import date
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
+import requests
 from amfipy import AMFIClient
 
 TER_COLUMNS = [
@@ -207,22 +209,116 @@ def parse_ter(path: Path, month: str) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ NAV history
-def month_end_dates(from_date: str, to_date: str) -> list[str]:
-    """Calendar month ends in [from_date, to_date], inclusive."""
-    import calendar
+def date_chunks(from_date: str, to_date: str, days: int = 365) -> list[tuple[str, str]]:
+    """Split [from_date, to_date] into inclusive windows of at most ``days``.
 
-    out: list[str] = []
-    y, m = int(from_date[:4]), int(from_date[5:7])
-    end_y, end_m = int(to_date[:4]), int(to_date[5:7])
-    while (y, m) <= (end_y, end_m):
-        day = calendar.monthrange(y, m)[1]
-        d = f"{y:04d}-{m:02d}-{day:02d}"
-        if from_date <= d <= to_date:
-            out.append(d)
-        m += 1
-        if m == 13:
-            y, m = y + 1, 1
+    AMFI's per-scheme history endpoint times out on a multi-year range, but a
+    single-year range returns in ~10 s here. Chunking keeps each request small,
+    bounded and cacheable. Regression tests use ``days=90`` to prove the logic.
+    """
+    start = date.fromisoformat(from_date)
+    end = date.fromisoformat(to_date)
+    out: list[tuple[str, str]] = []
+    while start <= end:
+        stop = min(start + timedelta(days=days - 1), end)
+        out.append((start.isoformat(), stop.isoformat()))
+        start = stop + timedelta(days=1)
     return out
+
+
+def _plan_value(raw: Any, default: str, allowed: tuple[str, ...]) -> str:
+    text = str(raw or "").strip().lower()
+    for value in allowed:
+        if value in text:
+            return value
+    return default if default in allowed else allowed[-1]
+
+
+def _select_nav_group(
+    groups: list[dict[str, Any]], plan: str | None, option: str | None
+) -> dict[str, Any]:
+    """Pick the plan variant matching the requested code, or the only group."""
+    if len(groups) <= 1:
+        return groups[0] if groups else {}
+    for group in groups:
+        records = group.get("historical_records", [])
+        sample = str(group.get("nav_name", "")) + " " + str(
+            records[0].get("Plan", "") if records else ""
+        ) + " " + str(records[0].get("Option", "") if records else "")
+        if plan and plan.lower() in sample.lower() and option and option.lower() in sample.lower():
+            return group
+    return groups[0]
+
+
+NAV_HISTORY_URL = "https://www.amfiindia.com/api/nav-history"
+NAV_HISTORY_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) fundface-research/0.1",
+    "Accept": "application/json, text/plain, */*",
+    "Referer": "https://www.amfiindia.com/nav-history",
+}
+
+
+def _history_payload(client, code: str, start: str, end: str, timeout: float = 60):
+    """Get one history response; injected test clients use their own method.
+
+    We call the public endpoint directly with `requests` instead of amfipy's
+    wrapper: amfipy hardcodes a 60 s timeout and rejects a timeout override,
+    which lets a single bad code stall a whole run.
+    """
+    if client is not None:
+        return retry_call(client.nav.history, code, start, end, attempts=2)
+    response = retry_call(
+        requests.get, NAV_HISTORY_URL,
+        params={"query_type": "historical_period", "sd_id": str(code),
+                "from_date": start, "to_date": end},
+        headers=NAV_HISTORY_HEADERS, timeout=timeout, attempts=2,
+    )
+    response.raise_for_status()
+    data = response.json()
+    return data.get("data", data) if isinstance(data, dict) else data
+
+
+def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
+                     meta: dict[str, Any], pause: float,
+                     timeout: float) -> tuple[list[dict[str, Any]], str | None]:
+    """Fetch and parse one cached (scheme, window) chunk; never raise."""
+    dest = cache / f"{code}_{start}_{end}.json"
+    if dest.exists():
+        payload = json.loads(dest.read_text(encoding="utf-8"))
+    else:
+        try:
+            payload = _history_payload(client, code, start, end, timeout=timeout)
+        except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the run
+            return [], f"{code} {start}..{end}: {type(exc).__name__}: {exc}"
+        dest.write_text(json.dumps(payload), encoding="utf-8")
+        if pause:
+            time.sleep(pause)
+
+    group = _select_nav_group(
+        list(payload.get("nav_groups", [])) if isinstance(payload, dict) else [],
+        str(meta.get("plan") or ""),
+        str(meta.get("option") or ""),
+    )
+    rows: list[dict[str, Any]] = []
+    for rec in group.get("historical_records", []):
+        try:
+            value = float(str(rec.get("nav", "")).replace(",", ""))
+        except (TypeError, ValueError):
+            continue
+        if value <= 0:
+            continue
+        rows.append({
+            "date": str(rec.get("date", ""))[:10],
+            "amfi_code": code,
+            "scheme_id": str(meta.get("scheme_id") or ""),
+            "nav": value,
+            "plan": _plan_value(rec.get("Plan"), str(meta.get("plan") or "unknown"),
+                                ("direct", "regular", "unknown")),
+            "option": _plan_value(rec.get("Option"), str(meta.get("option") or "unknown"),
+                                  ("growth", "idcw", "other", "unknown")),
+            "is_benchmark": bool(meta.get("is_benchmark", False)),
+        })
+    return rows, None
 
 
 def fetch_nav_history(
@@ -230,56 +326,42 @@ def fetch_nav_history(
     *,
     from_date: str,
     to_date: str,
-    pause: float = 0.5,
+    pause: float = 0.2,
+    chunk_days: int = 365,
+    client: Any | None = None,
+    workers: int = 3,
+    timeout: float = 60,
 ) -> tuple[pd.DataFrame, list[str]]:
-    """NAV history in the contract schema, sampled at month ends.
+    """Fetch DAILY NAV history in the contract schema, in bounded chunks.
 
-    The per-scheme `history` endpoint times out on multi-year ranges in this
-    environment, so we use AMFI's `all_navs_for_date` endpoint once per month end.
-    That covers every in-universe code with ~24 requests instead of 150 slow ones.
-    Responses are cached per date under data/interim/nav_dates for resumability.
+    One request per (scheme, date window) instead of one per month end, with a
+    small bounded worker pool (AMFI is politely rate-limited, not hammered).
+    Responses are cached under data/interim/nav_history/<code>_<from>_<to>.json
+    so a rerun is free; a single failed chunk never aborts the month.
     """
-    cache = INTERIM / "nav_dates"
+    cache = INTERIM / "nav_history"
     cache.mkdir(parents=True, exist_ok=True)
-    client = AMFIClient()
+    # None means use the direct, timeout-bounded HTTP call defined above.
+    tasks = [
+        (str(code).strip(), start, end, meta)
+        for code, meta in sorted(scheme_plans.items())
+        for start, end in date_chunks(from_date, to_date, days=chunk_days)
+    ]
     rows: list[dict[str, Any]] = []
     missing: list[str] = []
-    dates = month_end_dates(from_date, to_date)
-    for date_str in dates:
-        dest = cache / f"{date_str}.json"
-        if dest.exists():
-            payload = json.loads(dest.read_text(encoding="utf-8"))
-        else:
-            try:
-                payload = retry_call(client.nav.all_navs_for_date, date_str, attempts=2)
-            except Exception as exc:  # noqa: BLE001 - one bad date must not stop the run
-                missing.append(f"{date_str}: {type(exc).__name__}: {exc}")
-                continue
-            dest.write_text(json.dumps(payload), encoding="utf-8")
-            time.sleep(pause)
-        for amc_group in payload if isinstance(payload, list) else []:
-            for scheme in amc_group.get("schemes", []):
-                for nav_row in scheme.get("navs", []):
-                    code = str(nav_row.get("SD_ID", "")).strip()
-                    meta = scheme_plans.get(code)
-                    if not meta:
-                        continue
-                    try:
-                        value = float(str(nav_row.get("hNAV_Amt", "")).replace(",", ""))
-                    except (TypeError, ValueError):
-                        continue
-                    if value <= 0:
-                        continue
-                    rows.append({
-                        "date": date_str,
-                        "amfi_code": code,
-                        "scheme_id": str(meta.get("scheme_id") or ""),
-                        "nav": value,
-                        "plan": str(meta.get("plan") or "unknown"),
-                        "option": str(meta.get("option") or "unknown"),
-                        "is_benchmark": bool(meta.get("is_benchmark", False)),
-                    })
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [
+            pool.submit(_fetch_nav_chunk, client, cache, code, start, end, meta, pause, timeout)
+            for code, start, end, meta in tasks
+        ]
+        for future in as_completed(futures):
+            chunk_rows, error = future.result()
+            rows.extend(chunk_rows)
+            if error:
+                missing.append(error)
+
     df = pd.DataFrame(rows, columns=NAV_COLUMNS)
     if not df.empty:
+        df = df[df["date"].str.fullmatch(r"\d{4}-\d{2}-\d{2}", na=False)]
         df = df.drop_duplicates(["date", "amfi_code"], keep="last").sort_values(["amfi_code", "date"])
     return df, missing

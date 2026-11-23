@@ -4,7 +4,7 @@ Month curated: **2026-10** (latest available). Contract: **v1.0** frozen
 (`docs/CONTRACT.md`, tag `contract-v1.0`). Review branch: **`track-a/pipeline-data`**;
 the earlier self-authored-contract work is preserved on `backup/track-a-precontract`.
 
-**Coverage: 147 / 150 universe schemes = 98.0%** have holdings that pass validation.
+**Coverage: 148 / 150 universe schemes = 98.7%** have holdings that pass validation.
 
 ## Universe and coverage
 
@@ -18,20 +18,21 @@ equity and debt trackers "Other Scheme - Index Funds".
 |---|---:|---:|---|
 | ICICI | 47 | 47 | 151 workbooks in one zip; one BRSR file has a repeated header |
 | SBI | 36 | 36 | 119 sheets in one workbook; all quote percent |
-| HDFC | 35 | 34 | 112 per-scheme files; one Equal Weight index fund failed a hard check |
+| HDFC | 35 | 35 | 112 per-scheme files; equal-weight scale bug fixed |
 | NIPPON | 29 | 28 | 108 scheme sheets in one XLSX named `.xls`; one MNC fund unmatched |
 | PPFAS | 3 | 3 | 3 sheet-code aliases committed |
-| **Total** | **150** | **147** | plus 1 benchmark NAV series = 151 `fund_master` rows |
+| **Total** | **150** | **148** | plus 1 benchmark NAV series = 151 `fund_master` rows |
 
 Not covered (all explained in `quality_report.json`):
 
 | Scheme | Why |
 |---|---|
-| `INF179KC1CB9` HDFC NIFTY 100 Equal Weight Index Fund | **hard failure**: parsed weight sum 9,975% (bad source sheet); no previous month to fall back to, so rows dropped |
 | `INF179KC1AR9` HDFC YIELD FUND | no matching disclosure sheet found |
 | `INF204KC1FO4` Nippon India MNC Fund | no matching disclosure sheet found |
 
-TER covers 147/150 (98.0%); NAV history covers 150/150 (100%). Manual steps owed: **0**.
+TER covers 147/150 (98.0%); **daily** NAV history covers 151/151 (100%), with
+75,364 rows across 522 dates (252 in the trailing year) and a hard cadence guard.
+Manual steps owed: **0**.
 
 ## Alias table
 
@@ -54,10 +55,10 @@ in `stock_names.csv`, and `holdings.canonical_name` uses the canonical choice.
 
 From `data/curated/2026-10/quality_report.json`:
 
-- Hard failures: **1**; warnings: **6**; passed checks: **445**.
+- Hard failures: **0**; warnings: **5**; passed checks: **447**.
 - Replaced from previous month: 0 (this is the first curated month).
-- Warnings: 2 missing TER rows, 3 missing holdings (the 3 schemes above), 1
-  benchmark-related; all have an explained exception.
+- Warnings: 4 coverage gaps across 3 schemes — HDFC Yield Fund and Nippon MNC
+  Fund have no disclosure sheet (holdings + TER), plus 2 TER-only gaps.
 - Levels are recorded in code (`validation.LEVELS`) and in the quality report:
   hard = weight sum 80–105% of NAV, 12-char ISIN, positive weight, official
   contract validation; warn = ±30% row drift, missing TER/NAV.
@@ -88,9 +89,9 @@ From `data/curated/2026-10/quality_report.json`:
 1. **Universe scope:** a global top-150 portfolio ranking spans ~25 AMCs; only
    ~20–31% sits in the five target AMCs. Covering it would require ~20 more AMC
    parsers and scrapers, so 98% is measured against the five-AMC universe.
-2. **NAV cadence:** AMFI's per-scheme history endpoint timed out on multi-year
-   ranges, so `nav_history` is sampled at **month ends** (25 dates, 2024-10..2026-10)
-   via AMFI's all-NAV-by-date endpoint. It is not a daily series.
+2. **NAV cadence — resolved:** month-end sampling was replaced by bounded,
+   cached AMFI history chunks with a 60 s timeout and a hard validation guard.
+   `nav_history` is now a daily trading series.
 3. **NSDL → AMFI bridge:** deferred by decision. TER is joined by normalised scheme
    name inside the universe; unmatched TER rows are reported, never given a fee.
 4. **Bad-month fallback:** only 2026-10 is curated, so a hard-failed scheme had no
