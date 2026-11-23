@@ -26,5 +26,19 @@ zero/negative NAVs, drop names containing "segregat" or "illiquid", and require 
 `INF` growth ISIN. In this run 14,481 rows became 3,832 equity/index rows, then
 3,826 after stale/zero filtering.
 
-**Update (after the timeout dead end):** the per-scheme history endpoint took 45-60 s or timed out on a multi-year range. I switched to AMFI's all-NAV-by-date endpoint, which returns every scheme's NAV for one date in about 7 s. Sampling 25 month ends covers all 151 primary codes with 25 requests. The curated 
-av_history is therefore month-end, not daily - a documented limitation, not a silent downgrade.
+**Update (month-end sampling, later replaced):** the per-scheme history endpoint
+timed out on a three-year range, so I first switched to AMFI's all-NAV-by-date
+endpoint and sampled 25 month ends. That was a mistake: it broke the contract's
+"daily NAV" promise, forced every SIP date in the benchmark replay to be
+approximated, and left RSK with only ~7 observations after annualising by √252.
+
+**Fix:** the endpoint did not have a hard 90-day limit here — a 90-day request
+returns in ~5 s and a 365-day request in ~10 s. `fetch_nav_history` now splits
+the three-year window into bounded chunks (365 days by default, configurable),
+caches each response under `data/interim/nav_history/<code>_<from>_<to>.json`,
+selects the plan group matching the requested code, and dedupes on
+`(date, amfi_code)`. A hard validation check now rejects any month with fewer
+than 200 distinct NAV dates or a median gap above 7 days in the trailing year,
+so this downgrade cannot silently return. The daily SQLite release at
+`captn3m0/historical-mf-data` was considered as a fallback but its dump is ~382 MB
+compressed, so chunked AMFI calls were the cheaper source.

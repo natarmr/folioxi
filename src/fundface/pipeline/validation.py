@@ -26,6 +26,7 @@ LEVELS: dict[str, str] = {
     "coverage_ter": "warn",
     "coverage_nav": "warn",
     "coverage_benchmark": "hard",
+    "nav_cadence": "hard",
 }
 THRESHOLDS: dict[str, str] = {
     "weight_sum": f"{WEIGHT_SUM_PCT[0]}..{WEIGHT_SUM_PCT[1]} pct of NAV",
@@ -34,6 +35,7 @@ THRESHOLDS: dict[str, str] = {
     "row_drift": f"+/-{int(ROW_DRIFT * 100)}% vs previous month",
     "contract_holdings": "fundface.contract.validate_dataset('holdings')",
     "positive_weight": "0 < weight_pct <= 100",
+    "nav_cadence": ">=200 distinct NAV dates and median gap <=7 days in trailing 365 days",
 }
 
 
@@ -44,6 +46,34 @@ def _check(scope: str, scheme_id: str, check: str, status: str,
         "level": LEVELS[check], "status": status, "value": value,
         "threshold": THRESHOLDS.get(check, ""), "detail": detail,
     }
+
+
+def nav_cadence_checks(
+    nav: pd.DataFrame,
+    month: str,
+    *,
+    min_dates: int = 200,
+    max_median_gap: int = 7,
+) -> list[dict[str, Any]]:
+    """Reject month-end-sampled NAV history before it can skew RET and RSK."""
+    if nav is None or nav.empty:
+        return [_check("run", "", "nav_cadence", "fail", 0, "no NAV rows")]
+    dates = pd.to_datetime(nav["date"], errors="coerce").dropna().sort_values().unique()
+    try:
+        end = pd.Timestamp(month) + pd.offsets.MonthEnd(0)
+    except Exception:
+        end = pd.Timestamp(dates[-1])
+    start = end - pd.Timedelta(days=365)
+    window = sorted(pd.Timestamp(d) for d in dates if start <= pd.Timestamp(d) <= end)
+    n_dates = len(window)
+    gaps = [(window[i] - window[i - 1]).days for i in range(1, len(window))]
+    median_gap = float(pd.Series(gaps).median()) if gaps else float("inf")
+    ok = n_dates >= min_dates and median_gap <= max_median_gap
+    return [_check(
+        "run", "", "nav_cadence", "pass" if ok else "fail",
+        {"dates": n_dates, "median_gap_days": median_gap},
+        f"trailing 365 days ending {end.date()}; expected daily trading series",
+    )]
 
 
 def check_scheme(df: pd.DataFrame, *, prev_count: int | None = None) -> tuple[list[dict[str, Any]], bool]:
@@ -87,6 +117,7 @@ def validate_run(
     *, month: str, holdings: pd.DataFrame, previous: pd.DataFrame | None,
     fund_master: pd.DataFrame, ter_codes: set[str], nav_ids: set[str],
     run_id: str, exceptions: dict[str, str] | None = None,
+    nav_history: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Validate, replace hard-failed schemes with last month's rows, and report."""
     exceptions = dict(exceptions or {})
@@ -102,6 +133,8 @@ def validate_run(
         ok, detail = False, str(exc)[:600]
     checks.append(_check("run", "", "contract_holdings", "pass" if ok else "fail",
                          0 if ok else 1, detail))
+    if nav_history is not None:
+        checks.extend(nav_cadence_checks(nav_history, month))
 
     good: list[pd.DataFrame] = []
     replaced: list[str] = []

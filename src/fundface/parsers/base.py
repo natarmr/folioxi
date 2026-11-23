@@ -131,9 +131,24 @@ def find_header(rows: list[list[Any]], scan: int = 15) -> tuple[int, dict[str, i
 
 
 def infer_weight_scale(weights: Iterable[float]) -> float:
-    """Disclosures use either 0.05 or 5.0 for 5%; infer from the largest value."""
-    values = list(weights)
-    return 100.0 if values and max(values) > 1.5 else 1.0
+    """Infer whether weights are fractions (0.05) or percent (5.0).
+
+    The old max-of-holdings rule misread broad equal-weight index funds: every
+    weight can be below 1.5 (e.g. 100 stocks at ~1% each) while still being a
+    percentage. The total is a much stronger signal -- equity-like weights sum
+    to roughly 1 as fractions or 100 as percent. Keep the max rule only as a
+    fallback for partial lists that cannot be judged by their total (SBI's
+    single-value GRAND TOTAL probe, for example, has a total of 100 or 1).
+    """
+    values = [float(v) for v in weights]
+    if not values:
+        return 1.0
+    total = sum(values)
+    if 50.0 <= total <= 150.0:
+        return 100.0
+    if 0.5 <= total <= 1.5:
+        return 1.0
+    return 100.0 if max(values) > 1.5 else 1.0
 
 
 def is_equity(section: str) -> bool:

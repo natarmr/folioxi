@@ -80,6 +80,44 @@ def test_missing_header_raises_value_error(tmp_path: Path) -> None:
         parse(path)
 
 
+def _equal_weight_xlsx(tmp_path: Path, count: int = 100) -> Path:
+    """A synthetic broad equal-weight disclosure: every weight is ~1 percent.
+
+    This is the exact shape that broke the old max-of-holdings scale heuristic.
+    """
+    book = openpyxl.Workbook()
+    ws = book.active
+    ws.title = "HDFCN100EW"
+    ws.append(["HDFC Nifty 100 Equal Weight Index Fund"] * 8)
+    ws.append(["Portfolio as on 31-Oct-2026"] * 8)
+    ws.append([])
+    ws.append([])
+    ws.append(["", "ISIN", "Coupon (%)", "Name Of the Instrument", "Industry /Rating",
+               "Quantity", "Market/Fair Value (Rs. in Lacs.)", "% to NAV"])
+    ws.append(["", "EQUITY & EQUITY RELATED"] + [""] * 6)
+    ws.append(["", "(a) Listed / awaiting listing on Stock"] + [""] * 6)
+    ws.append(["", "Equity"] + [""] * 6)
+    for i in range(count):
+        weight = 0.8 + (0.395 / (count - 1)) * i
+        ws.append(["", f"INE{i:08d}1", "", f"Stock {i}", "Banks", 1000,
+                   100.0 + i, f"{weight:.4f}"])
+    ws.append(["", "Grand Total"] + [""] * 6)
+    path = tmp_path / "HDFC_equal_weight_2026-10.xlsx"
+    book.save(path)
+    book.close()
+    return path
+
+
+def test_broad_equal_weight_fund_keeps_percent_scale(tmp_path: Path) -> None:
+    df = parse(_equal_weight_xlsx(tmp_path))
+
+    assert len(df) == 100
+    assert df["weight_pct"].sum() == pytest.approx(99.75, abs=1e-2)
+    assert df["weight"].sum() == pytest.approx(0.9975, abs=1e-4)
+    assert df["weight_pct"].min() >= 0.8
+    assert df["weight_pct"].max() <= 1.2
+
+
 REAL_FILES = [
     ("HDFC_flexi_cap_fund_2026-10.xlsx", 83, 0.9543),
     ("HDFC_large_cap_fund_2026-10.xlsx", 45, 0.9607),
