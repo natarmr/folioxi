@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -248,6 +249,48 @@ def _select_nav_group(
     return groups[0]
 
 
+def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
+                     meta: dict[str, Any], pause: float) -> tuple[list[dict[str, Any]], str | None]:
+    """Fetch and parse one cached (scheme, window) chunk; never raise."""
+    dest = cache / f"{code}_{start}_{end}.json"
+    if dest.exists():
+        payload = json.loads(dest.read_text(encoding="utf-8"))
+    else:
+        try:
+            payload = retry_call(client.nav.history, code, start, end, attempts=3)
+        except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the run
+            return [], f"{code} {start}..{end}: {type(exc).__name__}: {exc}"
+        dest.write_text(json.dumps(payload), encoding="utf-8")
+        if pause:
+            time.sleep(pause)
+
+    group = _select_nav_group(
+        list(payload.get("nav_groups", [])) if isinstance(payload, dict) else [],
+        str(meta.get("plan") or ""),
+        str(meta.get("option") or ""),
+    )
+    rows: list[dict[str, Any]] = []
+    for rec in group.get("historical_records", []):
+        try:
+            value = float(str(rec.get("nav", "")).replace(",", ""))
+        except (TypeError, ValueError):
+            continue
+        if value <= 0:
+            continue
+        rows.append({
+            "date": str(rec.get("date", ""))[:10],
+            "amfi_code": code,
+            "scheme_id": str(meta.get("scheme_id") or ""),
+            "nav": value,
+            "plan": _plan_value(rec.get("Plan"), str(meta.get("plan") or "unknown"),
+                                ("direct", "regular", "unknown")),
+            "option": _plan_value(rec.get("Option"), str(meta.get("option") or "unknown"),
+                                  ("growth", "idcw", "other", "unknown")),
+            "is_benchmark": bool(meta.get("is_benchmark", False)),
+        })
+    return rows, None
+
+
 def fetch_nav_history(
     scheme_plans: dict[str, dict[str, Any]],
     *,
@@ -256,57 +299,35 @@ def fetch_nav_history(
     pause: float = 0.2,
     chunk_days: int = 365,
     client: Any | None = None,
+    workers: int = 3,
 ) -> tuple[pd.DataFrame, list[str]]:
     """Fetch DAILY NAV history in the contract schema, in bounded chunks.
 
-    One request per (scheme, date window) instead of one per month end. Responses
-    are cached under data/interim/nav_history/<code>_<from>_<to>.json so a rerun
-    is free; a single failed chunk never aborts the month.
+    One request per (scheme, date window) instead of one per month end, with a
+    small bounded worker pool (AMFI is politely rate-limited, not hammered).
+    Responses are cached under data/interim/nav_history/<code>_<from>_<to>.json
+    so a rerun is free; a single failed chunk never aborts the month.
     """
     cache = INTERIM / "nav_history"
     cache.mkdir(parents=True, exist_ok=True)
     client = client or AMFIClient()
+    tasks = [
+        (str(code).strip(), start, end, meta)
+        for code, meta in sorted(scheme_plans.items())
+        for start, end in date_chunks(from_date, to_date, days=chunk_days)
+    ]
     rows: list[dict[str, Any]] = []
     missing: list[str] = []
-
-    for code, meta in sorted(scheme_plans.items()):
-        code = str(code).strip()
-        for start, end in date_chunks(from_date, to_date, days=chunk_days):
-            dest = cache / f"{code}_{start}_{end}.json"
-            if dest.exists():
-                payload = json.loads(dest.read_text(encoding="utf-8"))
-            else:
-                try:
-                    payload = retry_call(client.nav.history, code, start, end, attempts=3)
-                except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the run
-                    missing.append(f"{code} {start}..{end}: {type(exc).__name__}: {exc}")
-                    continue
-                dest.write_text(json.dumps(payload), encoding="utf-8")
-                time.sleep(pause)
-
-            group = _select_nav_group(
-                list(payload.get("nav_groups", [])) if isinstance(payload, dict) else [],
-                str(meta.get("plan") or ""),
-                str(meta.get("option") or ""),
-            )
-            for rec in group.get("historical_records", []):
-                try:
-                    value = float(str(rec.get("nav", "")).replace(",", ""))
-                except (TypeError, ValueError):
-                    continue
-                if value <= 0:
-                    continue
-                rows.append({
-                    "date": str(rec.get("date", ""))[:10],
-                    "amfi_code": code,
-                    "scheme_id": str(meta.get("scheme_id") or ""),
-                    "nav": value,
-                    "plan": _plan_value(rec.get("Plan"), str(meta.get("plan") or "unknown"),
-                                        ("direct", "regular", "unknown")),
-                    "option": _plan_value(rec.get("Option"), str(meta.get("option") or "unknown"),
-                                          ("growth", "idcw", "other", "unknown")),
-                    "is_benchmark": bool(meta.get("is_benchmark", False)),
-                })
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [
+            pool.submit(_fetch_nav_chunk, client, cache, code, start, end, meta, pause)
+            for code, start, end, meta in tasks
+        ]
+        for future in as_completed(futures):
+            chunk_rows, error = future.result()
+            rows.extend(chunk_rows)
+            if error:
+                missing.append(error)
 
     df = pd.DataFrame(rows, columns=NAV_COLUMNS)
     if not df.empty:
