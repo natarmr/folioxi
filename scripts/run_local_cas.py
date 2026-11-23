@@ -1,7 +1,7 @@
 """Run the engine on YOUR OWN CAS, locally, printing only to the terminal.
 
     py -3.12 scripts/run_local_cas.py path/to/cas.pdf
-    set CAS_PASSWORD=...    # optional; avoids putting the password in shell history
+    # password can come from cas_inbox/.env (CAS_PASSWORD=...) or the environment
     py -3.12 scripts/run_local_cas.py --manual      # demo with a synthetic portfolio
 
 Privacy rules enforced here:
@@ -49,12 +49,36 @@ def _demo(reference):
     return portfolio_from_manual([entry], reference, valuation_date=date(2026, 10, 31))
 
 
+def _load_env_file(path: Path) -> None:
+    """Read CAS_PASSWORD from a local env file if the environment has none.
+
+    The value is never echoed, logged or written anywhere. An existing
+    environment variable always wins, so the file is only a convenience.
+    """
+    if not path.is_file():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        text = line.strip()
+        if not text or text.startswith("#") or "=" not in text:
+            continue
+        key, value = text.split("=", 1)
+        if key.strip() == "CAS_PASSWORD" and value.strip() and not os.environ.get("CAS_PASSWORD"):
+            os.environ["CAS_PASSWORD"] = value.strip().strip('"').strip("'")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cas_pdf", nargs="?", help="path to your own CAMS/KFintech CAS PDF")
     parser.add_argument("--manual", action="store_true", help="run the synthetic demo instead")
     parser.add_argument("--as-of", help="valuation date YYYY-MM-DD (default: today)")
+    parser.add_argument("--env-file", default=str(ROOT / "cas_inbox" / ".env"),
+                        help="local KEY=VALUE file (default: cas_inbox/.env)")
     args = parser.parse_args()
+    _load_env_file(Path(args.env_file))
 
     reference = get_reference()
     valuation = date.fromisoformat(args.as_of) if args.as_of else date.today()
