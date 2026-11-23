@@ -113,6 +113,11 @@ def build_report(label: str, result, portfolio, *, as_of: date) -> str:
     lines += [
         "",
         f"- Mapped schemes: **{result.n_schemes}**; unmapped: **{len(result.unmapped_schemes)}**",
+    ]
+    total_schemes = result.n_schemes + len(result.unmapped_schemes)
+    lines += [
+        f"- Universe coverage: **{result.n_schemes / total_schemes:.0%}**"
+        " (v1 universe = top 150 equity/index portfolios across five AMCs)",
         f"- Overall: **{result.overall}/99** — {result.tier} — **{result.archetype}**",
         "",
         "## Six card stats",
@@ -288,19 +293,21 @@ def main() -> int:
         f"- Valuation date: **{valuation.isoformat()}**",
         f"- Statements analysed: {len(summaries)}",
         "",
-        "| CAS | Schemes | DIV | RET | FEE | CON | DSC | RSK | Overall | Tier | Archetype |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
+        "| CAS | Schemes | Coverage | DIV | RET | FEE | CON | DSC | RSK | Overall | Tier | Archetype |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     for label, result in summaries:
         s = result.stats
-        cells = [label, str(result.n_schemes)] + [
+        total = result.n_schemes + len(result.unmapped_schemes)
+        coverage = f"{result.n_schemes / total:.0%}" if total else "—"
+        cells = [label, str(result.n_schemes), coverage] + [
             str(getattr(s, key)) if getattr(s, key) is not None else "—"
             for key in ("DIV", "RET", "FEE", "CON", "DSC", "RSK")
         ] + [str(result.overall), result.tier, result.archetype]
         lines.append("| " + " | ".join(cells) + " |")
     lines += [
         "",
-        "The two statements may cover different periods; compare the inputs, not"
+        "The statements may cover different periods; compare the inputs, not"
         " just the scores. See the individual reports for analytics and warnings.",
         "",
     ]
