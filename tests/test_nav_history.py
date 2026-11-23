@@ -68,7 +68,9 @@ def test_fetches_in_bounded_chunks_and_caches(cached_interim):
         chunk_days=90, client=client, pause=0,
     )
     assert len(nav.calls) == 2  # no extra network calls
-    assert cached.equals(first)
+    keys = ["amfi_code", "date"]
+    assert (cached.sort_values(keys).reset_index(drop=True)
+            .equals(first.sort_values(keys).reset_index(drop=True)))
 
 
 def test_direct_endpoint_payload(monkeypatch):

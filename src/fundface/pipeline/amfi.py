@@ -258,7 +258,7 @@ NAV_HISTORY_HEADERS = {
 }
 
 
-def _history_payload(client, code: str, start: str, end: str):
+def _history_payload(client, code: str, start: str, end: str, timeout: float = 60):
     """Get one history response; injected test clients use their own method.
 
     We call the public endpoint directly with `requests` instead of amfipy's
@@ -271,7 +271,7 @@ def _history_payload(client, code: str, start: str, end: str):
         requests.get, NAV_HISTORY_URL,
         params={"query_type": "historical_period", "sd_id": str(code),
                 "from_date": start, "to_date": end},
-        headers=NAV_HISTORY_HEADERS, timeout=15, attempts=2,
+        headers=NAV_HISTORY_HEADERS, timeout=timeout, attempts=2,
     )
     response.raise_for_status()
     data = response.json()
@@ -279,14 +279,15 @@ def _history_payload(client, code: str, start: str, end: str):
 
 
 def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
-                     meta: dict[str, Any], pause: float) -> tuple[list[dict[str, Any]], str | None]:
+                     meta: dict[str, Any], pause: float,
+                     timeout: float) -> tuple[list[dict[str, Any]], str | None]:
     """Fetch and parse one cached (scheme, window) chunk; never raise."""
     dest = cache / f"{code}_{start}_{end}.json"
     if dest.exists():
         payload = json.loads(dest.read_text(encoding="utf-8"))
     else:
         try:
-            payload = _history_payload(client, code, start, end)
+            payload = _history_payload(client, code, start, end, timeout=timeout)
         except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the run
             return [], f"{code} {start}..{end}: {type(exc).__name__}: {exc}"
         dest.write_text(json.dumps(payload), encoding="utf-8")
@@ -328,7 +329,8 @@ def fetch_nav_history(
     pause: float = 0.2,
     chunk_days: int = 365,
     client: Any | None = None,
-    workers: int = 4,
+    workers: int = 3,
+    timeout: float = 60,
 ) -> tuple[pd.DataFrame, list[str]]:
     """Fetch DAILY NAV history in the contract schema, in bounded chunks.
 
@@ -349,7 +351,7 @@ def fetch_nav_history(
     missing: list[str] = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [
-            pool.submit(_fetch_nav_chunk, client, cache, code, start, end, meta, pause)
+            pool.submit(_fetch_nav_chunk, client, cache, code, start, end, meta, pause, timeout)
             for code, start, end, meta in tasks
         ]
         for future in as_completed(futures):
