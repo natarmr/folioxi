@@ -19,3 +19,13 @@ contract files directly.
   holdings or `fund_master` AUM; only its published fee is now representable.
 - Fixtures and the real 2026-10 curated month both carry the rows, so the
   benchmark-vs-portfolio fee analytic no longer depends on an adapter fallback.
+
+## 2026-11-25 — 1.0.2 (additive data)
+
+- A public CAS-driven watchlist of eight scheme ISINs is force-included in
+  `fund_master`, `plan_isins` and `nav_history` even when the AMC or product
+  category is outside the five-AMC top-150 screen. No schema or unit change.
+- `fund_master.is_equity=False` marks ETF/gold watchlist rows that are valued
+  from NAV only; they have no `holdings` rows by design and are exempt from the
+  holdings-coverage warning. Equity watchlist funds remain `is_equity=True` and
+  require disclosure parsers before their holdings are complete.

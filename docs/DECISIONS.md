@@ -118,6 +118,16 @@ Running log: decision, why, alternatives rejected. Update in place; newest at bo
 - **Rejected:** removing the old worktrees, force-moving the branches onto main, running
   the tracks against two different contracts.
 
+## 2026-11-25 — CAS-first universe expansion, with NAV-only ETF/gold rows
+- **Why:** the real CAS statements hold funds outside the five-AMC top-150. A
+  public watchlist of their ISINs fixes join coverage immediately without
+  rebuilding the ranking or writing 20 parsers at once. Gold/ETF products have
+  no equity disclosure, so they are included as `is_equity=False` NAV-only rows
+  that still contribute value, fees and NAV-based risk.
+- **Rejected:** replacing the 150-fund universe with a global top-150 (would
+  drop currently covered funds), inventing synthetic holdings for gold/ETFs,
+  and treating CAS ISINs as secret data (they are public scheme identifiers).
+
 ## 2026-11-22 — Engine reads data only through the shared contract adapter
 - **Why:** CONTRACT.md v1.0 and `fundface.contract` are the single source of truth;
   the engine maps their rows/units to its own small `ReferenceData` protocol in one

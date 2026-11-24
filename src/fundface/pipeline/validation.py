@@ -161,6 +161,9 @@ def validate_run(
         sid = str(row.scheme_id)
         if bool(row.is_benchmark):
             continue  # benchmark is a NAV series, not a disclosure-backed portfolio
+        if not bool(row.is_equity) and sid not in have:
+            # NAV-only watchlist funds (ETF/gold) have no equity disclosure by design.
+            continue
         for check, present, detail in (
             ("coverage_holdings", sid in have, "no holdings rows in curated output"),
             ("coverage_ter", sid in ter_codes, "no TER row mapped to this portfolio"),

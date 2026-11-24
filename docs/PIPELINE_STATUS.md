@@ -86,9 +86,12 @@ From `data/curated/2026-10/quality_report.json`:
 
 ## Known gaps
 
-1. **Universe scope:** a global top-150 portfolio ranking spans ~25 AMCs; only
-   ~20–31% sits in the five target AMCs. Covering it would require ~20 more AMC
-   parsers and scrapers, so 98% is measured against the five-AMC universe.
+1. **Universe scope (partially addressed):** the five-AMC top-150 remains the
+   ranked core, but contract 1.0.2 force-includes a public CAS-driven watchlist
+   of eight ISINs from Bandhan, Motilal Oswal, Mirae, Tata, SBI, HDFC and Nippon.
+   Five ETF/gold products are `is_equity=False` and NAV-only; the three equity
+   funds still need Bandhan and Motilal Oswal disclosure parsers. A true global
+   top-150 across ~25 AMCs would need ~20 more parsers and stays out of scope.
 2. **NAV cadence — resolved:** month-end sampling was replaced by bounded,
    cached AMFI history chunks with a 60 s timeout and a hard validation guard.
    `nav_history` is now a daily trading series.

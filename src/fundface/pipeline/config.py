@@ -25,7 +25,34 @@ TARGET_AMCS: dict[str, str] = {
     "SBI": "SBI Mutual Fund",
 }
 AMC_BY_NAME = {v: k for k, v in TARGET_AMCS.items()}
+# Additional AMCs seen in real CAS statements. They are not in TARGET_AMCS
+# (which drives the top-150 ranking) but are valid string values in fund_master.
+for _name, _code in {
+    "Bandhan Mutual Fund": "BANDHAN",
+    "Motilal Oswal Mutual Fund": "MOTILAL",
+    "Mirae Asset Mutual Fund": "MIRAE",
+    "Tata Mutual Fund": "TATA",
+}.items():
+    AMC_BY_NAME.setdefault(_name, _code)
+
 UNIVERSE_SIZE = 150
+
+# CAS-driven watchlist: public scheme ISINs that must be included even when
+# their AMC or category is outside the top-150 five-AMC screen. "holdings"
+# schemes need a disclosure parser; "nav_only" schemes are ETF/gold products
+# with no equity disclosure — they contribute value, fees and NAV-based risk
+# but no stock exposure.
+WATCHLIST: dict[str, str] = {
+    "INF194KB1AL4": "holdings",       # Bandhan Small Cap Fund
+    "INF247L01999": "holdings",       # Motilal Oswal Large and Midcap Fund
+    "INF247L01CW5": "holdings",       # Motilal Oswal Nifty India Defence Index
+    "INF769K01HP3": "nav_only",       # Mirae Asset S&P 500 Top 50 ETF
+    "INF179KC1965": "nav_only",       # HDFC Nifty 50 ETF
+    "INF732E01045": "nav_only",       # Nippon India ETF Nifty Next 50
+    "INF277KA1976": "nav_only",       # Tata Gold ETF
+    "INF200K01RP8": "nav_only",       # SBI Gold Fund
+}
+WATCHLIST_HOLDINGS_AMCS = {"BANDHAN", "MOTILAL"}
 
 EQUITY_CATEGORY = r"Equity Scheme|Index Fund"  # NAVAll names index funds separately
 SEGREGATED_RE = r"segregat|illiquid"

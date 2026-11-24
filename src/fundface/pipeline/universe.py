@@ -14,6 +14,7 @@ import pandas as pd
 from fundface.eda.nav import parse_navall
 from fundface.pipeline.config import (
     AMC_BY_NAME, EQUITY_CATEGORY, RAW, SEGREGATED_RE, TARGET_AMCS, UNIVERSE_SIZE,
+    WATCHLIST,
 )
 
 PLAN_RE = re.compile(r"\b(direct|regular|institutional)\s+plan\b", re.I)
@@ -56,6 +57,59 @@ def _option(value: str) -> str:
     if "idcw" in v or "dividend" in v:
         return "idcw"
     return "other" if v else "unknown"
+
+
+def _watchlist_entries(nav: pd.DataFrame, aum: pd.DataFrame, aum_meta: dict[str, str]
+                       ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Force-include public CAS ISINs outside the five-AMC top-150 screen.
+
+    Equity/index funds are marked `is_equity=True` and need a disclosure parser;
+    ETF/gold funds are `is_equity=False` and are valued from NAV only.
+    """
+    wanted = set(WATCHLIST)
+    rows = nav[
+        nav["isin_growth"].astype(str).str.upper().isin(wanted)
+        | nav["isin_reinvest"].astype(str).str.upper().isin(wanted)
+    ].drop_duplicates("scheme_code", keep="first")
+    candidates: list[dict[str, Any]] = []
+    plans: list[dict[str, Any]] = []
+    for _, r in rows.iterrows():
+        growth = str(r.get("isin_growth") or "").strip().upper()
+        isin = growth if growth in WATCHLIST else str(r.get("isin_reinvest") or "").strip().upper()
+        mode = WATCHLIST.get(isin)
+        if not mode:
+            continue
+        code = str(r["scheme_code"])
+        name = base_name(r["scheme_name"])
+        category = re.sub(r"^Open Ended Schemes\(|\)$", "", str(r["category"])).strip()
+        candidates.append({
+            "scheme_id": isin,
+            "amc": AMC_BY_NAME.get(str(r["amc"]), "OTHER"),
+            "scheme_name": name,
+            "category": category,
+            "subcategory": str(r["category"]).strip(),
+            "is_equity": mode == "holdings",
+            "aum_cr": float(aum.loc[aum["amfi_code"] == code, "aum_crore"].sum()),
+            "aum_asof": pd.to_datetime(aum_meta["as_of"]).date(),
+            "amfi_code": code,
+            "nav_isin": isin,
+            "disclosure_hint": name.lower(),
+        })
+        for col, key_type in (("isin_growth", "growth_isin"),
+                              ("isin_reinvest", "reinvestment_isin")):
+            value = str(r.get(col) or "").strip().upper()
+            if not re.fullmatch(r"INF[A-Z0-9]{9}", value):
+                value, key_type = None, "amfi_code_only"
+            plans.append({
+                "mapping_id": f"{code}|{value or 'NA'}",
+                "scheme_id": isin,
+                "amfi_code": code,
+                "isin": value,
+                "key_type": key_type,
+                "plan": _plan(r["plan"]),
+                "option": _option(r["option"]),
+            })
+    return candidates, plans
 
 
 def build_universe(aum: pd.DataFrame, aum_meta: dict[str, str], *,
@@ -126,6 +180,16 @@ def build_universe(aum: pd.DataFrame, aum_meta: dict[str, str], *,
 
     cands = pd.DataFrame(candidates)
     cands = cands.sort_values("aum_cr", ascending=False).reset_index(drop=True).head(size)
+
+    watch_cands, watch_plans = _watchlist_entries(nav, aum, aum_meta)
+    already = set(cands["scheme_id"])
+    watch_cands = [w for w in watch_cands if w["scheme_id"] not in already]
+    if watch_cands:
+        watch_ids = {w["scheme_id"] for w in watch_cands}
+        cands = pd.concat([cands, pd.DataFrame(watch_cands)], ignore_index=True)
+        plan_rows.extend(w for w in watch_plans if w["scheme_id"] in watch_ids)
+    stats["watchlist_added"] = len(watch_cands)
+
     plans = pd.DataFrame(plan_rows)
     plans = plans[plans["scheme_id"].isin(set(cands["scheme_id"]))]
     plans = plans.drop_duplicates("mapping_id").reset_index(drop=True)
