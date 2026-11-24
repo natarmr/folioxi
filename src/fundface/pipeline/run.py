@@ -24,7 +24,7 @@ from fundface.pipeline import universe as universe_mod
 from fundface.pipeline import validation
 from fundface.pipeline.config import (
     CONTRACT_VERSION, CURATED, DEFAULT_MONTH, DISCLOSURE_PAGES, PIPELINE_VERSION,
-    RAW, TARGET_AMCS,
+    RAW, TARGET_AMCS, WATCHLIST_HOLDINGS_AMCS,
 )
 from fundface.pipeline.io import Fetcher, month_end, write_csv, write_parquet
 
@@ -240,7 +240,10 @@ def run_month(month: str = DEFAULT_MONTH, *, amc: str | None = None,
     if verbose:
         print(f"  selected {len(candidates)} schemes; AMC order {uni_stats['amc_counts']}", flush=True)
 
-    amc_keys = [k for k in candidates["amc"].value_counts().index if k in TARGET_AMCS]
+    amc_keys = [
+        k for k in candidates["amc"].value_counts().index
+        if k in TARGET_AMCS or k in WATCHLIST_HOLDINGS_AMCS
+    ]
     if amc:
         amc_keys = [k.upper() for k in amc.split(",") if k.upper() in amc_keys]
     files, manual, discovery_stats = _discover_and_fetch(month, amc_keys, fetcher, verbose=verbose)

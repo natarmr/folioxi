@@ -69,6 +69,8 @@ DISCLOSURE_PAGES = {
     "SBI": "https://www.sbimf.com/portfolios",
     "ICICI": "https://www.advisorkhoj.com/form-download-centre/Mutual/ICICI-Prudential-Mutual-Fund/Monthly-Portfolio-Disclosures",
     "PPFAS": "https://amc.ppfas.com/downloads/factsheet/",
+    "BANDHAN": "https://www.bandhanmutual.com/statutory-disclosures/scheme-portfolios/monthly-half-yearly",
+    "MOTILAL": "https://www.motilaloswalmf.com/downloads/scheme-portfolio-details",
 }
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) fundface-research/0.1"
 MIN_REQUEST_INTERVAL = 1.2
