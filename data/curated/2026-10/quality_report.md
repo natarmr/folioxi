@@ -1,10 +1,10 @@
 # Quality report — 2026-10
 
-Run `2026-10-20261123T191110Z-be0f5c` at 2026-11-23T19:39:09+00:00.
+Run `2026-10-20261124T202509Z-688ceb` at 2026-11-24T20:27:00+00:00.
 
 - Hard failures: **0**
 - Warnings: **5**
-- Passed checks: **447**
+- Passed checks: **462**
 
 ## Failed or replaced schemes
 

@@ -4,15 +4,19 @@ Month curated: **2026-10** (latest available). Contract: **v1.0** frozen
 (`docs/CONTRACT.md`, tag `contract-v1.0`). Review branch: **`track-a/pipeline-data`**;
 the earlier self-authored-contract work is preserved on `backup/track-a-precontract`.
 
-**Coverage: 148 / 150 universe schemes = 98.7%** have holdings that pass validation.
+**Coverage: 148 / 150 core-universe schemes (98.7%); 153 / 158 portfolios overall
+have holdings.** The remaining five are two unmapped disclosures and three
+genuinely NAV-only gold/ETF funds. All 159 `fund_master` rows (including the
+benchmark) are mapped and valued.
 
 ## Universe and coverage
 
 Source: AMFI scheme-wise average AUM, quarter **Jul–Sep 2026** (as of 2026-09-30),
 joined to NAVAll. The universe is the top **150** equity/index portfolios by AAUM
-within the five target AMCs. Index funds are included, but 435 debt-index rows
-(G-Sec, SDL, bond, CRISIL IBX, …) were excluded by name because NAVAll labels both
-equity and debt trackers "Other Scheme - Index Funds".
+within the five target AMCs. An eight-ISIN CAS watchlist (contract 1.0.2) adds
+Bandhan, Motilal Oswal, Mirae and Tata schemes plus ETF/gold products that would
+otherwise fall outside that screen. Index funds are included, but 435 debt-index
+rows (G-Sec, SDL, bond, CRISIL IBX, …) were excluded by name.
 
 | AMC | Schemes in universe | Parsed with holdings | Notes |
 |---|---:|---:|---|
@@ -21,7 +25,10 @@ equity and debt trackers "Other Scheme - Index Funds".
 | HDFC | 35 | 35 | 112 per-scheme files; equal-weight scale bug fixed |
 | NIPPON | 29 | 28 | 108 scheme sheets in one XLSX named `.xls`; one MNC fund unmatched |
 | PPFAS | 3 | 3 | 3 sheet-code aliases committed |
-| **Total** | **150** | **148** | plus 1 benchmark NAV series = 151 `fund_master` rows |
+| BANDHAN (watchlist) | 1 | 1 | new parser, 91.28% equity weight |
+| MOTILAL (watchlist) | 2 | 2 | one 93-sheet workbook, both target funds |
+| MIRAE / TATA / SBI / HDFC / NIPPON (watchlist) | 5 | 2 | NAV-only ETF/gold rows; HDFC and Nippon ETFs still parse holdings |
+| **Total** | **158** | **153** | plus 1 benchmark NAV series = 159 `fund_master` rows |
 
 Not covered (all explained in `quality_report.json`):
 
@@ -30,8 +37,8 @@ Not covered (all explained in `quality_report.json`):
 | `INF179KC1AR9` HDFC YIELD FUND | no matching disclosure sheet found |
 | `INF204KC1FO4` Nippon India MNC Fund | no matching disclosure sheet found |
 
-TER covers 147/150 (98.0%); **daily** NAV history covers 151/151 (100%), with
-75,364 rows across 522 dates (252 in the trailing year) and a hard cadence guard.
+TER covers 156/158 (98.7%); **daily** NAV history covers 159/159 (100%), with
+79,475 rows across 524 dates (252 in the trailing year) and a hard cadence guard.
 Manual steps owed: **0**.
 
 ## Alias table
@@ -55,7 +62,7 @@ in `stock_names.csv`, and `holdings.canonical_name` uses the canonical choice.
 
 From `data/curated/2026-10/quality_report.json`:
 
-- Hard failures: **0**; warnings: **5**; passed checks: **447**.
+- Hard failures: **0**; warnings: **5**; passed checks: **462**.
 - Replaced from previous month: 0 (this is the first curated month).
 - Warnings: 4 coverage gaps across 3 schemes — HDFC Yield Fund and Nippon MNC
   Fund have no disclosure sheet (holdings + TER), plus 2 TER-only gaps.

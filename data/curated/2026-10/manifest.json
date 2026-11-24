@@ -2,13 +2,14 @@
   "contract_version": "1.0",
   "pipeline_version": "0.2.0",
   "source_month": "2026-10",
-  "generated_at": "2026-11-23T19:39:11+00:00",
+  "generated_at": "2026-11-24T20:27:01+00:00",
   "input_hashes": {
     ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "AMFI_AAUM_meta.json": "e75d0f3a7e264860fdeec9554c2b0ae758bbf8d2d3ea823acf8af43a059f0f9b",
+    "AMFI_AAUM_meta.json": "4d11d529f109b4151be5e69afd6942ef34beedadc2ea18a861393996cb00545d",
     "AMFI_AAUM_schemewise_1_1.json": "01d9a7370d06558ac30070daf1feb69bfe9ab4badf0781931dd98b0f0c7e2c47",
     "AMFI_TER_10-2026.xlsx": "486df3d0da6887ec4f486fa7ccd60e815a4adca8ae214fa85c78901a11e18b8f",
     "AMFI_TER_11-2026.xlsx": "e2b64978907df5771ea4cae480d80124f273a7cfc5c1665d3d0e10dd929cf90d",
+    "BANDHAN_small_cap_2026-10.xlsx": "e8f26d3cf979423365fa19f158a3e40aa29a3d99c4a9364f12cc7d7e7f0a810c",
     "HDFC_flexi_cap_fund_2026-10.xlsx": "517038a59e783b383cf711868cbaddae9b59a49967e249917e275d21fc955d1a",
     "HDFC_large_cap_fund_2026-10.xlsx": "47fd88d9222db9e3a8783518317bf8b662a65826503eb76ba96fbf57915ba9a5",
     "HDFC_mid_cap_fund_2026-10.xlsx": "6938004a4d219e26bf5034de66e3194f2c0f0f1adbd3778af9f4e8d42eddf86a",
@@ -127,33 +128,34 @@
     "HDFC_multi_cap_fund_2026-10.xlsx": "f62ea3515595d5b9313d47d34666c03553d36a6b19135dc2efe0cf4bf15a9663",
     "HDFC_small_cap_fund_2026-10.xlsx": "ca05cb7a2e666ae30cffc69d3341f0a2586311e302e6118097d2ab31629dbba8",
     "ICICI_monthly_portfolio_2026-10.zip": "3516af523457037984407ea60b3eac20983ac4440d4fb13982b43bd4f1386b9d",
+    "MOTILAL_monthly_portfolio_2026-10.xlsx": "ae402466ee38a45b43f161d802753d17fbfcea1ab76cfa82f8b9decce4af76f3",
     "NAVAll.txt": "3a9f3b8df1234129121bfb27ba1ee5ac567cbfd66c2da284282d71cae6428628",
     "NIPPON_monthly_portfolio_2026-10.xls": "b977e274f58608b800a6b8333df4d2f621ed3679e9a5bb0ee906414157cab111",
     "PPFAS_monthly_portfolio_2026-10.xls": "dd0f3e14c29d3f37df1248058a0663d0d11d2654fca5459463e1dc4f8460beb1",
     "SBI_monthly_portfolio_2026-10.xlsx": "3561f640a28a09e947b9bcd3516b7680a59a3849226b27d4d8023fcf2fddbf7f"
   },
   "row_counts": {
-    "fund_master": 151,
-    "plan_isins": 864,
-    "holdings": 11755,
-    "ter": 296,
-    "nav_history": 75364,
-    "aliases": 148
+    "fund_master": 159,
+    "plan_isins": 872,
+    "holdings": 12178,
+    "ter": 312,
+    "nav_history": 79475,
+    "aliases": 153
   },
   "quality_summary": {
     "hard_fail": 0,
     "warn": 5,
-    "passed": 447
+    "passed": 462
   },
   "benchmark": {
     "scheme_id": "BENCH_NIFTY50_HDFC_DG",
     "amfi_code": "119063",
     "name": "HDFC Nifty 50 Index Fund - Direct Plan - Growth Option"
   },
-  "fingerprint": "be0f5ccac86bfe6e",
-  "run_id": "2026-10-20261123T191110Z-be0f5c",
+  "fingerprint": "688ceb7d0ba19ec4",
+  "run_id": "2026-10-20261124T202509Z-688ceb",
   "log": {
-    "run_id": "2026-10-20261123T191110Z-be0f5c",
+    "run_id": "2026-10-20261124T202509Z-688ceb",
     "month": "2026-10",
     "universe": {
       "navall_rows": 14481,
@@ -162,15 +164,20 @@
       "equity_rows": 3397,
       "with_growth_isin": 701,
       "with_aum": 687,
+      "watchlist_added": 8,
       "portfolios_found": 177,
-      "selected": 150,
-      "plan_rows": 864,
+      "selected": 158,
+      "plan_rows": 872,
       "amc_counts": {
         "ICICI": 47,
-        "SBI": 36,
-        "HDFC": 35,
-        "NIPPON": 29,
-        "PPFAS": 3
+        "SBI": 37,
+        "HDFC": 36,
+        "NIPPON": 30,
+        "PPFAS": 3,
+        "MOTILAL": 2,
+        "BANDHAN": 1,
+        "MIRAE": 1,
+        "TATA": 1
       },
       "global_benchmark_hint": true
     },
@@ -196,14 +203,22 @@
       "PPFAS": {
         "discovered": 0,
         "cached": 1
+      },
+      "MOTILAL": {
+        "discovered": 0,
+        "cached": 1
+      },
+      "BANDHAN": {
+        "discovered": 0,
+        "cached": 1
       }
     },
     "cross_file_duplicate_rows_dropped": 0,
     "alias": {
-      "disclosure_schemes": 317,
-      "matched": 148,
-      "unmatched": 169,
-      "match_rate_pct": 46.7
+      "disclosure_schemes": 397,
+      "matched": 153,
+      "unmatched": 244,
+      "match_rate_pct": 38.5
     },
     "parse": {
       "ICICI": {
@@ -235,30 +250,42 @@
         "parsed": 1,
         "duplicate_files_skipped": 0,
         "notes": []
+      },
+      "MOTILAL": {
+        "files": 1,
+        "parsed": 1,
+        "duplicate_files_skipped": 0,
+        "notes": []
+      },
+      "BANDHAN": {
+        "files": 1,
+        "parsed": 1,
+        "duplicate_files_skipped": 0,
+        "notes": []
       }
     },
     "stocks": {
-      "distinct_isins": 1116,
-      "raw_spellings": 2093,
-      "multi_name_isins": 665,
-      "pct_multi_name": 59.6
+      "distinct_isins": 1195,
+      "raw_spellings": 2219,
+      "multi_name_isins": 704,
+      "pct_multi_name": 58.9
     },
     "aggregated_duplicate_isins": 0,
     "ter": {
       "source_rows": 4382,
-      "mapped_rows": 294,
-      "matched_schemes": 147,
-      "universe_coverage_pct": 98.0
+      "mapped_rows": 312,
+      "matched_schemes": 156,
+      "universe_coverage_pct": 98.7
     },
     "nav": {
-      "rows": 75364,
-      "codes": 151,
+      "rows": 79475,
+      "codes": 159,
       "fetch_errors": 0
     },
     "quality": {
       "hard_fail": 0,
       "warn": 5,
-      "passed": 447
+      "passed": 462
     }
   }
 }

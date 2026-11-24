@@ -105,24 +105,23 @@ HDFC,"HDFC Equity Savings Fund (An open ended scheme investing in equity, arbitr
 HDFC,HDFC FTSE India Equity ETF (An Open Ended Scheme replicating/tracking the FTSE India Equity Index (TRI)),INF179KC1GH7,0.4865,no plausible same-AMC candidate
 HDFC,"HDFC Multi Asset Allocation Fund (An open ended scheme investing in Equity and Equity related instruments, Debt & Money Market Instruments and Gold). (Formerly known as HDFC Multi-Asset Allocation Fund)",INF179KC1BV9,0.6111,no plausible same-AMC candidate
 HDFC,HDFC NIFTY100 LOW VOLATILITY 30 ETF (An open ended scheme replicating/tracking NIFTY100 Low volatility 30 Index TRI),INF179KC1IL5,0.871,fuzzy candidate needs human review
-HDFC,HDFC Nifty100 Quality 30 ETF (An open ended scheme replicating/tracking NIFTY100 Quality 30 Index TRI),INF179KC1IL5,0.6786,no plausible same-AMC candidate
+HDFC,HDFC Nifty100 Quality 30 ETF (An open ended scheme replicating/tracking NIFTY100 Quality 30 Index TRI),INF179KC1965,0.6842,no plausible same-AMC candidate
 HDFC,HDFC Nifty100 Quality 30 Index Fund (An open ended scheme replicating/tracking Nifty100 Quality 30 Index (TRI)),INF179KC1IL5,0.8276,no plausible same-AMC candidate
 HDFC,HDFC NIFTY200 MOMENTUM 30 ETF (An open ended scheme replicating/tracking NIFTY200 Momentum 30 Index TRI),INF179KC1IB6,0.8462,fuzzy candidate needs human review
-HDFC,HDFC Nifty50 Value 20 ETF (An open ended scheme replicating/tracking NIFTY50 Value 20 Index TRI),INF179KC1GF1,0.6087,no plausible same-AMC candidate
-HDFC,HDFC NIFTY 100 ETF (An open ended scheme replicating/tracking NIFTY 100 Index TRI),INF179KC1BZ0,0.75,no plausible same-AMC candidate
-HDFC,HDFC NIFTY 50 ETF (An open ended scheme replicating / tracking NIFTY 50 Index),INF179K01KZ8,0.7333,no plausible same-AMC candidate
+HDFC,HDFC Nifty50 Value 20 ETF (An open ended scheme replicating/tracking NIFTY50 Value 20 Index TRI),INF179KC1965,0.8,no plausible same-AMC candidate
+HDFC,HDFC NIFTY 100 ETF (An open ended scheme replicating/tracking NIFTY 100 Index TRI),INF179KC1965,0.8966,fuzzy candidate needs human review
 HDFC,HDFC Nifty Auto Index Fund (An open ended scheme replicating/tracking Nifty Auto Index (TRI)),INF179K01KZ8,0.8235,no plausible same-AMC candidate
-HDFC,HDFC NIFTY BANK ETF (An open ended scheme replicating / tracking NIFTY Bank Index),INF179K01KZ8,0.5625,no plausible same-AMC candidate
-HDFC,HDFC Nifty Growth Sectors 15 ETF (An open ended scheme replicating/tracking NIFTY Growth Sectors 15 Index TRI),INF179KC1BN6,0.5417,no plausible same-AMC candidate
+HDFC,HDFC NIFTY BANK ETF (An open ended scheme replicating / tracking NIFTY Bank Index),INF179KC1965,0.8,no plausible same-AMC candidate
+HDFC,HDFC Nifty Growth Sectors 15 ETF (An open ended scheme replicating/tracking NIFTY Growth Sectors 15 Index TRI),INF179KC1965,0.7429,no plausible same-AMC candidate
 HDFC,HDFC Nifty India Consumption Index Fund (An open ended scheme replicating Nifty India Consumption Index TRI),INF179KC1GR6,0.6667,no plausible same-AMC candidate
 HDFC,HDFC Nifty India Digital Index Fund (An open ended scheme replicating/tracking Nifty India Digital Index (TRI)),INF179KC1GD6,0.6939,no plausible same-AMC candidate
-HDFC,HDFC NIFTY IT ETF (An open ended scheme replicating/tracking NIFTY IT Index TRI),INF179K01KZ8,0.6667,no plausible same-AMC candidate
+HDFC,HDFC NIFTY IT ETF (An open ended scheme replicating/tracking NIFTY IT Index TRI),INF179KC1965,0.8571,fuzzy candidate needs human review
 HDFC,HDFC Nifty LargeMidcap250 Plus 8-13 yr G-Sec 70.30 Index Fund (An open ended scheme replicating/tracking Nifty LargeMidcap250 Plus 8-13 yr G-Sec 70.30 Index (TRI)),INF179KC1IP6,0.7671,no plausible same-AMC candidate
-HDFC,HDFC Nifty Metal ETF (An open ended scheme replicating/tracking Nifty Metal Index (TRI)),INF179K01KZ8,0.6061,no plausible same-AMC candidate
+HDFC,HDFC Nifty Metal ETF (An open ended scheme replicating/tracking Nifty Metal Index (TRI)),INF179KC1965,0.7742,no plausible same-AMC candidate
 HDFC,HDFC NIFTY MIDCAP 150 ETF (An open ended scheme replicating/tracking NIFTY Midcap 150 Index TRI),INF179KC1GD6,0.8182,no plausible same-AMC candidate
-HDFC,HDFC NIFTY NEXT 50 ETF (An open ended scheme replicating/tracking NIFTY Next 50 Index TRI),INF179K01KZ8,0.8235,no plausible same-AMC candidate
-HDFC,HDFC NIFTY Private Bank ETF (An open ended scheme replicating/tracking NIFTY Private Bank Index TRI),INF179K01GF8,0.4878,no plausible same-AMC candidate
-HDFC,HDFC NIFTY PSU BANK ETF (An open ended scheme replicating/tracking NIFTY PSU Bank Index (TRI)),INF179K01KZ8,0.5143,no plausible same-AMC candidate
+HDFC,HDFC NIFTY NEXT 50 ETF (An open ended scheme replicating/tracking NIFTY Next 50 Index TRI),INF179KC1965,0.875,fuzzy candidate needs human review
+HDFC,HDFC NIFTY Private Bank ETF (An open ended scheme replicating/tracking NIFTY Private Bank Index TRI),INF179KC1965,0.6486,no plausible same-AMC candidate
+HDFC,HDFC NIFTY PSU BANK ETF (An open ended scheme replicating/tracking NIFTY PSU Bank Index (TRI)),INF179KC1965,0.7273,no plausible same-AMC candidate
 HDFC,HDFC NIFTY REALTY INDEX FUND (An open ended scheme replicating / tracking NIFTY Reality Index),INF179K01KZ8,0.7778,no plausible same-AMC candidate
 HDFC,HDFC NIFTY SMALLCAP 250 ETF (An open ended scheme replicating/tracking NIFTY Small Cap 250 Index TRI),INF179KC1GF1,0.8333,no plausible same-AMC candidate
 HDFC,HDFC NIFTY Top 20 Equal Weight Index Fund (An open-ended scheme replicating / tracking NITFY Top 20 Equal Weight Index),INF179KC1BN6,0.9123,fuzzy candidate needs human review
@@ -142,13 +141,12 @@ NIPPON,RW,INF204K01HY3,0.5926,no plausible same-AMC candidate
 NIPPON,RG,INF204K01AQ4,0.6038,no plausible same-AMC candidate
 NIPPON,ES,INF204KC1279,0.8511,fuzzy candidate needs human review
 NIPPON,NX,INF204KB19Y8,0.8966,fuzzy candidate needs human review
-NIPPON,NB,INF204K01IE3,0.7917,no plausible same-AMC candidate
-NIPPON,JZ,INF204KC1CB8,0.6552,no plausible same-AMC candidate
+NIPPON,NB,INF732E01045,0.8333,no plausible same-AMC candidate
 NIPPON,PU,INF204KC1BV8,0.7636,no plausible same-AMC candidate
 NIPPON,BB,INF204KC1BV8,0.8077,no plausible same-AMC candidate
-NIPPON,SB,INF204K01IE3,0.6909,no plausible same-AMC candidate
+NIPPON,SB,INF732E01045,0.7463,no plausible same-AMC candidate
 NIPPON,HS,INF204K01IM6,0.7059,no plausible same-AMC candidate
-NIPPON,IB,INF204KC1CB8,0.6333,no plausible same-AMC candidate
+NIPPON,IB,INF732E01045,0.7222,no plausible same-AMC candidate
 NIPPON,CC,INF204K01GK4,0.2667,no plausible same-AMC candidate
 NIPPON,NM,INF204KB15Z3,0.8966,fuzzy candidate needs human review
 NIPPON,SN,INF204K01IM6,0.7778,no plausible same-AMC candidate
@@ -168,3 +166,80 @@ NIPPON,MZ,INF204KC1CB8,0.6545,no plausible same-AMC candidate
 PPFAS,PPCHF,INF879O01019,0.5833,no plausible same-AMC candidate
 PPFAS,PPAF,INF879O01365,0.7692,no plausible same-AMC candidate
 PPFAS,PPDAAF,INF879O01365,0.5769,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 50 ETF,INF247L01CW5,0.6786,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Midcap 100 ETF,INF247L01999,0.7308,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nasdaq 100 ETF,INF247L01999,0.5532,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Focused Fund,INF247L01999,0.619,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Midcap Fund,INF247L01999,0.878,fuzzy candidate needs human review
+MOTILAL,Motilal Oswal Flexicap Fund,INF247L01999,0.8372,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal ELSS Tax Saver Fund,INF247L01999,0.5532,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Balanced Advantage Fund,INF247L01999,0.6154,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Midcap 150 Index Fund,INF247L01CW5,0.7692,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Smallcap 250 Index Fund,INF247L01CW5,0.6567,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 500 Index Fund,INF247L01CW5,0.7458,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Bank Index Fund,INF247L01CW5,0.7667,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 50 Index Fund,INF247L01CW5,0.7586,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Next 50 Index Fund,INF247L01CW5,0.7097,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal S&P 500 Index Fund,INF247L01999,0.6222,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nasdaq Q50 ETF,INF247L01999,0.5532,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 200 Momentum 30 ETF,INF247L01CW5,0.6269,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 200 Momentum 30 Index Fund,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Low Volatility ETF,INF247L01999,0.4815,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE low Volatility Index Fund,INF247L01CW5,0.5373,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Financials ex Bank 30 Index Fund,INF247L01CW5,0.5833,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Healthcare ETF,INF247L01999,0.5882,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Enhanced Value ETF,INF247L01CW5,0.5846,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Enhanced Value Index Fund,INF247L01CW5,0.6567,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Quality ETF,INF247L01999,0.5417,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Quality Index Fund,INF247L01999,0.6,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Microcap 250 Index Fund,INF247L01CW5,0.7164,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 500 ETF,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,MOTILAL OSWAL SMALL CAP FUND,INF247L01999,0.6977,no plausible same-AMC candidate
+MOTILAL,MOTILAL OSWAL LARGE CAP FUND,INF247L01999,0.7907,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Realty ETF,INF247L01CW5,0.6333,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Smallcap 250 ETF,INF247L01CW5,0.5846,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Quant Fund,INF247L01999,0.6,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Multi Cap Fund,INF247L01999,0.6977,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Manufacturing Fund,INF247L01999,0.5833,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Business Cycle Fund,INF247L01999,0.5833,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty India Defence ETF,INF247L01CW5,0.9091,fuzzy candidate needs human review
+MOTILAL,Motilal Oswal Nifty 500 Momentum 50 Index Fund,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 500 Momentum 50 ETF,INF247L01CW5,0.6269,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Digital India Fund,INF247L01CW5,0.6552,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty MidSmall Financial Services Index Fund,INF247L01CW5,0.6914,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty MidSmall India Consumption Index Fund,INF247L01CW5,0.7,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty MidSmall Healthcare Index Fund,INF247L01CW5,0.7568,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty MidSmall IT and Telecom Index Fund,INF247L01CW5,0.6849,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Capital Market Index Fund,INF247L01CW5,0.7419,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Arbitrage Fund,INF247L01999,0.7273,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Innovation Opportunities Fund,INF247L01CW5,0.5507,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Active Momentum Fund,INF247L01999,0.6122,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Capital Market ETF,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Infrastructure Fund,INF247L01999,0.5714,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 50 Equal Weight ETF,INF247L01CW5,0.5672,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Next 50 ETF,INF247L01CW5,0.6333,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE India Infrastructure ETF,INF247L01CW5,0.5352,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Services Fund,INF247L01999,0.5581,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty India Manufacturing ETF,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty PSE ETF,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty India Tourism ETF,INF247L01CW5,0.7273,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Midcap 150 Momentum 50 ETF,INF247L01999,0.6129,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Alpha 50 ETF,INF247L01CW5,0.5902,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE 1000 Index Fund,INF247L01999,0.6383,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Special Opportunities Fund,INF247L01CW5,0.4545,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Consumption Fund,INF247L01999,0.6087,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty 100 ETF,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Energy ETF,INF247L01CW5,0.7,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Select IPO ETF,INF247L01999,0.6,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Services Sector ETF,INF247L01CW5,0.5588,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty MNC ETF,INF247L01CW5,0.7368,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Financial Services Fund,INF247L01CW5,0.5714,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Top 10 Banks ETF,INF247L01999,0.549,no plausible same-AMC candidate
+MOTILAL,MOTILAL OSWAL CONTRA FUND,INF247L01999,0.6829,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Clean Environment Index Fund,INF247L01CW5,0.6,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal BSE Midcap 150 Momentum 30 Index Fund,INF247L01999,0.6129,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Metal ETF,INF247L01CW5,0.7119,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Oil & Gas ETF,INF247L01CW5,0.6667,no plausible same-AMC candidate
+MOTILAL,MOTILAL OSWAL QUALITY FUND,INF247L01999,0.5714,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty REITs & Realty Index Fund,INF247L01CW5,0.6567,no plausible same-AMC candidate
+MOTILAL,Motilal Oswal Nifty Midcap150 Plus 8-13yr GSec 70:30 Index Fund,INF247L01CW5,0.6585,no plausible same-AMC candidate

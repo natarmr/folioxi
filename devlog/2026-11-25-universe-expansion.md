@@ -56,3 +56,24 @@ these two AMCs into disclosure discovery; cached raw files are reused, so a
 rerun does not re-download.
 
 The remaining five watchlist funds are NAV-only and need no disclosure file.
+
+## Result
+
+Final curation: 158 candidate portfolios + benchmark, 78 disclosure files parsed,
+12,178 holdings rows, 79,475 daily NAV rows, **0 hard failures / 5 warnings**.
+153 of 158 portfolios have holdings; the five without are two unmapped core
+disclosures and three genuinely NAV-only gold/ETF funds.
+
+CAS reports regenerated with 100% fund-join coverage:
+
+| Statement | DIV | RET | FEE | CON | DSC | RSK | Overall | Tier |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| August CDSL | 75 | — | 98 | 85 | 0 | 70 | 66 | gold |
+| CAMS (21 transactions) | 90 | 99 | 97 | 84 | 8 | 48 | 71 | gold |
+| October CDSL | 82 | — | 98 | 86 | 0 | 69 | 67 | gold |
+
+The big moves are from funds that used to be excluded: e.g. CAMS FEE 77 → 97
+and DIV 99 → 90 as value-weighted TER and overlap now include the new schemes.
+RET 99 is the clamp on a +10.8 pp excess over a benchmark replay that fell
+-21% on this small transaction tape; it is sensitive to the 21 dated flows, not
+a market forecast. RSK remains current-basket volatility from 232 daily points.
