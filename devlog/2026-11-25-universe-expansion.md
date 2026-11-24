@@ -37,6 +37,22 @@ a false "missing month". What I found:
   month-end portfolio link. AMFI's central disclosure page just redirects to
   AMC sites — there is no common file API.
 
-Next step is a parser for whichever real disclosure files are supplied, using
-`base.py` helpers and synthetic-fixture tests, then a second re-curation and
-report regeneration.
+## Phase 2: parsers (done for the two equity funds)
+
+The user supplied `data/raw/BANDHAN_small_cap_2026-10.xlsx` (267 equity rows,
+91.28% weight sum). A subagent found the live Motilal Oswal October file on the
+official AMC page by inspecting the rendered DOM:
+
+```
+https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/month-end-portfolio/2026/nov/Scheme%20Portfolio%20Details%20October%202026.xlsx
+```
+
+It is a 93-sheet workbook (`Index` + 92 scheme sheets) covering both
+`YO20` Large and Midcap Fund (98.2% equity) and `YO52` Nifty India Defence
+Index Fund (100.06%). `parsers/bandhan.py` and `parsers/motilal.py` follow the
+shared `base.py` helpers, keep only the equity sections, and have synthetic
+fixture tests plus real-file smoke tests. `WATCHLIST_HOLDINGS_AMCS` now brings
+these two AMCs into disclosure discovery; cached raw files are reused, so a
+rerun does not re-download.
+
+The remaining five watchlist funds are NAV-only and need no disclosure file.
