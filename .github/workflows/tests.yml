@@ -1,0 +1,17 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+      # Real-data E2E is opt-in: set DATA_ROOT to the month parent
+      # (data/curated) when a curated bundle is available in CI.
