@@ -89,14 +89,16 @@ def _discover_and_fetch(month: str, amc_keys: list[str], fetcher: Fetcher, *,
                 files[key] = cached
                 if not cached and links:
                     manual.append(f"[{key}] download manually: {links[0].url}")
-        if (
-            key in WATCHLIST_HOLDINGS_AMCS
-            and not files.get(key)
-            and key in WATCHLIST_MANUAL_STEPS
-        ):
-            manual.append(
-                f"[{key}] no cached {month} disclosure. {WATCHLIST_MANUAL_STEPS[key]}"
-            )
+        if not files.get(key):
+            if key in WATCHLIST_MANUAL_STEPS:
+                detail = WATCHLIST_MANUAL_STEPS[key]
+            else:
+                detail = (
+                    f"download the {month} portfolio disclosure from "
+                    f"{DISCLOSURE_PAGES[key]} and save it under data/raw/ with "
+                    f"'{key}' and '{month}' in the filename"
+                )
+            manual.append(f"[{key}] no cached {month} disclosure. {detail}")
     return files, manual, stats
 
 

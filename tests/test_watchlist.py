@@ -49,9 +49,10 @@ def test_missing_watchlist_disclosure_is_reported_not_silent(monkeypatch):
 
     monkeypatch.setattr(run, "_raw_files", lambda key, month: [])
     monkeypatch.setattr(fetchers, "discover_links", lambda *a, **k: [])
-    files, manual, _ = run._discover_and_fetch("2026-10", ["BANDHAN"], object())
+    files, manual, _ = run._discover_and_fetch("2026-10", ["BANDHAN", "ICICI"], object())
     assert not files["BANDHAN"]
     assert any("bandhanmutual.com" in step for step in manual)
+    assert any("ICICI" in step and "2026-10" in step for step in manual)
 
 
 def test_nav_only_funds_do_not_trigger_holdings_coverage_warnings():
