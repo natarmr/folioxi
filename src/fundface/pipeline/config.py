@@ -54,6 +54,23 @@ WATCHLIST: dict[str, str] = {
 }
 WATCHLIST_HOLDINGS_AMCS = {"BANDHAN", "MOTILAL"}
 
+# These AMCs render their disclosure files client-side (Bandhan) or expose them
+# only through a JS-built link (Motilal). Static scraping cannot find them, so a
+# missing cached file produces an exact manual step instead of silent omission.
+WATCHLIST_MANUAL_STEPS: dict[str, str] = {
+    "BANDHAN": (
+        "Open https://www.bandhanmutual.com/statutory-disclosures/"
+        "scheme-portfolios/monthly-half-yearly, choose 'Monthly and Half Yearly', "
+        "the year and month, then the scheme; click the XLSX row and save it as "
+        "data/raw/BANDHAN_<scheme>_<YYYY-MM>.xlsx"
+    ),
+    "MOTILAL": (
+        "Open https://www.motilaloswalmf.com/downloads/scheme-portfolio-details, "
+        "click 'Scheme Portfolio Details <Month> <Year> xlsx', and save it as "
+        "data/raw/MOTILAL_monthly_portfolio_<YYYY-MM>.xlsx"
+    ),
+}
+
 EQUITY_CATEGORY = r"Equity Scheme|Index Fund"  # NAVAll names index funds separately
 SEGREGATED_RE = r"segregat|illiquid"
 

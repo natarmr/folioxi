@@ -24,6 +24,16 @@ def test_watchlist_isin_are_in_universe_and_plan_isins():
         assert isin in set(plans["isin"].dropna()) or isin in set(plans["scheme_id"]), isin
 
 
+def test_missing_watchlist_disclosure_is_reported_not_silent(monkeypatch):
+    from fundface.pipeline import run, fetchers
+
+    monkeypatch.setattr(run, "_raw_files", lambda key, month: [])
+    monkeypatch.setattr(fetchers, "discover_links", lambda *a, **k: [])
+    files, manual, _ = run._discover_and_fetch("2026-10", ["BANDHAN"], object())
+    assert not files["BANDHAN"]
+    assert any("bandhanmutual.com" in step for step in manual)
+
+
 def test_nav_only_funds_do_not_trigger_holdings_coverage_warnings():
     import pandas as pd
 

@@ -24,7 +24,7 @@ from fundface.pipeline import universe as universe_mod
 from fundface.pipeline import validation
 from fundface.pipeline.config import (
     CONTRACT_VERSION, CURATED, DEFAULT_MONTH, DISCLOSURE_PAGES, PIPELINE_VERSION,
-    RAW, TARGET_AMCS, WATCHLIST_HOLDINGS_AMCS,
+    RAW, TARGET_AMCS, WATCHLIST_HOLDINGS_AMCS, WATCHLIST_MANUAL_STEPS,
 )
 from fundface.pipeline.io import Fetcher, month_end, write_csv, write_parquet
 
@@ -89,6 +89,14 @@ def _discover_and_fetch(month: str, amc_keys: list[str], fetcher: Fetcher, *,
                 files[key] = cached
                 if not cached and links:
                     manual.append(f"[{key}] download manually: {links[0].url}")
+        if (
+            key in WATCHLIST_HOLDINGS_AMCS
+            and not files.get(key)
+            and key in WATCHLIST_MANUAL_STEPS
+        ):
+            manual.append(
+                f"[{key}] no cached {month} disclosure. {WATCHLIST_MANUAL_STEPS[key]}"
+            )
     return files, manual, stats
 
 
