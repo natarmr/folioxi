@@ -56,27 +56,37 @@ def _as_date(value: object) -> date:
 class ContractReference(ReferenceData):
     """ReferenceData backed by the contract's curated datasets."""
 
+    _LOADERS = {
+        "fund_master": load_fund_master,
+        "plan_isins": load_plan_isins,
+        "holdings": load_holdings,
+        "nav_history": load_nav_history,
+        "ter": load_ter,
+        "aliases": load_aliases,
+    }
+
     def __init__(self, month: str = DEFAULT_MONTH):
         self.month = month
-        self._fund = load_fund_master(month)
-        self._plans = load_plan_isins(month)
-        self._holdings = load_holdings(month)
-        self._nav = load_nav_history(month)
-        self._ter = load_ter(month)
-        self._aliases = load_aliases(month)
+        self._cache: dict[str, pd.DataFrame] = {}
         self._bench_id = str(BENCHMARK["scheme_id"])
         self._bench_amfi = str(BENCHMARK["amfi_code"])
+
+    def _dataset(self, name: str) -> pd.DataFrame:
+        if name not in self._cache:
+            self._cache[name] = self._LOADERS[name](self.month)
+        return self._cache[name]
 
     # -- scheme identity -------------------------------------------------
     def plan_isins(self) -> list[PlanIsinEntry]:
         alias_map: dict[str, list[str]] = defaultdict(list)
-        for row in self._aliases.itertuples(index=False):
+        for row in self._dataset("aliases").itertuples(index=False):
             alias_map[str(row.scheme_id)].append(str(row.variant_name))
 
         entries: list[PlanIsinEntry] = []
-        for fund in self._fund.itertuples(index=False):
+        for fund in self._dataset("fund_master").itertuples(index=False):
             sid = str(fund.scheme_id)
-            plan_rows = self._plans[self._plans["scheme_id"] == sid]
+            plans = self._dataset("plan_isins")
+            plan_rows = plans[plans["scheme_id"] == sid]
             isins = [str(v) for v in plan_rows["isin"].dropna().tolist()]
             amfi_codes = [
                 str(v).strip() for v in plan_rows["amfi_code"].dropna().tolist()
@@ -108,7 +118,8 @@ class ContractReference(ReferenceData):
 
     # -- holdings --------------------------------------------------------
     def holdings(self, scheme_id: str) -> list[Holding]:
-        df = self._holdings[self._holdings["scheme_id"] == scheme_id]
+        holdings = self._dataset("holdings")
+        df = holdings[holdings["scheme_id"] == scheme_id]
         return [
             Holding(
                 isin=str(row.stock_isin),
@@ -132,10 +143,11 @@ class ContractReference(ReferenceData):
         return {str(row.scheme_id): float(row.nav) for row in latest.itertuples(index=False)}
 
     def latest_nav(self, scheme_ids) -> dict[str, float]:
-        return self._nav_for(self._nav, set(scheme_ids))
+        return self._nav_for(self._dataset("nav_history"), set(scheme_ids))
 
     def nav_history(self, scheme_id: str, start: date, end: date) -> list[NavPoint]:
-        df = self._nav[self._nav["scheme_id"] == scheme_id]
+        nav = self._dataset("nav_history")
+        df = nav[nav["scheme_id"] == scheme_id]
         return self._slice_nav(df, start, end)
 
     def _slice_nav(self, df: pd.DataFrame, start: date, end: date) -> list[NavPoint]:
@@ -149,14 +161,16 @@ class ContractReference(ReferenceData):
         ]
 
     def benchmark_nav_history(self, start: date, end: date) -> list[NavPoint]:
-        df = self._nav[self._nav["is_benchmark"] == True]  # noqa: E712
+        nav = self._dataset("nav_history")
+        df = nav[nav["is_benchmark"] == True]  # noqa: E712
         return self._slice_nav(df, start, end)
 
     # -- fees ------------------------------------------------------------
     def total_ter(self, scheme_id: str, plan: str) -> float | None:
-        df = self._ter[
-            (self._ter["scheme_id"] == scheme_id)
-            & (self._ter["plan"] == (plan or "").lower())
+        ter = self._dataset("ter")
+        df = ter[
+            (ter["scheme_id"] == scheme_id)
+            & (ter["plan"] == (plan or "").lower())
         ]
         if df.empty:
             return None
@@ -172,7 +186,8 @@ class ContractReference(ReferenceData):
         direct = self.total_ter(self._bench_id, "Direct")
         if direct is not None:
             return direct
-        plan_row = self._plans[self._plans["amfi_code"] == self._bench_amfi]
+        plans = self._dataset("plan_isins")
+        plan_row = plans[plans["amfi_code"] == self._bench_amfi]
         if not plan_row.empty:
             sid = str(plan_row.iloc[0]["scheme_id"])
             return self.total_ter(sid, "Direct")

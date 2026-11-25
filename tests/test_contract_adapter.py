@@ -23,6 +23,16 @@ def _ppfas_scheme_id() -> str:
     return matches[0].scheme_id
 
 
+def test_adapter_loads_datasets_lazily():
+    from fundface.engine.contract_adapter import ContractReference
+
+    ref = ContractReference("2026-10")
+    assert ref._cache == {}
+    ref.plan_isins()
+    assert set(ref._cache) == {"aliases", "fund_master", "plan_isins"}
+    assert "nav_history" not in ref._cache
+
+
 def test_adapter_reads_only_through_contract():
     sid = _ppfas_scheme_id()
     assert len(REF.holdings(sid)) > 10
