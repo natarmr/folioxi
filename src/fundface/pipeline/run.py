@@ -141,6 +141,12 @@ def _ter_rows(raw: pd.DataFrame, candidates: pd.DataFrame, month: str) -> tuple[
     lookup: dict[str, str] = {}
     for r in candidates.itertuples(index=False):
         lookup.setdefault(normalize_name(str(r.scheme_name)), str(r.scheme_id))
+    # Committed aliases bridge NAVAll names to TER/disclosure names (e.g. SBI
+    # "Yield Fund" vs AMFI TER "Dividend Yield Fund").
+    alias_ids = {
+        alias_mod.compact(str(r.scheme_key)): str(r.scheme_id)
+        for r in alias_mod.load_committed().itertuples(index=False)
+    }
     # The benchmark is a NAV reference, not a disclosure-backed portfolio, so it
     # is not in `candidates`. Its TER is still published by AMFI; emit it under
     # the canonical benchmark id as an additive row (contract change 1.0.1).
@@ -149,7 +155,7 @@ def _ter_rows(raw: pd.DataFrame, candidates: pd.DataFrame, month: str) -> tuple[
     matched = 0
     for r in raw.itertuples(index=False):
         key = normalize_name(str(r.scheme_name))
-        sid = lookup.get(key)
+        sid = lookup.get(key) or alias_ids.get(alias_mod.compact(str(r.scheme_name)))
         if not sid and key != benchmark_key:
             continue
         if sid:

@@ -24,6 +24,26 @@ def test_watchlist_isin_are_in_universe_and_plan_isins():
         assert isin in set(plans["isin"].dropna()) or isin in set(plans["scheme_id"]), isin
 
 
+def test_ter_join_uses_committed_aliases():
+    import pandas as pd
+
+    from fundface.pipeline.run import _ter_rows
+
+    candidates = pd.DataFrame([{
+        "scheme_id": "INF200KA11W9", "amc": "SBI",
+        "scheme_name": "SBI Yield Fund", "disclosure_hint": "sbi yield fund",
+    }])
+    raw = pd.DataFrame([{
+        "month": "2026-10", "nsdl_code": "X", "scheme_name": "SBI Dividend Yield Fund Regular",
+        "plan": "Regular", "ber": 1.5, "brokerage": 0.0, "transaction_cost": 0.0,
+        "statutory_levies": 0.55, "total_ter": 2.05, "amfi_code": "",
+    }])
+    ter, stats = _ter_rows(raw, candidates, "2026-10")
+    assert len(ter) == 1
+    assert ter.iloc[0]["scheme_id"] == "INF200KA11W9"
+    assert stats["matched_schemes"] == 1
+
+
 def test_missing_watchlist_disclosure_is_reported_not_silent(monkeypatch):
     from fundface.pipeline import run, fetchers
 
