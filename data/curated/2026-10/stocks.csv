@@ -10,16 +10,16 @@ IE00B4BNMY34,Accenture Plc,It Consulting & Other Services,2026-10,1,True
 IE00BKVD2N49,Seagate Technology Holdings PLC,Computer Hardware,2026-10,1,True
 IL0010824113,Check Point Software Tech,Systems Software,2026-10,1,True
 IN801EO01011,Spectrum Electrical Industries Limited.,Industrial Manufacturing,2026-10,3,True
-INE002A01018,Reliance Industries Ltd.,Petroleum Products,2026-10,24,False
+INE002A01018,Reliance Industries Ltd.,Petroleum Products,2026-10,25,False
 INE002L01015,SJVN Limited,Power,2026-10,6,False
 INE002S01010,Mahanagar Gas Ltd.,Gas,2026-10,8,False
-INE003A01024,Siemens Ltd.,Electrical Equipment,2026-10,13,False
+INE003A01024,Siemens Ltd.,Electrical Equipment,2026-10,14,False
 INE004A01022,Protean eGov Technologies Limited,IT - Services,2026-10,1,False
 INE006I01046,Astral Ltd.,Industrial Products,2026-10,7,False
 INE007A01025,CRISIL Ltd.,Finance,2026-10,7,False
 INE007N01010,Fedbank Financial Services Limited,Finance,2026-10,1,False
 INE008A01015,IDBI Bank Limited,Banks,2026-10,6,False
-INE009A01021,Infosys Limited,IT - Software,2026-10,21,False
+INE009A01021,Infosys Limited,IT - Software,2026-10,22,False
 INE00E101023,BIKAJI FOODS INTERNATIONAL LIMITED,Food Products,2026-10,3,False
 INE00F201020,Prudent Corporate Advisory Services Ltd,Capital Markets,2026-10,3,False
 INE00FF01025,Acutaas Chemicals Limited,Pharmaceuticals & Biotechnology,2026-10,8,False
@@ -47,11 +47,11 @@ INE012G01022,Hero Motors Ltd.,Auto Components,2026-10,1,False
 INE013P01021,Onesource Specialty Pharma Limited,Pharmaceuticals & Biotechnology,2026-10,8,False
 INE016A01026,Dabur India Ltd.,Personal Products,2026-10,11,False
 INE017A01032,Great Eastern Shipping Company Ltd.,Transport Services,2026-10,8,False
-INE018A01030,Larsen & Toubro Ltd.,Construction,2026-10,22,False
+INE018A01030,Larsen & Toubro Ltd.,Construction,2026-10,23,False
 INE018E01016,SBI Cards & Payment Services Ltd.,Finance,2026-10,8,False
 INE019A01038,JSW Steel Ltd.,Ferrous Metals,2026-10,17,False
 INE019C01026,Himadri Speciality Chemical Limited,Chemicals & Petrochemicals,2026-10,6,False
-INE01A001028,Stanley Lifestyles Limited,Consumer Durables,2026-10,1,False
+INE01A001028,Stanley Lifestyles Limited,Consumer Durables,2026-10,2,False
 INE01EA01019,Vishal Mega Mart Limited,Retailing,2026-10,15,False
 INE01FR01028,Baazar Style Retail Limited,Retailing,2026-10,1,False
 INE01IU01018,Sky Gold And Diamonds Limited,Consumer Durables,2026-10,1,False
@@ -59,8 +59,8 @@ INE01JE01028,Marine Electrical (I) Ltd.,Industrial Manufacturing,2026-10,1,False
 INE01NH01023,Dhoot Transmission Limited,Auto Components,2026-10,8,False
 INE01QM01018,eMudhra Limited,IT - Services,2026-10,1,False
 INE01TY01017,Canara HSBC Life Insurance Co Ltd,Insurance,2026-10,6,False
-INE020B01018,REC Limited,Finance,2026-10,9,False
-INE021A01026,Asian Paints Ltd.,Consumer Durables,2026-10,17,False
+INE020B01018,REC Limited,Finance,2026-10,10,False
+INE021A01026,Asian Paints Ltd.,Consumer Durables,2026-10,18,False
 INE021O01019,Dodla Dairy Limited,Food Products,2026-10,2,False
 INE022Q01020,Indian Energy Exchange Ltd.,Capital Markets,2026-10,7,False
 INE024L01027,Gravita India Limited,Minerals & Mining,2026-10,6,False
@@ -72,9 +72,9 @@ INE029A01011,Bharat Petroleum Corporation Ltd.,Petroleum Products,2026-10,13,Fal
 INE02ID01020,Raymond Lifestyle Limited,Textiles & Apparels,2026-10,1,False
 INE02IJ01035,Azad Engineering Ltd,Electrical Equipment,2026-10,5,False
 INE02RE01045,Brainbees Solutions Ltd.,Retailing,2026-10,11,False
-INE02YR01019,Electronics Mart India Ltd,Retailing,2026-10,4,False
+INE02YR01019,Electronics Mart India Ltd,Retailing,2026-10,5,False
 INE02ZQ01018,CORONA REMEDIES LIMITED,Pharmaceuticals & Biotechnology,2026-10,3,False
-INE030A01027,Hindustan Unilever Ltd.,Diversified FMCG,2026-10,21,False
+INE030A01027,Hindustan Unilever Ltd.,Diversified FMCG,2026-10,22,False
 INE031A01017,Housing and Urban Development Corporation Ltd.,Finance,2026-10,7,False
 INE031B01049,Ajanta Pharma Limited,Pharmaceuticals & Biotechnology,2026-10,9,False
 INE034A01011,Arvind Limited,Textiles & Apparels,2026-10,7,False
@@ -88,12 +88,12 @@ INE03EI01018,Max Estates Limited,Realty,2026-10,2,False
 INE03JT01014,Go Digit General Insurance Ltd,Insurance,2026-10,5,False
 INE03NU01014,Brigade Hotel Ventures Limited,Leisure Services,2026-10,2,False
 INE03QK01018,Cohance Lifesciences Ltd.,Pharmaceuticals & Biotechnology,2026-10,10,False
-INE040A01034,HDFC Bank Ltd.,Banks,2026-10,26,False
+INE040A01034,HDFC Bank Ltd.,Banks,2026-10,27,False
 INE040D01038,Mayur Uniquoters Ltd.,Consumer Durables,2026-10,1,False
 INE040H01021,Suzlon Energy Ltd,Electrical Equipment,2026-10,9,False
 INE042A01014,ESCORTS KUBOTA LIMITED,"Agricultural, Commercial & Construction Vehicles",2026-10,13,False
 INE043W01024,Vijaya Diagnostic Centre Limited,Healthcare Services,2026-10,8,False
-INE044A01036,Sun Pharmaceutical Industries Ltd.,Pharmaceuticals & Biotechnology,2026-10,21,False
+INE044A01036,Sun Pharmaceutical Industries Ltd.,Pharmaceuticals & Biotechnology,2026-10,22,False
 INE045601023,Paras Defence and Space Technologies Limited,Aerospace & Defense,2026-10,1,False
 INE045A01017,Ador Welding Limited,Industrial Products,2026-10,1,False
 INE047A01021,Grasim Industries Ltd.,Cement & Cement Products,2026-10,14,False
@@ -111,7 +111,7 @@ INE055A01016,Aditya Birla Real Estate Limited,Realty,2026-10,6,False
 INE055S01018,CYIENT DLM LTD,Aerospace & Defense,2026-10,4,False
 INE056801025,Ivalue Infosolutions Ltd.,It - Hardware,2026-10,1,False
 INE058A01010,Sanofi India Limited,Pharmaceuticals & Biotechnology,2026-10,2,False
-INE059A01026,Cipla Ltd.,Pharmaceuticals & Biotechnology,2026-10,18,False
+INE059A01026,Cipla Ltd.,Pharmaceuticals & Biotechnology,2026-10,19,False
 INE059D01020,La Opala RG Limited,Consumer Durables,2026-10,2,False
 INE05C901015,Juniper Green Energy Ltd.,Power,2026-10,3,False
 INE05HV01027,Central Mine Planning & Design Institute Limited,Commercial Services & Supplies,2026-10,5,False
@@ -119,17 +119,17 @@ INE05TO01019,Amir Chand Jagdish Kumar (Exports) Ltd,Agricultural Food & other Pr
 INE05XR01022,Bharat Coking Coal Limited,Consumable Fuels,2026-10,6,False
 INE060A01024,Navneet Education Ltd.,Household Products,2026-10,1,False
 INE061F01013,Fortis Healthcare Limited,Healthcare Services,2026-10,12,False
-INE062A01020,State Bank of India,Banks,2026-10,25,False
+INE062A01020,State Bank of India,Banks,2026-10,26,False
 INE062D01024,Alicon Castalloy Limited,Auto Components,2026-10,2,False
 INE063E01061,Pondy Oxides & Chemical Ltd.,Diversified Metals,2026-10,2,False
 INE063P01018,Equitas Small Finance Bank Limited,Banks,2026-10,6,False
 INE064C01022,Trident Ltd.,Textiles & Apparels,2026-10,6,False
 INE065X01017,Indegene Ltd.,Healthcare Services,2026-10,3,False
-INE066A01021,Eicher Motors Ltd.,Automobiles,2026-10,22,False
-INE066F01020,Hindustan Aeronautics Limited,Aerospace & Defense,2026-10,17,False
+INE066A01021,Eicher Motors Ltd.,Automobiles,2026-10,23,False
+INE066F01020,Hindustan Aeronautics Limited,Aerospace & Defense,2026-10,18,False
 INE066P01011,Inox Wind Ltd.,Electrical Equipment,2026-10,7,False
 INE067A01029,CG Power and Industrial Solutions Ltd.,Electrical Equipment,2026-10,17,False
-INE068V01023,Gland Pharma Ltd.,Pharmaceuticals & Biotechnology,2026-10,11,False
+INE068V01023,Gland Pharma Ltd.,Pharmaceuticals & Biotechnology,2026-10,12,False
 INE069I01010,Embassy Developments Limited,Realty,2026-10,1,False
 INE06HJ01020,Ecos India Mobility And Hospitality Ltd,Transport Services,2026-10,1,False
 INE06ST01018,Indiqube Spaces Ltd,Commercial Services & Supplies,2026-10,1,False
@@ -142,35 +142,35 @@ INE075A01022,Wipro Ltd.,IT - Software,2026-10,11,False
 INE075I01017,Healthcare Global Enterprises Limited,Healthcare Services,2026-10,2,False
 INE076B01028,Siyaram Silk Mills Limited,Textiles & Apparels,2026-10,1,False
 INE078V01014,Vikram Solar Ltd,Electrical Equipment,2026-10,1,False
-INE079A01024,Ambuja Cements Ltd.,Cement & Cement Products,2026-10,17,False
+INE079A01024,Ambuja Cements Ltd.,Cement & Cement Products,2026-10,18,False
 INE079J01017,Gateway Distriparks Ltd.,Transport Services,2026-10,3,False
 INE07T201019,Restaurant Brands Asia Limited,Leisure Services,2026-10,3,False
 INE07U701015,IRM Energy Ltd,Gas,2026-10,1,False
 INE07Y701011,Hitachi Energy India Ltd.,Electrical Equipment,2026-10,14,False
-INE081A01020,Tata Steel Ltd.,Ferrous Metals,2026-10,23,False
+INE081A01020,Tata Steel Ltd.,Ferrous Metals,2026-10,24,False
 INE084101034,INDO-MIM Limited,Industrial Manufacturing,2026-10,9,False
 INE084A01016,Bank of India,Banks,2026-10,8,False
 INE084K01015,Amanta Healthcare Limited,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE085001019,WeWork India Management Limited,Commercial Services & Supplies,2026-10,3,False
-INE085A01013,Chambal Fertilisers & Chemicals Ltd.,Fertilizers & Agrochemicals,2026-10,7,False
+INE085A01013,Chambal Fertilizers & Chemicals Ltd.,Fertilizers & Agrochemicals,2026-10,8,False
 INE085J01014,Thangamayil Jewellery Limited,Consumer Durables,2026-10,5,False
 INE088F01024,Paradeep Phosphates Limited,Fertilizers & Agrochemicals,2026-10,8,False
 INE089A01031,Dr. Reddy's Laboratories Ltd.,Pharmaceuticals & Biotechnology,2026-10,19,False
-INE089C01029,STERLITE TECHNOLOGIES LIMITED,Telecom - Equipment & Accessories,2026-10,9,False
+INE089C01029,STERLITE TECHNOLOGIES LIMITED,Telecom - Equipment & Accessories,2026-10,10,False
 INE08LI01020,Krsnaa Diagnostics Limited,Healthcare Services,2026-10,1,False
 INE08N601015,M&B Engineering Limited,Construction,2026-10,1,False
 INE08T701025,Rentomojo Limited,Commercial Services & Supplies,2026-10,4,False
 INE08U801020,Samhi Hotels Ltd.,Leisure Services,2026-10,2,False
 INE08ZM01014,Greenpanel Industries Limited,Consumer Durables,2026-10,4,False
-INE090A01021,ICICI Bank Ltd.,Banks,2026-10,25,False
+INE090A01021,ICICI Bank Ltd.,Banks,2026-10,26,False
 INE092A01019,Tata Chemicals Ltd.,Chemicals & Petrochemicals,2026-10,7,False
 INE092T01019,IDFC First Bank Limited,Banks,2026-10,9,False
 INE093A01041,Hexaware Technologies Ltd.,IT - Software,2026-10,12,False
 INE093I01010,Oberoi Realty Ltd.,Realty,2026-10,9,False
-INE094A01015,Hindustan Petroleum Corporation Ltd.,Petroleum Products,2026-10,13,False
+INE094A01015,Hindustan Petroleum Corporation Ltd.,Petroleum Products,2026-10,14,False
 INE094I01018,Kolte - Patil Developers Limited,Realty,2026-10,2,False
-INE094J01016,UTI Asset Management Co Ltd,Capital Markets,2026-10,9,False
-INE095A01012,IndusInd Bank Ltd.,Banks,2026-10,15,False
+INE094J01016,UTI Asset Management Company Ltd,Capital Markets,2026-10,10,False
+INE095A01012,IndusInd Bank Ltd.,Banks,2026-10,16,False
 INE095N01031,NBCC (India) Limited,Construction,2026-10,7,False
 INE098F01031,Amrutanjan Health Care Ltd.,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE099Z01011,Mishra Dhatu Nigam Limited,Aerospace & Defense,2026-10,2,False
@@ -182,7 +182,7 @@ INE0AG901020,Ceigall India Limited,Construction,2026-10,1,False
 INE0AQ201015,Leela Palaces Hotels & Resorts Limited,Leisure Services,2026-10,4,False
 INE0B9K01033,Bansal Wire Industries Limited,Industrial Products,2026-10,2,False
 INE0BJO01010,Jio Platforms Ltd.,Telecom - Services,2026-10,9,False
-INE0BJS01011,Go Fashion (India) Limited,Retailing,2026-10,2,False
+INE0BJS01011,Go Fashion (India) Limited,Retailing,2026-10,3,False
 INE0BS701011,Premier Energies Limited,Electrical Equipment,2026-10,9,False
 INE0BV301023,C.E. INFO SYSTEMS LIMITED,IT - Software,2026-10,2,False
 INE0BWX01014,Aether Industries Ltd,Chemicals & Petrochemicals,2026-10,7,False
@@ -191,7 +191,7 @@ INE0BYP01024,Oswal Pumps Limited,Industrial Products,2026-10,1,False
 INE0CAZ01013,Urban Company Ltd.,Retailing,2026-10,7,False
 INE0CJZ01014,Inox Renewable Solutions Ltd.,Power,2026-10,1,False
 INE0CLI01024,Rategain Travel Technologies Ltd.,It - Software,2026-10,2,False
-INE0CZ201020,Anthem Biosciences Limited,Pharmaceuticals & Biotechnology,2026-10,11,False
+INE0CZ201020,Anthem Biosciences Limited,Pharmaceuticals & Biotechnology,2026-10,12,False
 INE0DD101019,RailTel Corporation of India Limited,Telecom - Services,2026-10,6,False
 INE0DK501011,Piramal Pharma Limited,Pharmaceuticals & Biotechnology,2026-10,8,False
 INE0DRI01029,ESDS Software Solution Ltd,IT - Services,2026-10,1,False
@@ -202,7 +202,7 @@ INE0EDU01014,Finbud Financial Services Limited,Financial Technology (Fintech),20
 INE0EK901012,TARC Limited,Realty,2026-10,1,False
 INE0FOO01011,Shiprocket Limited,Transport Services,2026-10,7,False
 INE0FS801015,Motherson Sumi Wiring India Ltd.,Auto Components,2026-10,7,False
-INE0G5901015,Epack Durable Ltd,Consumer Durables,2026-10,1,False
+INE0G5901015,EPACK DURABLE LIMITED,Consumer Durables,2026-10,2,False
 INE0GK401011,Tatva Chintan Pharma Chem Ltd.,Chemicals & Petrochemicals,2026-10,2,False
 INE0GV601021,All Time Plastics Limited,Consumer Durables,2026-10,1,False
 INE0H5O01029,Windlas Biotech Limited,Pharmaceuticals & Biotechnology,2026-10,2,False
@@ -211,7 +211,7 @@ INE0HOQ01053,Billionbrains Garage Ventures Limited (Groww),Capital Markets,2026-
 INE0HV901016,Le Travenues Technology Limited,Leisure Services,2026-10,3,False
 INE0I0T01010,Virtuoso Optoelectronics Ltd.,Consumer Durables,2026-10,1,False
 INE0I1B01016,Purple Style Labs Ltd.,Retailing,2026-10,1,False
-INE0I7C01011,LATENT VIEW ANALYTICS LIMITED,IT - Software,2026-10,1,False
+INE0I7C01011,LATENT VIEW ANALYTICS LIMITED,IT - Software,2026-10,2,False
 INE0ILV01024,Capillary Technologies India Ltd.,It - Software,2026-10,2,False
 INE0INX01018,Aegis Vopak Terminals Limited,Oil,2026-10,7,False
 INE0ISX01025,Kusumgar Limited,Textiles & Apparels,2026-10,4,False
@@ -229,7 +229,7 @@ INE0JUS01029,Harsha Engineers International Ltd.,Industrial Products,2026-10,2,F
 INE0K9O01026,Lalithaa Jewellery Mart Ltd,Consumer Durables,2026-10,2,False
 INE0KBH01020,Blue Jet Healthcare Ltd.,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE0KCE01017,Eureka Forbes Ltd,Consumer Durables,2026-10,2,False
-INE0KL801015,DCX Systems Limited,Aerospace & Defense,2026-10,1,False
+INE0KL801015,DCX Systems Limited,Aerospace & Defense,2026-10,2,False
 INE0KQN01018,Bajel Projects Limited,Electrical Equipment,2026-10,2,False
 INE0LCL01028,Avalon Technologies Limited,Electrical Equipment,2026-10,2,False
 INE0LDG01026,Tonbo Imaging India Limited,Aerospace & Defense,2026-10,5,False
@@ -247,6 +247,7 @@ INE0M5301040,Varmora Granito Limited,Consumer Durables,2026-10,2,False
 INE0MWH01014,Trualt Bioenergy Ltd,Agricultural Food & other Products,2026-10,1,False
 INE0N2201019,Fusion Cx Ltd.,Commercial Services & Supplies,2026-10,1,False
 INE0N2P01017,Rishabh Instruments Ltd,Electrical Equipment,2026-10,1,False
+INE0N7W01012,BEML Land Assets Limited,Finance,2026-10,1,False
 INE0NDH25011,Nexus Select Trust,Realty,2026-10,1,False
 INE0NNS01018,NMDC Steel Ltd.,Ferrous Metals,2026-10,6,False
 INE0NT901020,Netweb Technologies India Limited,IT - Services,2026-10,7,False
@@ -254,6 +255,7 @@ INE0O6601022,Kross Ltd.,Auto Components,2026-10,1,False
 INE0OAF01028,JNK India Limited,Industrial Manufacturing,2026-10,2,False
 INE0ONG01011,NTPC Green Energy Limited,Power,2026-10,8,False
 INE0OXY01013,Afcom Holdings Limited,Transport Services,2026-10,1,False
+INE0PA801013,GHCL Textiles Limited,Textiles & Apparels,2026-10,1,False
 INE0PK601023,OCCL Limited,Chemicals & Petrochemicals,2026-10,1,False
 INE0PKN01028,SFC Environmental Technologies Ltd.,Miscellaneous,2026-10,3,False
 INE0PTN01011,Moneyview Limited,Financial Technology (Fintech),2026-10,4,False
@@ -266,24 +268,24 @@ INE0S4R01014,Crizac Ltd,Retailing,2026-10,1,False
 INE0SII01026,Quality Power Electrical Equipments Ltd.,Electrical Equipment,2026-10,1,False
 INE0TJ801010,L.T. Elevator Ltd,Industrial Manufacturing,2026-10,1,False
 INE0U3I01011,Unimech Aerospace and Manufacturing Limited,Aerospace & Defense,2026-10,1,False
-INE0U4101014,Bluspring Enterprises Ltd,Commercial Services & Supplies,2026-10,1,False
-INE0U4701011,Digitide Solutions Ltd,IT - Services,2026-10,1,False
+INE0U4101014,Bluspring Enterprises Ltd,Commercial Services & Supplies,2026-10,2,False
+INE0U4701011,Digitide Solutions Limited,IT - Services,2026-10,2,False
 INE0UH301010,Omnitech Engineering Ltd.,Industrial Manufacturing,2026-10,2,False
 INE0UIZ01018,BlackBuck Ltd.,Transport Services,2026-10,3,False
 INE0UOS01011,Sanofi Consumer Healthcare India Limited,Pharmaceuticals & Biotechnology,2026-10,3,False
 INE0V6F01027,Hyundai Motor India Ltd.,Automobiles,2026-10,21,False
 INE0VDM01015,Meesho Ltd,Retailing,2026-10,8,False
-INE0W2G01015,Sagility India Ltd,IT - Services,2026-10,9,False
+INE0W2G01015,Sagility Limited,IT - Services,2026-10,10,False
 INE0WO601020,Laxmi Dental Limited,Healthcare Equipment & Supplies,2026-10,3,False
 INE0Y9J01020,HEG Graphite Ltd.,Industrial Products,2026-10,3,False
 INE0YD401026,Jain Resource Recycling Limited,Diversified Metals,2026-10,6,False
 INE0Z4F01028,Atlanta Electricals Limited,Electrical Equipment,2026-10,2,False
 INE100A01010,Atul Ltd.,Chemicals & Petrochemicals,2026-10,6,False
-INE101A01026,Mahindra & Mahindra Ltd.,Automobiles,2026-10,21,False
+INE101A01026,Mahindra & Mahindra Ltd.,Automobiles,2026-10,22,False
 INE101D01020,Granules India Ltd.,Pharmaceuticals & Biotechnology,2026-10,6,False
-INE101I01011,Afcons Infrastructure Limited,Construction,2026-10,7,False
+INE101I01011,Afcons Infrastructure Limited,Construction,2026-10,8,False
 INE102B01014,Choice International Limited,Finance,2026-10,6,False
-INE102D01028,Godrej Consumer Products Ltd.,Personal Products,2026-10,19,False
+INE102D01028,Godrej Consumer Products Ltd.,Personal Products,2026-10,20,False
 INE103A01014,Mangalore Refinery and Petrochemicals Ltd.,Petroleum Products,2026-10,6,False
 INE103V01028,Travel Food Services Ltd,Leisure Services,2026-10,2,False
 INE105A01035,TVS Holdings Ltd.,Finance,2026-10,5,False
@@ -302,20 +304,20 @@ INE117A01022,ABB India Ltd.,Electrical Equipment,2026-10,18,False
 INE118A01012,Bajaj Holdings & Investment Ltd.,Finance,2026-10,10,False
 INE118D01016,Nuvoco Vistas Corporation Ltd.,Cement & Cement Products,2026-10,8,False
 INE118H01025,BSE Ltd.,Capital Markets,2026-10,17,False
-INE119A01028,Balrampur Chini Mills Ltd.,Agricultural Food & other Products,2026-10,6,False
+INE119A01028,Balrampur Chini Mills Ltd.,Agricultural Food & Other Products,2026-10,7,False
 INE120A01034,Carborundum Universal Ltd.,Industrial Products,2026-10,10,False
 INE121A01024,Cholamandalam Investment & Finance Co. Ltd.,Finance,2026-10,13,False
 INE121E01018,JSW Energy Ltd.,Power,2026-10,12,False
 INE121J01017,Indus Towers Ltd.,Telecom - Services,2026-10,10,False
 INE121R01077,Amagi Media Labs Ltd.,IT - Services,2026-10,4,False
 INE123F01029,MMTC LTD,Commercial Services & Supplies,2026-10,5,False
-INE123W01016,SBI Life Insurance Company Ltd.,Insurance,2026-10,20,False
+INE123W01016,SBI Life Insurance Company Ltd.,Insurance,2026-10,21,False
 INE124G01033,Delta Corp Ltd.,Leisure Services,2026-10,1,False
 INE126A01031,EID Parry (India) Ltd.,Food Products,2026-10,7,False
 INE127D01025,HDFC Asset Management Company Ltd.,Capital Markets,2026-10,10,False
 INE128S01021,Five-Star Business Finance Limited,Finance,2026-10,12,False
 INE128X01021,Archean Chemical Industries Limited,Chemicals & Petrochemicals,2026-10,7,False
-INE129A01019,GAIL (India) Ltd.,Gas,2026-10,12,False
+INE129A01019,GAIL (India) Ltd.,Gas,2026-10,13,False
 INE12F801023,OnEMI Technology Solutions Limited,Finance,2026-10,3,False
 INE12UN01015,Shadowfax Technologies Ltd,Transport Services,2026-10,2,False
 INE12UR01024,Fujiyama Power Systems Limited,Electrical Equipment,2026-10,1,False
@@ -325,12 +327,12 @@ INE131C01011,Disa India Ltd.,Industrial Manufacturing,2026-10,1,False
 INE133A01029,JSW Dulux Limited,Consumer Durables,2026-10,7,False
 INE133E01013,Tilaknagar Industries Limited,Beverages,2026-10,1,False
 INE133Y01011,Ifgl Refractories Limited (Erst Ifgl Exports Limited),Industrial Products,2026-10,1,False
-INE134E01011,Power Finance Corporation Ltd.,Finance,2026-10,14,False
-INE136B01020,Cyient Ltd.,IT - Services,2026-10,8,False
+INE134E01011,Power Finance Corporation Ltd.,Finance,2026-10,15,False
+INE136B01020,Cyient Ltd.,IT - Services,2026-10,9,False
 INE136S01016,Neogen Chemicals Ltd.,Chemicals & Petrochemicals,2026-10,2,False
 INE138Y01010,KFin Technologies Limited,Capital Markets,2026-10,7,False
 INE139A01034,National Aluminium Company Ltd.,Non - Ferrous Metals,2026-10,9,False
-INE139R01012,Fusion Finance Limited,Finance,2026-10,4,False
+INE139R01012,Fusion Finance Limited,Finance,2026-10,5,False
 INE13B501022,Saatvik Green Energy Limited,Electrical Equipment,2026-10,4,False
 INE142M01025,Tata Technologies Limited,IT - Services,2026-10,6,False
 INE142Q01026,SULA VINEYARDS LIMITED,Beverages,2026-10,5,False
@@ -340,16 +342,16 @@ INE147X01013,Elevate Campuses Limited,Commercial Services & Supplies,2026-10,3,F
 INE148G01016,Asset Reconstruction Company India Limited,Finance,2026-10,1,False
 INE148I01020,Sammaan Capital Limited,Finance,2026-10,6,False
 INE148O01028,Delhivery Limited,Transport Services,2026-10,10,False
-INE149A01033,Cholamandalam Financial Holdings Ltd.,Finance,2026-10,10,False
+INE149A01033,Cholamandalam Financial Holdings Ltd.,Finance,2026-10,11,False
 INE14LE01019,Aditya Birla Lifestyle Brands Ltd.,Retailing,2026-10,3,False
 INE150B01039,Alkyl Amines Chemicals Ltd.,Chemicals & Petrochemicals,2026-10,1,False
-INE151A01013,Tata Communications Limited,Telecom - Services,2026-10,13,False
+INE151A01013,Tata Communications Limited,Telecom - Services,2026-10,14,False
 INE151G01028,Shaily Engineering Plastics Limited,Consumer Durables,2026-10,1,False
 INE152A01029,Thermax Ltd.,Electrical Equipment,2026-10,7,False
 INE152M01016,Triveni Turbine Ltd.,Electrical Equipment,2026-10,8,False
 INE153T01027,BLS International Services Ltd,Leisure Services,2026-10,6,False
-INE154A01025,ITC Ltd.,Diversified FMCG,2026-10,15,False
-INE155A01022,Tata Motors Passenger Vehicles Ltd.,Automobiles,2026-10,15,False
+INE154A01025,ITC Ltd.,Diversified FMCG,2026-10,16,False
+INE155A01022,Tata Motors Passenger Vehicles Ltd.,Automobiles,2026-10,16,False
 INE158A01026,Hero MotoCorp Ltd.,Automobiles,2026-10,8,False
 INE159A01016,Glaxosmithkline Pharmaceuticals Ltd.,Pharmaceuticals & Biotechnology,2026-10,7,False
 INE15B701018,Pine Labs Limited,Financial Technology (Fintech),2026-10,7,False
@@ -358,13 +360,13 @@ INE161A01038,NIIT Limited,Other Consumer Services,2026-10,1,False
 INE162B01018,Lumax Industries Ltd,Auto Components,2026-10,1,False
 INE163A01018,National Organic Chemical Ltd.,Chemicals & Petrochemicals,2026-10,1,False
 INE168A01041,Jammu & Kashmir Bank Ltd.,Banks,2026-10,7,False
-INE168P01015,Emcure Pharmaceuticals Limited,Pharmaceuticals & Biotechnology,2026-10,7,False
+INE168P01015,Emcure Pharmaceuticals Limited,Pharmaceuticals & Biotechnology,2026-10,8,False
 INE169A01031,Coromandel International Ltd.,Fertilizers & Agrochemicals,2026-10,10,False
 INE16NZ01023,Orkla India Limited,Food Products,2026-10,1,False
 INE16W401027,AUGMONT ENTERPRISES LIMITED,Non - Ferrous Metals,2026-10,3,False
 INE171A01029,The Federal Bank Ltd.,Banks,2026-10,11,False
 INE171Z01026,Bharat Dynamics Limited,Aerospace & Defense,2026-10,10,False
-INE172A01027,Castrol India Ltd.,Petroleum Products,2026-10,6,False
+INE172A01027,Castrol India Ltd.,Petroleum Products,2026-10,7,False
 INE176A01028,Bata India Ltd.,Consumer Durables,2026-10,7,False
 INE176B01034,Havells India Ltd.,Consumer Durables,2026-10,16,False
 INE177A01018,Ingersoll - Rand (India) Ltd,Industrial Products,2026-10,2,False
@@ -377,7 +379,7 @@ INE180A01020,Max Financial Services Ltd.,Insurance,2026-10,12,False
 INE180C01042,Capri Global Capital  LTD,Finance,2026-10,6,False
 INE182A01018,Pfizer Ltd.,Pharmaceuticals & Biotechnology,2026-10,2,False
 INE183A01024,Finolex Industries Ltd.,Industrial Products,2026-10,3,False
-INE184O01015,Diffusion Engineers Limited,Industrial Products,2026-10,1,False
+INE184O01015,Diffusion Engineers Limited,Industrial Products,2026-10,2,False
 INE185Q01025,Lumino Industries Limited,Industrial Products,2026-10,7,False
 INE186A01019,Gujarat Alkalies and Chemicals Ltd.,Chemicals & Petrochemicals,2026-10,1,False
 INE188A01015,Fertilisers And Chemicals Travancore Limited,Fertilizers & Agrochemicals,2026-10,6,False
@@ -386,13 +388,13 @@ INE18AK01028,HD Fire Protect Limited,Industrial Manufacturing,2026-10,3,False
 INE18UN01038,Gaja Alternative Asset Management Ltd,Capital Markets,2026-10,1,False
 INE191A01027,Orchid Pharma Limited,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE191B01025,Welspun Corp Ltd.,Industrial Products,2026-10,6,False
-INE191H01014,PVR INOX Limited,Entertainment,2026-10,8,False
+INE191H01014,PVR INOX Limited,Entertainment,2026-10,9,False
 INE192A01025,Tata Consumer Products Limited,Agricultural Food & Other Products,2026-10,15,False
 INE192B01031,WELSPUN LIVING LIMITED,Textiles & Apparels,2026-10,6,False
 INE192R01011,Avenue Supermarts Ltd.,Retailing,2026-10,11,False
 INE193E01025,Bajaj Electricals Ltd.,Consumer Durables,2026-10,6,False
 INE195A01028,Supreme Industries Ltd.,Industrial Products,2026-10,10,False
-INE195J01029,PNC Infratech Ltd.,Construction,2026-10,6,False
+INE195J01029,PNC Infratech Ltd.,Construction,2026-10,7,False
 INE196A01026,Marico Ltd.,Agricultural Food & Other Products,2026-10,9,False
 INE199A01012,Procter & Gamble Health Limited,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE199G01027,Jagran Prakashan Ltd.,Media,2026-10,1,False
@@ -404,11 +406,11 @@ INE1CLE01013,Vedanta Iron And Steel Ltd.,Ferrous Metals,2026-10,5,False
 INE1EQW01028,SS Retail Ltd.,Retailing,2026-10,2,False
 INE1JAR25012,Knowledge Realty Trust,Realty,2026-10,1,False
 INE1KZI01025,Tempsens Instruments (India) Limited,Industrial Manufacturing,2026-10,4,False
-INE1NPP01017,Siemens Energy India Limited,Electrical Equipment,2026-10,10,False
+INE1NPP01017,Siemens Energy India Limited,Electrical Equipment,2026-10,11,False
 INE1SEO01013,Horizon Reclaim (India) Limited,Industrial Products,2026-10,1,False
-INE1TAE01010,Tata Motors Ltd.,"Agricultural, Commercial & Construction Vehicles",2026-10,17,False
+INE1TAE01010,Tata Motors Ltd.,"Agricultural, Commercial & Construction Vehicles",2026-10,18,False
 INE1TUG01013,GSPL India Transco Ltd,Gas,2026-10,3,False
-INE1VXE01018,STL NETWORKS LIMITED,Telecom - Services,2026-10,1,False
+INE1VXE01018,STL NETWORKS LIMITED,Telecom - Services,2026-10,2,False
 INE200A01026,GE Vernova T&D India Limited,Electrical Equipment,2026-10,14,False
 INE200M01039,Varun Beverages Ltd.,Beverages,2026-10,11,False
 INE201P01022,G R Infraprojects Limited,Construction,2026-10,6,False
@@ -416,7 +418,7 @@ INE202B01038,Piramal Finance Limited,Finance,2026-10,7,False
 INE202E01016,Indian Renewable Energy Development Agency Limited,Finance,2026-10,7,False
 INE202Z01029,TSF Investments  Limited,Finance,2026-10,1,False
 INE203A01020,Astrazeneca Pharma India Ltd.,Pharmaceuticals & Biotechnology,2026-10,3,False
-INE203G01027,Indraprastha Gas Ltd.,Gas,2026-10,12,False
+INE203G01027,Indraprastha Gas Ltd.,Gas,2026-10,13,False
 INE205A01025,Vedanta Ltd.,Diversified Metals,2026-10,11,False
 INE205B01031,Elecon Engineering Comapny Ltd.,Electrical Equipment,2026-10,7,False
 INE205C01021,Poly Medicure Ltd,Healthcare Equipment & Supplies,2026-10,6,False
@@ -427,9 +429,9 @@ INE209A01019,Sundrop Brands Ltd,Food Products,2026-10,1,False
 INE209L01016,Jupiter Wagons Limited,Industrial Manufacturing,2026-10,7,False
 INE211B01039,The Phoenix Mills Limited,Realty,2026-10,9,False
 INE211R01019,Power Mech Projects Ltd.,Construction,2026-10,6,False
-INE212H01026,AIA Engineering Ltd.,Industrial Products,2026-10,10,False
+INE212H01026,AIA Engineering Ltd.,Industrial Products,2026-10,11,False
 INE212S01015,Fractal Analytics Ltd,IT - Software,2026-10,5,False
-INE213A01029,Oil & Natural Gas Corporation Ltd.,Oil,2026-10,14,False
+INE213A01029,Oil & Natural Gas Corporation Ltd.,Oil,2026-10,15,False
 INE214T01019,LTM Limited,IT - Software,2026-10,12,False
 INE216A01030,Britannia Industries Ltd.,Food Products,2026-10,17,False
 INE216P01012,Aavas Financiers Ltd.,Finance,2026-10,8,False
@@ -448,13 +450,13 @@ INE229C01021,Sagar Cements Ltd.,Cement & Cement Products,2026-10,3,False
 INE229H01012,Nitin Spinners Limited,Textiles & Apparels,2026-10,1,False
 INE230A01023,EIH Ltd.,Leisure Services,2026-10,7,False
 INE233A01035,Godrej Industries Ltd.,Diversified,2026-10,8,False
-INE233B01017,Blue Dart Express Ltd.,Transport Services,2026-10,7,False
+INE233B01017,Blue Dart Express Ltd.,Transport Services,2026-10,8,False
 INE234A01025,Novartis India Limited,Pharmaceuticals & Biotechnology,2026-10,2,False
-INE235A01022,Finolex Cables Ltd.,Industrial Products,2026-10,8,False
+INE235A01022,Finolex Cables Ltd.,Industrial Products,2026-10,9,False
 INE236E01022,Ellenbarrie Industrial Gases Limited,Chemicals & Petrochemicals,2026-10,1,False
-INE237A01036,Kotak Mahindra Bank Limited,Banks,2026-10,24,False
-INE238A01034,Axis Bank Ltd.,Banks,2026-10,24,False
-INE239A01024,Nestle India Ltd.,Food Products,2026-10,15,False
+INE237A01036,Kotak Mahindra Bank Limited,Banks,2026-10,25,False
+INE238A01034,Axis Bank Ltd.,Banks,2026-10,25,False
+INE239A01024,Nestle India Ltd.,Food Products,2026-10,16,False
 INE242A01010,Indian Oil Corporation Ltd.,Petroleum Products,2026-10,10,False
 INE242C01024,ANANT RAJ LIMITED,Realty,2026-10,6,False
 INE245A01021,The Tata Power Company Ltd.,Power,2026-10,14,False
@@ -465,17 +467,17 @@ INE255A01020,EPL Ltd.,Industrial Products,2026-10,2,False
 INE255Z01027,E2E Networks Limited,IT - Services,2026-10,1,False
 INE256A01028,Zee Entertainment Enterprises Ltd.,Entertainment,2026-10,7,False
 INE257A01026,Bharat Heavy Electricals Ltd.,Electrical Equipment,2026-10,9,False
-INE258A01024,BEML Limited,"Agricultural, Commercial & Construction Vehicles",2026-10,11,False
+INE258A01024,BEML Limited,"Agricultural, Commercial & Construction Vehicles",2026-10,12,False
 INE258B01022,FDC Ltd.,Pharmaceuticals & Biotechnology,2026-10,3,False
 INE258G01013,Sumitomo Chemical India Ltd.,Fertilizers & Agrochemicals,2026-10,6,False
 INE259A01022,Colgate - Palmolive (India) Ltd.,Personal Products,2026-10,9,False
 INE260B01028,Godfrey Phillips India Ltd.,Cigarettes & Tobacco Products,2026-10,8,False
 INE260D01016,Olectra Greentech Limited,Automobiles,2026-10,6,False
 INE262H01021,Persistent Systems Limited,IT - Software,2026-10,14,False
-INE263A01024,Bharat Electronics Ltd.,Aerospace & Defense,2026-10,24,False
+INE263A01024,Bharat Electronics Ltd.,Aerospace & Defense,2026-10,25,False
 INE263M01029,Keystone Realtors Limited,Realty,2026-10,1,False
 INE267A01025,Hindustan Zinc Ltd.,Non - Ferrous Metals,2026-10,11,False
-INE269A01021,Sonata Software Ltd.,IT - Software,2026-10,6,False
+INE269A01021,Sonata Software Ltd.,IT - Software,2026-10,7,False
 INE269B01029,LMW Limited,Industrial Manufacturing,2026-10,1,False
 INE270I01022,Vishnu Chemicals Limited,Chemicals & Petrochemicals,2026-10,1,False
 INE271B01025,Maharashtra Seamless Ltd.,Industrial Products,2026-10,2,False
@@ -493,11 +495,11 @@ INE280A01028,Titan Company Ltd.,Consumer Durables,2026-10,19,False
 INE280B01018,Elantas Beck India Limited,Chemicals & Petrochemicals,2026-10,1,False
 INE281B01032,Lloyds Metals & Energy Ltd.,Minerals & Mining,2026-10,7,False
 INE284A01012,ESAB India Ltd.,Industrial Products,2026-10,2,False
-INE284H01025,DAM Capital Advisors Limited,Capital Markets,2026-10,1,False
+INE284H01025,DAM Capital Advisors Limited,Capital Markets,2026-10,2,False
 INE284S01014,S.J.S. Enterprises Limited,Auto Components,2026-10,3,False
 INE285A01027,Elgi Equipments Ltd.,Industrial Products,2026-10,6,False
 INE285J01028,SIS Limited,Other Consumer Services,2026-10,1,False
-INE285K01026,Techno Electric & Engineering Company Ltd.,Construction,2026-10,7,False
+INE285K01026,Techno Electric & Engineering Company Ltd.,Construction,2026-10,8,False
 INE287B01021,Subros Ltd,Industrial Products,2026-10,1,False
 INE288A01013,Maharashtra Scooters Limited,Finance,2026-10,1,False
 INE288B01029,Deepak Nitrite Ltd.,Chemicals & Petrochemicals,2026-10,7,False
@@ -508,11 +510,11 @@ INE294Z01018,The Anup Engineering Limited,Industrial Manufacturing,2026-10,2,Fal
 INE295F01017,Butterfly Gandhimathi Appliances Limited,Consumer Durables,2026-10,1,False
 INE296A01032,Bajaj Finance Ltd.,Finance,2026-10,17,False
 INE297H01019,Gallantt Ispat Limited,Industrial Products,2026-10,6,False
-INE298A01020,Cummins India Ltd.,Industrial Products,2026-10,20,False
+INE298A01020,Cummins India Ltd.,Industrial Products,2026-10,21,False
 INE298J01013,Nippon Life India Asset Management Limited,Capital Markets,2026-10,9,False
 INE299U01018,Crompton Greaves Consumer Elec. Ltd.,Consumer Durables,2026-10,13,False
-INE2J8701016,SKF India (Industrial) Limited,Industrial Products,2026-10,5,False
-INE2KCE01013,Kwality Wall’s (India) Limited,Food Products,2026-10,2,False
+INE2J8701016,SKF India (Industrial) Limited,Industrial Products,2026-10,6,False
+INE2KCE01013,Kwality Wall’s (India) Limited,Food Products,2026-10,3,False
 INE2OVN25015,Bagmane Prime Office REIT,Realty,2026-10,1,False
 INE301A01014,Raymond Limited,Industrial Manufacturing,2026-10,1,False
 INE301O01023,National Securities Depository Limited,Capital Markets,2026-10,1,False
@@ -528,11 +530,11 @@ INE320J01015,RITES Limited,Construction,2026-10,6,False
 INE321D01016,AG Ventures  Limited,Chemicals & Petrochemicals,2026-10,1,False
 INE321T01012,DOMS Industries Limited,Household Products,2026-10,7,False
 INE322A01010,Gillette India Ltd.,Personal Products,2026-10,6,False
-INE323A01026,Bosch Limited,Auto Components,2026-10,20,False
+INE323A01026,Bosch Limited,Auto Components,2026-10,21,False
 INE324A01032,Jindal Saw Ltd.,Industrial Products,2026-10,7,False
 INE324D01010,LG Electronics India Ltd,Consumer Durables,2026-10,10,False
-INE325A01013,Timken India Ltd.,Industrial Products,2026-10,15,False
-INE326A01037,Lupin Ltd.,Pharmaceuticals & Biotechnology,2026-10,16,False
+INE325A01013,Timken India Ltd.,Industrial Products,2026-10,16,False
+INE326A01037,Lupin Ltd.,Pharmaceuticals & Biotechnology,2026-10,17,False
 INE330T01021,Happy Forgings Ltd.,Industrial Products,2026-10,2,False
 INE331A01037,The Ramco Cements Ltd.,Cement & Cement Products,2026-10,9,False
 INE332A01027,Thomas Cook  (India)  Limited,Leisure Services,2026-10,1,False
@@ -545,7 +547,7 @@ INE338I01027,Motilal Oswal Financial Services Ltd.,Capital Markets,2026-10,8,Fal
 INE340A01012,Birla Corporation Ltd.,Cement & Cement Products,2026-10,8,False
 INE342G01023,NIIT Learning Systems Limited,Other Consumer Services,2026-10,3,False
 INE342J01019,ZF Commercial Vehicle Control Systems India Ltd,Auto Components,2026-10,6,False
-INE343G01021,Bharti Hexacom Limited,Telecom - Services,2026-10,9,False
+INE343G01021,Bharti Hexacom Limited,Telecom - Services,2026-10,10,False
 INE343H01029,Solar Industries India Ltd.,Chemicals & Petrochemicals,2026-10,14,False
 INE346A01027,ICICI PRUDENTIAL ASSET MANAGEMENT COMPANY LIMITED,Capital Markets,2026-10,14,False
 INE347G01014,Petronet LNG Ltd.,Gas,2026-10,10,False
@@ -559,18 +561,18 @@ INE355A01028,Somany Ceramics Limited,Consumer Durables,2026-10,1,False
 INE356A01018,MphasiS Limited.,IT - Software,2026-10,16,False
 INE356Y01018,Sahajanand Medical Technologies Limited,Healthcare Equipment & Supplies,2026-10,1,False
 INE358A01014,Abbott India Ltd.,Pharmaceuticals & Biotechnology,2026-10,7,False
-INE361B01024,Divi's Laboratories Ltd.,Pharmaceuticals & Biotechnology,2026-10,19,False
+INE361B01024,Divi's Laboratories Ltd.,Pharmaceuticals & Biotechnology,2026-10,20,False
 INE364U01010,Adani Green Energy Limited,Power,2026-10,13,False
 INE365D01021,Ashiana Housing Ltd.,Realty,2026-10,1,False
-INE366I01010,VRL Logistics Limited,Transport Services,2026-10,4,False
+INE366I01010,VRL Logistics Ltd.,Transport Services,2026-10,5,False
 INE367G01038,Prime Focus Limited,Entertainment,2026-10,6,False
 INE371A01025,Graphite India Ltd.,Industrial Products,2026-10,8,False
 INE371P01015,Amber Enterprises India Ltd.,Consumer Durables,2026-10,8,False
 INE372A01015,Apar Industries Limited,Electrical Equipment,2026-10,12,False
-INE376G01013,Biocon Ltd.,Pharmaceuticals & Biotechnology,2026-10,13,False
+INE376G01013,Biocon Ltd.,Pharmaceuticals & Biotechnology,2026-10,14,False
 INE377N01017,Waaree Energies Limited,Electrical Equipment,2026-10,9,False
 INE377Y01014,Bajaj Housing Finance Ltd.,Finance,2026-10,8,False
-INE379A01028,ITC Hotels Limited,Leisure Services,2026-10,8,False
+INE379A01028,ITC Hotels Limited,Leisure Services,2026-10,9,False
 INE382Z01011,Garden Reach Shipbuilders & Engineers Limited,Aerospace & Defense,2026-10,7,False
 INE383A01012,The India Cements Ltd.,Cement & Cement Products,2026-10,6,False
 INE384A01010,Rane Holdings Limited,Finance,2026-10,1,False
@@ -579,9 +581,9 @@ INE386A01023,Vesuvius India Ltd.,Industrial Products,2026-10,6,False
 INE386C01029,Astra Microwave Products Ltd.,Aerospace & Defense,2026-10,4,False
 INE387A01021,Sundram Fasteners Ltd.,Auto Components,2026-10,5,False
 INE388Y01029,FSN E-Commerce Ventures Ltd.,Retailing,2026-10,10,False
-INE389H01022,KEC International Ltd.,Construction,2026-10,10,False
+INE389H01022,KEC International Ltd.,Construction,2026-10,11,False
 INE390H01020,Kamdhenu Limited,Industrial Products,2026-10,1,False
-INE397D01024,Bharti Airtel Ltd.,Telecom - Services,2026-10,25,False
+INE397D01024,Bharti Airtel Ltd.,Telecom - Services,2026-10,26,False
 INE398R01022,Syngene International Ltd.,Healthcare Services,2026-10,7,False
 INE399C01030,Suprajit Engineering Ltd.,Auto Components,2026-10,3,False
 INE399G01023,RAMKRISHNA FORGINGS LIMITED,Auto Components,2026-10,6,False
@@ -598,7 +600,7 @@ INE414G01012,Muthoot Finance Ltd.,Finance,2026-10,12,False
 INE415G01027,Rail Vikas Nigam Ltd,Construction,2026-10,7,False
 INE417T01026,PB Fintech Limited,Financial Technology (Fintech),2026-10,18,False
 INE418L01047,Nazara Technologies Limited,Entertainment,2026-10,2,False
-INE419M01035,TD Power Systems Ltd.,Electrical Equipment,2026-10,7,False
+INE419M01035,TD Power Systems Ltd.,Electrical Equipment,2026-10,8,False
 INE419U01012,Happiest Minds Technologies Limited,IT - Software,2026-10,2,False
 INE421D01022,CCL Products (India) Ltd.,Agricultural Food & other Products,2026-10,7,False
 INE423A01024,Adani Enterprises Ltd.,Metals & Minerals Trading,2026-10,15,False
@@ -609,9 +611,9 @@ INE428Q01011,Suryoday Small Finance Bank Limited,Banks,2026-10,1,False
 INE428V01029,Nephrocare Health Services Ltd,Healthcare Services,2026-10,2,False
 INE429E01023,Safari Industries India Ltd,Consumer Durables,2026-10,2,False
 INE435G01025,Dhanuka Agritech Ltd.,Fertilizers & Agrochemicals,2026-10,3,False
-INE437A01024,Apollo Hospitals Enterprise Ltd.,Healthcare Services,2026-10,18,False
-INE438A01022,Apollo Tyres Ltd.,Auto Components,2026-10,10,False
-INE438K01021,Sai Silks (Kalamandir) Ltd.,Retailing,2026-10,1,False
+INE437A01024,Apollo Hospitals Enterprise Ltd.,Healthcare Services,2026-10,19,False
+INE438A01022,Apollo Tyres Ltd.,Auto Components,2026-10,11,False
+INE438K01021,Sai Silks (Kalamandir) Limited,Retailing,2026-10,2,False
 INE439A01020,Asahi India Glass Ltd.,Auto Components,2026-10,6,False
 INE439E01022,Skipper Limited,Electrical Equipment,2026-10,1,False
 INE442H01029,Ashoka Buildcon Ltd.,Construction,2026-10,1,False
@@ -621,7 +623,7 @@ INE450U01017,Route Mobile Ltd.,Telecom - Services,2026-10,2,False
 INE451A01017,FORCE MOTORS LTD,Automobiles,2026-10,6,False
 INE451D01029,Rajratan Global Wire Ltd.,Auto Components,2026-10,1,False
 INE455K01017,Polycab India Ltd.,Industrial Products,2026-10,11,False
-INE456Z01021,Medi Assist Healthcare Services Ltd,Insurance,2026-10,2,False
+INE456Z01021,Medi Assist Healthcare Services Limited,Insurance,2026-10,3,False
 INE457A01014,Bank of Maharashtra,Banks,2026-10,7,False
 INE457L01029,PG Electroplast Limited,Consumer Durables,2026-10,6,False
 INE459N01021,Manipal Health Enterprises Ltd.,Healthcare Services,2026-10,2,False
@@ -632,7 +634,7 @@ INE463A01038,Berger Paints India Ltd.,Consumer Durables,2026-10,7,False
 INE463V01026,Anand Rathi Wealth Limited,Capital Markets,2026-10,6,False
 INE465A01025,Bharat Forge Ltd.,Auto Components,2026-10,16,False
 INE466L01038,360 One Wam Ltd.,Capital Markets,2026-10,12,False
-INE467B01029,Tata Consultancy Services Ltd.,IT - Software,2026-10,16,False
+INE467B01029,Tata Consultancy Services Ltd.,IT - Software,2026-10,17,False
 INE470A01017,3M India Limited,Diversified,2026-10,4,False
 INE470Y01017,The New India Assurance Company Ltd,Insurance,2026-10,6,False
 INE472A01039,Blue Star Ltd.,Consumer Durables,2026-10,10,False
@@ -642,7 +644,7 @@ INE473D01015,Kingfa Science & Technology India Ltd.,Industrial Products,2026-10,
 INE474Q01031,Global Health Limited,Healthcare Services,2026-10,13,False
 INE475B01022,Hikal Ltd.,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE475E01026,Caplin Point Laboratories Ltd,Pharmaceuticals & Biotechnology,2026-10,6,False
-INE476A01022,Canara Bank,Banks,2026-10,11,False
+INE476A01022,Canara Bank,Banks,2026-10,12,False
 INE477A01020,Can Fin Homes Ltd.,Finance,2026-10,10,False
 INE481G01011,Ultratech Cement Ltd.,Cement & Cement Products,2026-10,20,False
 INE481N01025,Home First Finance Company India Ltd,Finance,2026-10,9,False
@@ -650,7 +652,7 @@ INE481Y01014,General Insurance Corporation of India,Insurance,2026-10,8,False
 INE482A01020,CEAT Ltd.,Auto Components,2026-10,6,False
 INE483A01010,Central Bank Of India,Banks,2026-10,6,False
 INE484J01027,Godrej Properties Ltd.,Realty,2026-10,8,False
-INE486A01021,CESC Ltd.,Power,2026-10,8,False
+INE486A01021,CESC Ltd.,Power,2026-10,9,False
 INE486R01017,GPT Healthcare Limited,Healthcare Services,2026-10,1,False
 INE488A01050,Chemplast Sanmar Ltd,Chemicals & Petrochemicals,2026-10,4,False
 INE488V01015,PSP Projects Ltd,Construction,2026-10,1,False
@@ -670,7 +672,7 @@ INE500L01026,S H Kelkar and Company Limited,Chemicals & Petrochemicals,2026-10,1
 INE501A01019,Deepak Fertilizers and Petrochemicals Corporation Ltd.,Chemicals & Petrochemicals,2026-10,7,False
 INE501X01029,Aye Finance Limited,Finance,2026-10,1,False
 INE503A01015,DCB Bank Limited,Banks,2026-10,1,False
-INE506V01022,Rubicon Research Limited,Pharmaceuticals & Biotechnology,2026-10,13,False
+INE506V01022,Rubicon Research Limited,Pharmaceuticals & Biotechnology,2026-10,14,False
 INE508G01029,Time Technoplast Limited,Industrial Products,2026-10,2,False
 INE509F01029,Cupid Limited,Personal Products,2026-10,5,False
 INE510A01028,Engineers India Ltd.,Construction,2026-10,6,False
@@ -678,11 +680,11 @@ INE510W01014,Inox Green Energy Services Limited,Commercial Services & Supplies,2
 INE511C01022,Poonawalla Fincorp Limited,Finance,2026-10,7,False
 INE513A01022,Schaeffler India Ltd.,Auto Components,2026-10,9,False
 INE517B01013,Tata Teleservices (Maharashtra) Ltd.,Telecom - Services,2026-10,5,False
-INE517F01014,Gujarat Pipavav Port Ltd.,Transport Infrastructure,2026-10,3,False
+INE517F01014,Gujarat Pipavav Port Ltd.,Transport Infrastructure,2026-10,4,False
 INE519A01011,Foseco India Ltd.,Chemicals & Petrochemicals,2026-10,1,False
 INE520A01027,Zensar Technologies Ltd.,IT - Software,2026-10,10,False
 INE522D01027,Manappuram Finance Ltd.,Finance,2026-10,7,False
-INE522F01014,Coal India Ltd.,Consumable Fuels,2026-10,13,False
+INE522F01014,Coal India Ltd.,Consumable Fuels,2026-10,14,False
 INE524A01029,Gabriel India Ltd.,Auto Components,2026-10,9,False
 INE526E01018,SPR Auto Technologies Ltd.,Auto Components,2026-10,5,False
 INE528G01035,Yes Bank Ltd.,Banks,2026-10,7,False
@@ -695,15 +697,16 @@ INE532F01054,Edelweiss Financial Services Limited,Finance,2026-10,1,False
 INE533A01012,Goodyear India Ltd.,Auto Components,2026-10,1,False
 INE536A01023,Grindwell Norton Ltd.,Industrial Products,2026-10,5,False
 INE536H01010,CIE Automotive India Ltd,Auto Components,2026-10,13,False
-INE540H01012,Voltamp Transformers Ltd.,Electrical Equipment,2026-10,5,False
+INE539A01019,GHCL Limited,Chemicals & Petrochemicals,2026-10,1,False
+INE540H01012,Voltamp Transformers Ltd.,Electrical Equipment,2026-10,6,False
 INE540L01014,Alkem Laboratories Ltd.,Pharmaceuticals & Biotechnology,2026-10,13,False
 INE541A01023,GMM Pfaudler Limited,Industrial Manufacturing,2026-10,5,False
 INE544R01021,Greenlam Industries Limited,Consumer Durables,2026-10,2,False
-INE545A01024,HEG Advanced Materials Limited,Industrial Products,2026-10,10,False
+INE545A01024,HEG Advanced Materials Limited,Industrial Products,2026-10,11,False
 INE545H01011,Technocraft Industries (India) Ltd,Industrial Products,2026-10,1,False
 INE545U01014,Bandhan Bank Ltd.,Banks,2026-10,9,False
 INE548A01028,HFCL Limited,Telecom - Services,2026-10,6,False
-INE548C01032,Emami Ltd.,Personal Products,2026-10,10,False
+INE548C01032,Emami Ltd.,Personal Products,2026-10,11,False
 INE551W01018,Ujjivan Small Finance Bank Limited,Banks,2026-10,1,False
 INE552Z01027,Allied Blenders And Distillers Limited,Beverages,2026-10,6,False
 INE555B01013,AXISCADES Technologies Limited,Aerospace & Defense,2026-10,2,False
@@ -714,14 +717,14 @@ INE565A01014,Indian Overseas Bank,Banks,2026-10,7,False
 INE570A01022,ION EXCHANGE (INDIA) LIMITED,Other Utilities,2026-10,2,False
 INE570L01029,Sai Life Sciences Limited,Pharmaceuticals & Biotechnology,2026-10,12,False
 INE571A01038,Ipca Laboratories Ltd.,Pharmaceuticals & Biotechnology,2026-10,11,False
-INE572E01012,PNB Housing Finance Ltd.,Finance,2026-10,11,False
+INE572E01012,PNB Housing Finance Ltd.,Finance,2026-10,12,False
 INE573A01042,JK Tyre & Industries Limited,Auto Components,2026-10,8,False
-INE575P01011,Star Health And Allied Insurance Company Limited,Insurance,2026-10,11,False
+INE575P01011,Star Health and Allied Insurance Company Ltd,Insurance,2026-10,12,False
 INE576I01022,J.Kumar Infraprojects Ltd.,Construction,2026-10,1,False
 INE576O01020,Laxmi Organic Industries Ltd.,Chemicals & Petrochemicals,2026-10,1,False
 INE578A01017,Heidleberg Cement India Ltd.,Cement & Cement Products,2026-10,2,False
 INE584A01023,NMDC Ltd.,Minerals & Mining,2026-10,7,False
-INE585B01010,Maruti Suzuki India Limited,Automobiles,2026-10,24,False
+INE585B01010,Maruti Suzuki India Limited,Automobiles,2026-10,25,False
 INE586V01016,TCI Express Ltd.,Transport Services,2026-10,3,False
 INE589A01014,NLC India Ltd.,Power,2026-10,9,False
 INE590T01012,Karamtara Engineering Limited,Electrical Equipment,2026-10,2,False
@@ -742,25 +745,25 @@ INE613A01020,Rallis India Ltd.,Fertilizers & Agrochemicals,2026-10,2,False
 INE614B01018,The Karnataka Bank Limited,Banks,2026-10,1,False
 INE614G01033,Reliance Power Ltd.,Power,2026-10,6,False
 INE615H01020,Titagarh Wagons Limited,Industrial Manufacturing,2026-10,8,False
-INE615P01015,Quess Corp Limited,Commercial Services & Supplies,2026-10,1,False
-INE616N01034,INOX India Ltd,Industrial Products,2026-10,5,False
+INE615P01015,Quess Corp Limited,Commercial Services & Supplies,2026-10,2,False
+INE616N01034,INOX India Ltd,Industrial Products,2026-10,6,False
 INE619A01035,Patanjali Foods Limited,Agricultural Food & Other Products,2026-10,7,False
 INE619B01017,Newgen Software Technologies Ltd.,IT - Software,2026-10,1,False
 INE621L01012,Texmaco Rail & Engineering Limited,Industrial Manufacturing,2026-10,1,False
 INE622W01025,Acme Solar Holdings Ltd,Power,2026-10,11,False
-INE628A01036,UPL Ltd.,Fertilizers & Agrochemicals,2026-10,8,False
+INE628A01036,UPL Ltd.,Fertilizers & Agrochemicals,2026-10,9,False
 INE633B01018,Polyplex Corporation Limited,Industrial Products,2026-10,1,False
 INE634A01018,Honda India Power Products Limited,Industrial Manufacturing,2026-10,1,False
 INE634I01029,KNR Constructions Ltd.,Construction,2026-10,1,False
 INE634S01028,Mankind Pharma Ltd.,Pharmaceuticals & Biotechnology,2026-10,9,False
 INE635Q01029,Gulf Oil Lubricants India Ltd.,Petroleum Products,2026-10,3,False
 INE637C01025,Pokarna Limited,Consumer Durables,2026-10,1,False
-INE640A01023,SKF India Ltd.,Auto Components,2026-10,5,False
+INE640A01023,SKF India Ltd.,Auto Components,2026-10,6,False
 INE640G01020,SBI Funds Management Limited,Capital Markets,2026-10,9,False
 INE643A01035,Jtekt India Limited,Auto Components,2026-10,1,False
 INE644Q01039,Glass Wall Systems (India) Limited,Other Construction Materials,2026-10,2,False
 INE645S01024,Rolex Rings Ltd.,Auto Components,2026-10,1,False
-INE646L01027,Interglobe Aviation Ltd.,Transport Services,2026-10,24,False
+INE646L01027,Interglobe Aviation Ltd.,Transport Services,2026-10,25,False
 INE647A01010,SRF Ltd.,Chemicals & Petrochemicals,2026-10,11,False
 INE647O01011,Aditya Birla Fashion and Retail Limited,Retailing,2026-10,4,False
 INE647U01026,Clean Max Enviro Energy Solutions Limited,Power,2026-10,8,False
@@ -768,12 +771,12 @@ INE659A01023,Sudarshan Chemical Industries Limited,Chemicals & Petrochemicals,20
 INE660A01013,Sundaram Finance Ltd.,Finance,2026-10,6,False
 INE661T01029,PARAS HEALTHCARE LIMITED,Healthcare Services,2026-10,6,False
 INE663A01033,Supreme Petrochem Ltd.,Chemicals & Petrochemicals,2026-10,1,False
-INE663F01032,Info Edge (India) Ltd.,Retailing,2026-10,13,False
+INE663F01032,Info Edge (India) Ltd.,Retailing,2026-10,14,False
 INE665A01038,Swan Corp Limited,Chemicals & Petrochemicals,2026-10,6,False
 INE665J01013,V-Mart Retail Ltd.,Retailing,2026-10,2,False
 INE665L01035,Varroc Engineering Limited,Auto Components,2026-10,3,False
 INE668F01031,Jyothy Labs Limited,Household Products,2026-10,5,False
-INE669C01036,Tech Mahindra Ltd.,IT - Software,2026-10,18,False
+INE669C01036,Tech Mahindra Ltd.,IT - Software,2026-10,19,False
 INE669E01016,VODAFONE IDEA LIMITED,Telecom - Services,2026-10,12,False
 INE670A01012,Tata Elxsi Ltd.,IT - Software,2026-10,6,False
 INE670K01029,Lodha Developers Limited,Realty,2026-10,9,False
@@ -809,7 +812,7 @@ INE707A01012,Vindhya Telelinks Limited,Construction,2026-10,1,False
 INE710A01016,VST Industries Limited,Cigarettes & Tobacco Products,2026-10,1,False
 INE713T01028,Apollo Micro Systems Limited,Aerospace & Defense,2026-10,1,False
 INE715A01015,Wheels India Limited,Auto Components,2026-10,1,False
-INE716A01013,Whirlpool of India Ltd.,Consumer Durables,2026-10,9,False
+INE716A01013,Whirlpool of India Ltd.,Consumer Durables,2026-10,10,False
 INE717A01029,Kennametal India Limited,Industrial Manufacturing,2026-10,2,False
 INE718I01012,JSW Cement Ltd.,Cement & Cement Products,2026-10,8,False
 INE721A01047,Shriram Finance Ltd.,Finance,2026-10,17,False
@@ -821,7 +824,7 @@ INE726V01018,Pricol Ltd,Auto Components,2026-10,1,False
 INE731H01025,Action Construction Equipment Ltd.,"Agricultural, Commercial & Construction Vehicles",2026-10,6,False
 INE732A01036,Kirloskar Brothers Limited,Industrial Products,2026-10,6,False
 INE732I01021,Angel One Ltd.,Capital Markets,2026-10,8,False
-INE733E01010,NTPC Limited,Power,2026-10,21,False
+INE733E01010,NTPC Limited,Power,2026-10,22,False
 INE736A01011,Central Depository Services (India) Limited,Capital Markets,2026-10,7,False
 INE737H01014,FIEM INDUSTRIES LIMITED,Auto Components,2026-10,2,False
 INE738I01010,eClerx Services Limited,Commercial Services & Supplies,2026-10,10,False
@@ -829,7 +832,7 @@ INE739E01017,Cera Sanitaryware Ltd,Consumer Durables,2026-10,2,False
 INE741K01010,CreditAccess Grameen Ltd.,Finance,2026-10,8,False
 INE742B01025,Gufic Biosciences Ltd.,Pharmaceuticals & Biotechnology,2026-10,2,False
 INE742F01042,Adani Ports and Special Economic Zone Ltd.,Transport Infrastructure,2026-10,16,False
-INE743M01012,Orient Refractories Ltd.,Industrial Products,2026-10,8,False
+INE743M01012,Orient Refractories Ltd.,Industrial Products,2026-10,9,False
 INE745G01043,Multi Commodity Exchange Of India Ltd.,Capital Markets,2026-10,12,False
 INE749A01030,Jindal Steel Ltd.,Ferrous Metals,2026-10,13,False
 INE750C01026,Marksans Pharma Limited,Pharmaceuticals & Biotechnology,2026-10,1,False
@@ -838,7 +841,7 @@ INE752H01013,Credit Analysis And Research Ltd.,Capital Markets,2026-10,3,False
 INE753U01022,Divgi Torqtransfer Systems Ltd,Auto Components,2026-10,2,False
 INE756I01012,HDB Financial Services Ltd.,Finance,2026-10,7,False
 INE758C01029,Ahluwalia Contracts (India) Ltd.,Construction,2026-10,3,False
-INE758E01017,Jio Financial Services Limited,Finance,2026-10,12,False
+INE758E01017,Jio Financial Services Limited,Finance,2026-10,13,False
 INE758T01015,Eternal Limited,Retailing,2026-10,28,False
 INE759A01021,Mastek Ltd.,IT - Software,2026-10,3,False
 INE761H01022,Page Industries Ltd.,Textiles & Apparels,2026-10,8,False
@@ -849,7 +852,7 @@ INE766P01016,Mahindra Logistics Limited,Transport Services,2026-10,1,False
 INE767A01016,Aarti Drugs Ltd.,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE768C01028,Zydus Wellness Limited,Food Products,2026-10,7,False
 INE769A01020,Aarti Industries Ltd.,Chemicals & Petrochemicals,2026-10,9,False
-INE772T01024,Popular Vehicles and Services Limited,Automobiles,2026-10,2,False
+INE772T01024,Popular Vehicles and Services Limited,Automobiles,2026-10,3,False
 INE774D01024,Mahindra & Mahindra Financial Services Ltd.,Finance,2026-10,11,False
 INE775A01035,Samvardhana Motherson International Ltd.,Auto Components,2026-10,16,False
 INE776C01039,GMR Airports Limited,Transport Infrastructure,2026-10,8,False
@@ -863,7 +866,7 @@ INE790G01031,Shilpa Medicare Ltd.,Pharmaceuticals & Biotechnology,2026-10,3,Fals
 INE791I01019,Brigade Enterprises Ltd.,Realty,2026-10,10,False
 INE792Z01011,Sirca Paints India Limited,Consumer Durables,2026-10,1,False
 INE794A01010,Neuland Laboratories Limited,Pharmaceuticals & Biotechnology,2026-10,11,False
-INE795G01014,HDFC Life Insurance Company Limited,Insurance,2026-10,17,False
+INE795G01014,HDFC Life Insurance Company Limited,Insurance,2026-10,18,False
 INE797F01020,Jubilant Foodworks Limited,Leisure Services,2026-10,10,False
 INE804L01022,MedPlus Health Services Limited,Retailing,2026-10,5,False
 INE805D01034,Sunteck Realty Limited,Realty,2026-10,1,False
@@ -881,15 +884,15 @@ INE819V01029,Aditya Infotech Limited,Industrial Manufacturing,2026-10,6,False
 INE821I01022,IRB Infrastructure Developers Ltd.,Construction,2026-10,6,False
 INE823G01014,JK Cement Ltd.,Cement & Cement Products,2026-10,8,False
 INE824G01012,JSW Holdings Ltd.,Finance,2026-10,1,False
-INE825A01020,Vardhman Textiles Ltd.,Textiles & Apparels,2026-10,8,False
+INE825A01020,Vardhman Textiles Ltd.,Textiles & Apparels,2026-10,9,False
 INE825V01034,Vedant Fashions Ltd,Retailing,2026-10,7,False
-INE836A01035,Birlasoft Limited,IT - Software,2026-10,7,False
+INE836A01035,Birlasoft Limited,IT - Software,2026-10,8,False
 INE836B01017,Satin Creditcare Network Limited,Finance,2026-10,1,False
 INE839M01018,Schneider Electric Infrastructure Limited,Electrical Equipment,2026-10,8,False
 INE842C01021,Minda Corporation Ltd.,Auto Components,2026-10,6,False
 INE844O01030,Gujarat Gas Ltd.,Gas,2026-10,6,False
 INE845D01014,Ganesha Ecosphere Ltd.,Textiles & Apparels,2026-10,1,False
-INE848E01016,NHPC Ltd.,Power,2026-10,8,False
+INE848E01016,NHPC Ltd.,Power,2026-10,9,False
 INE849A01020,Trent Ltd.,Retailing,2026-10,15,False
 INE850D01014,Godrej Agrovet Limited,Food Products,2026-10,2,False
 INE851I01011,Updater Services Ltd,Commercial Services & Supplies,2026-10,2,False
@@ -897,7 +900,7 @@ INE852O01025,Aptus Value Housing Finance India Ltd.,Finance,2026-10,8,False
 INE854D01024,United Spirits Limited,Beverages,2026-10,15,False
 INE855B01025,Rain Industries Ltd.,Chemicals & Petrochemicals,2026-10,1,False
 INE858B01029,ISGEC Heavy Engineering Limited,Construction,2026-10,1,False
-INE860A01027,HCL Technologies Ltd.,IT - Software,2026-10,20,False
+INE860A01027,HCL Technologies Ltd.,IT - Software,2026-10,21,False
 INE863B01029,Premier Explosives Ltd.,Chemicals & Petrochemicals,2026-10,2,False
 INE864I01014,MTAR Technologies Limited,Electrical Equipment,2026-10,7,False
 INE868B01028,NCC Ltd.,Construction,2026-10,8,False
@@ -925,13 +928,13 @@ INE899I01028,SYMBIOTEC PHARMALAB LIMITED,Pharmaceuticals & Biotechnology,2026-10
 INE901L01018,Alembic Pharmaceuticals Ltd.,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE903U01023,SIGNATUREGLOBAL (INDIA) LIMITED,Realty,2026-10,7,False
 INE907A01026,Kalyani Steels Ltd,Industrial Products,2026-10,1,False
-INE913H01037,Endurance Technologies Ltd.,Auto Components,2026-10,10,False
-INE914M01019,Aster DM Quality Care Limited,Healthcare Services,2026-10,14,False
+INE913H01037,Endurance Technologies Ltd.,Auto Components,2026-10,11,False
+INE914M01019,Aster DM Quality Care Limited,Healthcare Services,2026-10,15,False
 INE916U01025,Sheela Foam Ltd.,Consumer Durables,2026-10,2,False
-INE917I01010,Bajaj Auto Limited,Automobiles,2026-10,20,False
-INE917M01012,Dilip Buildcon Ltd.,Construction,2026-10,1,False
-INE918I01026,Bajaj Finserv Ltd.,Finance,2026-10,15,False
-INE918Z01012,Kaynes Technology India Limited,Industrial Manufacturing,2026-10,9,False
+INE917I01010,Bajaj Auto Limited,Automobiles,2026-10,21,False
+INE917M01012,Dilip Buildcon Ltd.,Construction,2026-10,2,False
+INE918I01026,Bajaj Finserv Ltd.,Finance,2026-10,16,False
+INE918Z01012,Kaynes Technology India Limited,Industrial Manufacturing,2026-10,10,False
 INE921L01032,Powerica Ltd,Electrical Equipment,2026-10,4,False
 INE922K01024,India Shelter Finance Corporation Limited,Finance,2026-10,1,False
 INE925R01014,CMS Info System Limited,Commercial Services & Supplies,2026-10,3,False
@@ -945,7 +948,7 @@ INE933B01012,Sigma Advanced Systems Limited,Aerospace & Defense,2026-10,1,False
 INE933K01021,Bajaj Consumer Care Limited,Personal Products,2026-10,2,False
 INE933S01016,Indiamart Intermesh Ltd.,Retailing,2026-10,7,False
 INE934S01014,GNA Axles Ltd.,Auto Components,2026-10,1,False
-INE935A01035,Glenmark Pharmaceuticals Ltd.,Pharmaceuticals & Biotechnology,2026-10,14,False
+INE935A01035,Glenmark Pharmaceuticals Ltd.,Pharmaceuticals & Biotechnology,2026-10,15,False
 INE935N01020,Dixon Technologies (India) Ltd.,Consumer Durables,2026-10,13,False
 INE939A01011,Strides Pharma Science Limited,Pharmaceuticals & Biotechnology,2026-10,1,False
 INE940H01022,PEARL GLOBAL INDUSTRIES LIMITED,Textiles & Apparels,2026-10,6,False
@@ -969,8 +972,8 @@ INE962Y01021,Ircon International Ltd.,Construction,2026-10,6,False
 INE967H01025,Krishna Institute Of Medical Sciences Limited,Healthcare Services,2026-10,9,False
 INE970X01018,Lemon Tree Hotels Ltd.,Leisure Services,2026-10,6,False
 INE974X01010,Tube Investments of India Ltd.,Auto Components,2026-10,11,False
-INE976A01021,West Coast Paper Mills Limited,"Paper, Forest & Jute Products",2026-10,2,False
-INE976G01028,RBL Bank Ltd.,Banks,2026-10,6,False
+INE976A01021,West Coast Paper Mills Limited,"Paper, Forest & Jute Products",2026-10,3,False
+INE976G01028,RBL Bank Ltd.,Banks,2026-10,7,False
 INE976I01016,Tata Capital Ltd.,Finance,2026-10,14,False
 INE978A01027,Heritage Foods Limited,Food Products,2026-10,1,False
 INE979B01015,Hawkins Cookers Ltd.,Consumer Durables,2026-10,1,False
@@ -982,6 +985,7 @@ INE987S01020,KSH International Limited,Industrial Products,2026-10,2,False
 INE988S01028,Apeejay Surrendra Park Hotels Limited,Leisure Services,2026-10,1,False
 INE989C01038,Diamond Power Infrastructure Limited,Electrical Equipment,2026-10,6,False
 INE995S01015,Niva Bupa Health Insurance Company Limited,Insurance,2026-10,2,False
+INE998I01010,Mahindra Holidays & Resorts Ind Ltd.,Leisure Services,2026-10,1,False
 INE999A01023,KSB Ltd.,Industrial Products,2026-10,6,False
 JP3119600009,Ajinomoto Co Inc,Packaged Foods & Meats,2026-10,1,True
 JP3143600009,Itochu Corporation,Trading Companies & Distributors,2026-10,1,True

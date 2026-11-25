@@ -77,3 +77,21 @@ and DIV 99 → 90 as value-weighted TER and overlap now include the new schemes.
 RET 99 is the clamp on a +10.8 pp excess over a benchmark replay that fell
 -21% on this small transaction tape; it is sensitive to the 21 dated flows, not
 a market forecast. RSK remains current-basket volatility from 232 daily points.
+
+## P0 follow-up (26 Nov)
+
+- Missing disclosures now produce an exact manual step for **every** AMC, so a
+  future month cannot silently omit a fund. Tested for Bandhan and ICICI.
+- TER joining now consults the committed alias table. This cleared the two
+  `coverage_ter` warnings (SBI Yield Fund vs "SBI Dividend Yield Fund", ICICI
+  Prudential Yield Fund vs "Dividend Yield Fund").
+- A full alias was added for HDFC's Dividend Yield Fund disclosure file, which
+  cleared its holdings warning. The only remaining warning is Nippon India MNC
+  Fund, whose disclosure sheet is genuinely absent from Nippon's workbook.
+- Final 2026-10 curation: 12,304 holdings rows, 318 TER rows, **0 hard
+  failures / 1 warning**.
+- A 2026-09 smoke month was curated with only the two manually supplied
+  disclosures (316 holdings rows, 153 warnings). It is not a usable second
+  month; the bad-month fallback remains proven by `test_bad_month_keeps_previous_data`.
+  Completing it manually would require September files for ICICI, SBI, HDFC,
+  Nippon and PPFAS — deliberately not pursued for a small personal project.

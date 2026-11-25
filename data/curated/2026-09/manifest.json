@@ -1,0 +1,299 @@
+{
+  "contract_version": "1.0",
+  "pipeline_version": "0.2.0",
+  "source_month": "2026-09",
+  "generated_at": "2026-11-25T19:53:00+00:00",
+  "input_hashes": {
+    ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AMFI_AAUM_meta.json": "4d11d529f109b4151be5e69afd6942ef34beedadc2ea18a861393996cb00545d",
+    "AMFI_AAUM_schemewise_1_1.json": "01d9a7370d06558ac30070daf1feb69bfe9ab4badf0781931dd98b0f0c7e2c47",
+    "AMFI_TER_09-2026.xlsx": "61bad79a80bcafa9b55efac94b31c3204f4e0ae8a0934f0c787a9c4e07d33313",
+    "AMFI_TER_10-2026.xlsx": "486df3d0da6887ec4f486fa7ccd60e815a4adca8ae214fa85c78901a11e18b8f",
+    "AMFI_TER_11-2026.xlsx": "e2b64978907df5771ea4cae480d80124f273a7cfc5c1665d3d0e10dd929cf90d",
+    "Bandhan Small Cap Fund 31 October 2026.xlsx": "e8f26d3cf979423365fa19f158a3e40aa29a3d99c4a9364f12cc7d7e7f0a810c",
+    "BANDHAN_small_cap_2026-09.xlsx": "8e31e0bd7e4136b3d61aa8760dd2b32e4127849622b7fca2178a2746d5361210",
+    "BANDHAN_small_cap_2026-10.xlsx": "e8f26d3cf979423365fa19f158a3e40aa29a3d99c4a9364f12cc7d7e7f0a810c",
+    "Copy of Motilal Oswal MF_Fortnightly Disclosure 15-09-2026.xlsx": "dcd04a209f9ed2b6ff984b155e864b58703415c83fde07564c46f7d7de725492",
+    "HDFC_flexi_cap_fund_2026-10.xlsx": "517038a59e783b383cf711868cbaddae9b59a49967e249917e275d21fc955d1a",
+    "HDFC_large_cap_fund_2026-10.xlsx": "47fd88d9222db9e3a8783518317bf8b662a65826503eb76ba96fbf57915ba9a5",
+    "HDFC_mid_cap_fund_2026-10.xlsx": "6938004a4d219e26bf5034de66e3194f2c0f0f1adbd3778af9f4e8d42eddf86a",
+    "HDFC_monthly_hdfc_aggressive_hybrid_fund_31_october_2026_2026-10.xlsx": "efade8c869e2f2fbe3f46776afb55edf79fe8b1d9bdbaebc225cc600c9b1a5ac",
+    "HDFC_monthly_hdfc_arbitrage_fund_31_october_2026_2026-10.xlsx": "3630e5b66d0848278c6454b3964dbbe32285fe00d2abd7502870d96e69d7ec53",
+    "HDFC_monthly_hdfc_balanced_advantage_fund_31_october_2026_2026-10.xlsx": "5d892d08dd888c8781e366b3d3e9514dac26e9e7eb53cdd853bfd769a79091f0",
+    "HDFC_monthly_hdfc_banking_and_psu_debt_fund_31_october_2026_2026-10.xlsx": "4923779d2988e2de6485baadf7ee963b4d8c7e5cecb65f74e31d712a6198f4b3",
+    "HDFC_monthly_hdfc_banking_financial_services_fund_31_october_2026_2026-10.xlsx": "8af14a0357d648227a8320669421a741233a693bd679ce6fab0a9cf5cf8f4516",
+    "HDFC_monthly_hdfc_bse_500_etf_31_october_2026_2026-10.xlsx": "dae09c6ad44f8ed21d268abd21232d4affea654242edba0d731ab6ca3e9ea0bf",
+    "HDFC_monthly_hdfc_bse_500_index_fund_31_october_2026_2026-10.xlsx": "861afd864cd38044bf3db9870e2259944638c1d9f3bf1f299699dbce4068f858",
+    "HDFC_monthly_hdfc_bse_india_sector_leaders_index_fund_31_october_2026_2026-10.xlsx": "eeba32ea9850bc8bb6dd3682ceb50e445adc9778368cb171f6dc100eea7ed592",
+    "HDFC_monthly_hdfc_bse_reits_and_commercial_real_estate_index_fund_31_octobe_2026-10.xlsx": "7a06ca6677cf0795bfe289b615eaf836522c385e83daec1ac32cc497dd1efb5e",
+    "HDFC_monthly_hdfc_bse_sensex_etf_31_october_2026_2026-10.xlsx": "4cb376ab5e6e835821d350fd70b34cc92dabe3a04d9130b8fc0231babefdf4e2",
+    "HDFC_monthly_hdfc_bse_sensex_index_fund_31_october_2026_2026-10.xlsx": "3e6d54719682026c23bc1d12338ab41fbcb5dd48859eb13de0a0dc5fa8709ba1",
+    "HDFC_monthly_hdfc_business_cycle_fund_31_october_2026_2026-10.xlsx": "9898b9c6c66ba6dc52d65b437151d397394976b81e719f655bb013f9cabc49d7",
+    "HDFC_monthly_hdfc_charity_fund_for_cancer_cure_31_october_2026_2026-10.xlsx": "93577d2f1371b8e483e51f649eafad2df995a2fc876607e2415eb0017773fb7a",
+    "HDFC_monthly_hdfc_childrens_fund_31_october_2026_2026-10.xlsx": "c93d2641dad209dc838947c5e78e3139805f6de96df45b715a2b4d37b362edd5",
+    "HDFC_monthly_hdfc_conservative_hybrid_fund_31_october_2026_2026-10.xlsx": "5fd1caf8cbce8c4d87088a8ee008bf0e89b54bfbe29d32ea8612457b6036cf0e",
+    "HDFC_monthly_hdfc_consumption_fund_31_october_2026_2026-10.xlsx": "640bdce9bfe370d3619b7c165431cd917410566e844e57f74d31178eb38a1cc9",
+    "HDFC_monthly_hdfc_corporate_bond_fund_31_october_2026_2026-10.xlsx": "061f0bab3dac892b6b1d443cc786d1244aa7d24b116108f26805291356c5b0af",
+    "HDFC_monthly_hdfc_credit_risk_fund_31_october_2026_2026-10.xlsx": "91657ca82b53afe3d705376a99041a9d5fbf8f539c874989ac8d7db7904066a0",
+    "HDFC_monthly_hdfc_crisil_ibx_financial_services_3_6_months_debt_index_fund__2026-10.xlsx": "7c73da66949e9209da516ab8991fca4951df5310a32c731b5f1d96756e3c45cc",
+    "HDFC_monthly_hdfc_crisil_ibx_financial_services_9_12_months_debt_index_fund_2026-10.xlsx": "8021b4e4de50d01837cca2b13cd8d60d00faf46319c040a6a1e41de26333d8fc",
+    "HDFC_monthly_hdfc_defence_fund_31_october_2026_2026-10.xlsx": "1e7b9ca0f58ca83d21fcf6ba0708b9f2e7c8b714c3e9ad106b24f63ca710094c",
+    "HDFC_monthly_hdfc_developed_world_overseas_equity_passive_fof_31_october_20_2026-10.xlsx": "769d52fca25ef4dca2dfcd76285760e72d2654a06d98e33decd5c49f83081095",
+    "HDFC_monthly_hdfc_diversified_equity_all_cap_active_fof_31_october_2026_2026-10.xlsx": "a3c9a97d4e526c6677224a9bf40e62e209b6ddf01a2da067722bba1679ea8252",
+    "HDFC_monthly_hdfc_dividend_yield_fund_31_october_2026_2026-10.xlsx": "e04a734552bb7ff035045673667a253a141572090a2fc3da1387b64dee97594a",
+    "HDFC_monthly_hdfc_dynamic_term_fund_31_october_2026_2026-10.xlsx": "adfe77d0e1ae7cc0a0e7a598b1d14eec0821e0739cf4860897dc0130ce4b5615",
+    "HDFC_monthly_hdfc_elss_tax_saver_fund_31_october_2026_2026-10.xlsx": "1bb72e85f2332894bd6ad939f3f24e0fce2fd1813aba44b9065fafbdd712b006",
+    "HDFC_monthly_hdfc_equity_savings_fund_31_october_2026_2026-10.xlsx": "ffc3cae5ca8e0d231053ac970d54fcf0dc356f03de164a240b549e95e3b4465b",
+    "HDFC_monthly_hdfc_flexi_cap_fund_31_october_2026_2026-10.xlsx": "517038a59e783b383cf711868cbaddae9b59a49967e249917e275d21fc955d1a",
+    "HDFC_monthly_hdfc_floating_interest_rates_fund_31_october_2026_2026-10.xlsx": "cddab2c80d8b2f2c024bf1c0dfecde84fb41251694d93c8d508cec39e73c6e37",
+    "HDFC_monthly_hdfc_fmp_1861d_march_2022_31_october_2026_2026-10.xlsx": "835d4c4fe0dd48fd08f08e6e95aee7140b2bb1ee356c49419bddd0a7464acb60",
+    "HDFC_monthly_hdfc_fmp_1876d_march_2022_31_october_2026_2026-10.xlsx": "0fbcb17876c72a567f8bcd5d22e4f70e6e6885a7e578ad697ba2cc535ce5f6fb",
+    "HDFC_monthly_hdfc_fmp_2638d_february_2023_31_october_2026_2026-10.xlsx": "13959bea93bb5d453fcdbbe2f61a928f8090c57241c8a4da4112b8b793da3da1",
+    "HDFC_monthly_hdfc_focused_fund_31_october_2026_2026-10.xlsx": "dd6f646e4ab006ac4f9b6335c7b4694925da9f58b22003bebe65731d0b6d66ae",
+    "HDFC_monthly_hdfc_ftse_india_equity_etf_31_october_2026_2026-10.xlsx": "23c76fd4b12f20d48adab1eed64164c926a69c0af717ae2f034355e56afdcfc2",
+    "HDFC_monthly_hdfc_gilt_fund_31_october_2026_2026-10.xlsx": "7428cc192e54f88c3d1471a2d15eedfd4844917f864d8d211513ffe3749101ad",
+    "HDFC_monthly_hdfc_gold_etf_31_october_2026_2026-10.xlsx": "09ccc7ced6796b0db85cd5a393429c4c48bae3875646f4143d65d5d470039df9",
+    "HDFC_monthly_hdfc_gold_etf_fund_of_fund_31_october_2026_2026-10.xlsx": "5674abf5c43501aba11283e2c30021d7286421c9568878a8e607dec4c56863cc",
+    "HDFC_monthly_hdfc_gold_silver_passive_fof_31_october_2026_2026-10.xlsx": "fc42b418e856c1da19d1319af5cd35830c75d54141247d2b5c304340e9fbdbe9",
+    "HDFC_monthly_hdfc_housing_opportunities_fund_31_october_2026_2026-10.xlsx": "731db6562b014be8bf2a067d4ebf894f094a5fa4394da3748101501a09c859a0",
+    "HDFC_monthly_hdfc_income_plus_arbitrage_active_fof_31_october_2026_2026-10.xlsx": "d81451239814a47f9708309ec8c768b2162d4a4be752f1dacdc00c2de52419b2",
+    "HDFC_monthly_hdfc_income_plus_arbitrage_omni_fof_31_october_2026_2026-10.xlsx": "9155f3240efd7118a968a9a07b1f5e032483c943cae27e106815fcfe34d2ce21",
+    "HDFC_monthly_hdfc_infrastructure_fund_31_october_2026_2026-10.xlsx": "7fdc44ecd98546760f83c00e721c4f71ba9c7874799b0db58d67b7ccf7af6f4a",
+    "HDFC_monthly_hdfc_innovation_fund_31_october_2026_2026-10.xlsx": "f1bba0acf4b3dfc2c311529e3da0538f3d39daa2ea1d92fba997c2e4953810bf",
+    "HDFC_monthly_hdfc_large_cap_fund_31_october_2026_2026-10.xlsx": "47fd88d9222db9e3a8783518317bf8b662a65826503eb76ba96fbf57915ba9a5",
+    "HDFC_monthly_hdfc_large_mid_cap_fund_31_october_2026_2026-10.xlsx": "0b5266ec4d753089cf7154c06cceae7d0c32fb6d596216c99aef97e585452738",
+    "HDFC_monthly_hdfc_liquid_fund_31_october_2026_2026-10.xlsx": "feb1cfdc70b618435daed81e28886574d90471a8f6f9d64702072ec259bced64",
+    "HDFC_monthly_hdfc_long_term_fund_31_october_2026_2026-10.xlsx": "8d76ec6a5d230fed93be6bf04b828ec16b2acc1c6c52c79223c25f60a0c98b8b",
+    "HDFC_monthly_hdfc_manufacturing_fund_31_october_2026_2026-10.xlsx": "e6173b63f26bd5094df764b95c7d741ed93fda17d1f2b4764b7eaca5b9442f55",
+    "HDFC_monthly_hdfc_medium_term_fund_31_october_2026_2026-10.xlsx": "96a59e6ba3c2dd1b99a36df69e3fa9706cbb78899e881a7fc6c59f6aad7276b1",
+    "HDFC_monthly_hdfc_medium_to_long_term_fund_31_october_2026_2026-10.xlsx": "75ae708f1252ff3ae57fb812870670f4059a2cef1d9a7fff6f6902b86a976ce5",
+    "HDFC_monthly_hdfc_mid_cap_fund_31_october_2026_2026-10.xlsx": "6938004a4d219e26bf5034de66e3194f2c0f0f1adbd3778af9f4e8d42eddf86a",
+    "HDFC_monthly_hdfc_mnc_fund_31_october_2026_2026-10.xlsx": "29a50d681fe2a7077041a80c2a9079ab8aa006572ea5b75fee476e89d7ca7ea1",
+    "HDFC_monthly_hdfc_money_market_fund_31_october_2026_2026-10.xlsx": "1cd4091560aa7b8b05855c3904cc9b5adc772d9c5e1e4c24790ddfa51904ba9f",
+    "HDFC_monthly_hdfc_multi_asset_active_fof_31_october_2026_2026-10.xlsx": "a9247fc85e71f2e070b1fdf8dd3116bc10dbcb960db98a83c33026067d77679d",
+    "HDFC_monthly_hdfc_multi_asset_allocation_fund_31_october_2026_2026-10.xlsx": "337010ce9bd77577fac2478a4d1c525ffea1fb43b3fceb1077ca3bea0e5194a2",
+    "HDFC_monthly_hdfc_multi_cap_fund_31_october_2026_2026-10.xlsx": "f62ea3515595d5b9313d47d34666c03553d36a6b19135dc2efe0cf4bf15a9663",
+    "HDFC_monthly_hdfc_nifty100_low_volatility_30_etf_31_october_2026_2026-10.xlsx": "c74222ff111add320ce9c05ad838d8177a74970122a381b9fc5f03d9d78edfdc",
+    "HDFC_monthly_hdfc_nifty100_low_volatility_30_index_fund_31_october_2026_2026-10.xlsx": "6d405f423c0aa5ab9e1f5fee48c1cc73cb2a58c8d082be523a00f987fd0dd59a",
+    "HDFC_monthly_hdfc_nifty100_quality_30_etf_31_october_2026_2026-10.xlsx": "c5c3e01507806bd1141a2180565cf41d6c938e170e6329b997f95af52193c0c5",
+    "HDFC_monthly_hdfc_nifty100_quality_30_index_fund_31_october_2026_2026-10.xlsx": "c257f0927645f09518cbb304ffb70de7dc8b3ddf7a2a06277f113f23fff3293f",
+    "HDFC_monthly_hdfc_nifty200_momentum_30_etf_31_october_2026_2026-10.xlsx": "0c882a4058ef990c3a2ba68dce8df00ef9d8c29709ffd3a6bf66e1c02c21ed02",
+    "HDFC_monthly_hdfc_nifty200_momentum_30_index_fund_31_october_2026_2026-10.xlsx": "53e760c6b4ca8035328b8604940a6a5d905f4a5a69bd07f1171267a481f6c83c",
+    "HDFC_monthly_hdfc_nifty500_multicap_50_25_25_index_fund_31_october_2026_2026-10.xlsx": "ee4d04f1b4aab7f7737c24b4a823d3cef48310dd73f9b7974218674e8d6d818f",
+    "HDFC_monthly_hdfc_nifty50_equal_weight_index_fund_31_october_2026_2026-10.xlsx": "ff5a6ceeaa6e5c3edeed16d278bbbcfd0be8e3ee7b5a741959fede9d73898a4f",
+    "HDFC_monthly_hdfc_nifty50_value_20_etf_31_october_2026_2026-10.xlsx": "202dba3f4351a7846578434aaac2ba66f7c2c4fa6dfcb46b884252d5ea6f817d",
+    "HDFC_monthly_hdfc_nifty_100_equal_weight_index_fund_31_october_2026_2026-10.xlsx": "356dd396c7438d0100f226cee0f64b13540f2fe154a783287c19625a37223c4d",
+    "HDFC_monthly_hdfc_nifty_100_etf_31_october_2026_2026-10.xlsx": "db8e0efb2fdb40bf7db463cdfdbac2a660b7515ae497b181bf52157303d5bc0e",
+    "HDFC_monthly_hdfc_nifty_100_index_fund_31_october_2026_2026-10.xlsx": "97ec65cecc9cdd63f586bfdd9a5cbbde202e7f134a72245b1a3cea5442b9d5ea",
+    "HDFC_monthly_hdfc_nifty_1d_rate_liquid_etf_31_october_2026_2026-10.xlsx": "e84f3183df8316e4430a57514714c3cb9ff601c3e254052183abbe7e4d7fa2f6",
+    "HDFC_monthly_hdfc_nifty_50_etf_31_october_2026_2026-10.xlsx": "45a96306369b6637bceb26b3cbda211e297d0bb96aee5664e7ee1f591525514f",
+    "HDFC_monthly_hdfc_nifty_50_index_fund_31_october_2026_2026-10.xlsx": "4775df7c4f55d22ad329cbeee7df9d5a449891ccff79576230bf15b160ef3bfe",
+    "HDFC_monthly_hdfc_nifty_auto_index_fund_31_october_2026_2026-10.xlsx": "f7f73a22d271e1aaa42275c180b2d631f25bac0af5ce52a4c0faad7f3f86fa9a",
+    "HDFC_monthly_hdfc_nifty_bank_etf_31_october_2026_2026-10.xlsx": "839e49873ee75be44f58ed3dff5215182f7605fc373a0ed12da34a1fd90824f3",
+    "HDFC_monthly_hdfc_nifty_g_sec_apr_2029_index_fund_31_october_2026_2026-10.xlsx": "d308fa856fe7fb6542029f1955c6f395074e06ec7e751c40ed8f312aa6668275",
+    "HDFC_monthly_hdfc_nifty_g_sec_dec_2026_index_fund_31_october_2026_2026-10.xlsx": "b86bd0b5a68af1ab74c45886296f3988c06242725a99e6d1115b81e99539c1f1",
+    "HDFC_monthly_hdfc_nifty_g_sec_july_2031_index_fund_31_october_2026_2026-10.xlsx": "a0d543aab99e38e23c0a03fac9b40fdd1a7c9a960bb5a77ba413af1614877e8c",
+    "HDFC_monthly_hdfc_nifty_g_sec_jun_2027_index_fund_31_october_2026_2026-10.xlsx": "d9f6a22adb73dfa2be0a20babd34a9c5121d0ba4e966aca33265f39c3e6e6ceb",
+    "HDFC_monthly_hdfc_nifty_g_sec_jun_2036_index_fund_31_october_2026_2026-10.xlsx": "a2ae5b78d6ded182c99f8d288532b07b721d71eac2a3e0642e4fb6be9508938f",
+    "HDFC_monthly_hdfc_nifty_g_sec_sep_2032_index_fund_31_october_2026_2026-09.xlsx": "9973d68cad2e674e18006482977f3dc7bcb3305c592fdbb40e1dde227ea76e72",
+    "HDFC_monthly_hdfc_nifty_g_sec_sep_2032_index_fund_31_october_2026_2026-10.xlsx": "9973d68cad2e674e18006482977f3dc7bcb3305c592fdbb40e1dde227ea76e72",
+    "HDFC_monthly_hdfc_nifty_growth_sectors_15_etf_31_october_2026_2026-10.xlsx": "b50921e39b3fbb1481af5fa4490a3928cc7514a228d743b61b8995485b8276eb",
+    "HDFC_monthly_hdfc_nifty_india_consumption_index_fund_31_october_2026_2026-10.xlsx": "2a39f608bea34e868f4e629340d85e0a5c6bfd95b1ed734affb25849a04c66c3",
+    "HDFC_monthly_hdfc_nifty_india_digital_index_fund_31_october_2026_2026-10.xlsx": "38c1a647bc7e68aab29fa6d93104c375ffeabf2d15395f9c2bc369525b22a7cd",
+    "HDFC_monthly_hdfc_nifty_it_etf_31_october_2026_2026-10.xlsx": "c35e76ea9254d405873c69d05ba782d7624d6108c6d3d9164fa0a10fef04bbf0",
+    "HDFC_monthly_hdfc_nifty_largemidcap250_plus_8_13_yr_g_sec_70_30_index_fund__2026-10.xlsx": "f3e33baa998e4f726c71cb01ef0e1f5da211b71050413924d0faad58ae95d603",
+    "HDFC_monthly_hdfc_nifty_largemidcap_250_index_fund_31_october_2026_2026-10.xlsx": "7cc38118ce88375a419cedf79e251481bbc85cd88dfadb760d3f74afa4042928",
+    "HDFC_monthly_hdfc_nifty_metal_etf_31_october_2026_2026-10.xlsx": "b56033f0800efdbab1d6846c48e795da6eb7cf6ba3cc82e0d1361b3dd18a3868",
+    "HDFC_monthly_hdfc_nifty_metal_etf_fof_31_october_2026_2026-10.xlsx": "22befe2511627ec79da4bef018e2b8a23a2de35ac1b3056572daf4827a5630c5",
+    "HDFC_monthly_hdfc_nifty_midcap_150_etf_31_october_2026_2026-10.xlsx": "a7e4b9ea23ee1c79ab405b82b5c38b841cbabd5061153f3bebbbe1f64ec4d22d",
+    "HDFC_monthly_hdfc_nifty_midcap_150_index_fund_31_october_2026_2026-10.xlsx": "e53b84f4edf2baf5a4b9cd59e613b49fe53ba519eb52376bdc721defe87a789a",
+    "HDFC_monthly_hdfc_nifty_next_50_etf_31_october_2026_2026-10.xlsx": "1cd826ca5724c25cfdd826b7da129b2378f22391e89a4fa5332a420c200b9468",
+    "HDFC_monthly_hdfc_nifty_next_50_index_fund_31_october_2026_2026-10.xlsx": "8f5ccb36cdd1bb456e9a24c31ab8df80a05104df394345da08e041b326798ae9",
+    "HDFC_monthly_hdfc_nifty_private_bank_etf_31_october_2026_2026-10.xlsx": "9c33934934c6a67c8567f09c6840a1b941f208dd6a9e191604d8aef5cfa36d29",
+    "HDFC_monthly_hdfc_nifty_psu_bank_etf_31_october_2026_2026-10.xlsx": "58e6f0ca259b2deabb4bea9ac293313503dd80faa0614fbd009375f51d3e55d4",
+    "HDFC_monthly_hdfc_nifty_realty_index_fund_31_october_2026_2026-10.xlsx": "27ab65edfa0a3de8a409de0805308a2ef444037a41dd51ea50d2e5892345152b",
+    "HDFC_monthly_hdfc_nifty_sdl_plus_g_sec_jun_2027_40_60_index_fund_31_october_2026-10.xlsx": "ecb8137549ed0167c6551cdc317b280e8f1fd8c754ca7b5ebb2da4b83d7bbf60",
+    "HDFC_monthly_hdfc_nifty_smallcap_250_etf_31_october_2026_2026-10.xlsx": "fa3ac00fa57e6d81a19997f28465af38bf196488aab21a812ecd434015da8c58",
+    "HDFC_monthly_hdfc_nifty_smallcap_250_index_fund_31_october_2026_2026-10.xlsx": "6bb5e13aee85e1dfb4e7fbc993c2ec2306ccdc2d86e24fe5cdbe11cc9e1839d3",
+    "HDFC_monthly_hdfc_nifty_top_20_equal_weight_index_fund_31_october_2026_2026-10.xlsx": "19d0942f960fe807f61b9a165da24c470cae2834ea37386513ac218bd69964c7",
+    "HDFC_monthly_hdfc_overnight_fund_31_october_2026_2026-10.xlsx": "f43a3a696d2caa6f2c4fd06668001f04a451e673d103991d92af47aa338ab89d",
+    "HDFC_monthly_hdfc_pharma_and_healthcare_fund_31_october_2026_2026-10.xlsx": "f0fc942dc0da98d7bf7617878fa45dae77aef9d7bd5d95867794e62e2aacb1a3",
+    "HDFC_monthly_hdfc_retirement_fund_equity_plan_31_october_2026_2026-10.xlsx": "9e66031f5c2aec65b7eba5baf57a9d8acc16f0b55c5ec99356ae861ac68b7326",
+    "HDFC_monthly_hdfc_retirement_fund_hybrid_debt_plan_31_october_2026_2026-10.xlsx": "b731de7f94431cfdefafeba9a214893c0af3e0ce4f0ee23173e20ee9379da572",
+    "HDFC_monthly_hdfc_retirement_fund_hybrid_equity_plan_31_october_2026_2026-10.xlsx": "2482e5f687f188fa9413009a8e8ca0cc68dc15e7c755794fd82558bea6dfefcf",
+    "HDFC_monthly_hdfc_short_term_fund_31_october_2026_2026-10.xlsx": "fd0c4be757539f2f08a37e84abc2e20195159286daa3377cce8fbffd23a641c7",
+    "HDFC_monthly_hdfc_silver_etf_31_october_2026_2026-10.xlsx": "f30903b146736d2c10426959229c4076a6564886daaf91b71f8a4295b4ba0358",
+    "HDFC_monthly_hdfc_silver_etf_fund_of_fund_31_october_2026_2026-10.xlsx": "fc2ee8a01af71526d839cb087558c506ca4f621a1c60b7ca58cb0733fa34a4f4",
+    "HDFC_monthly_hdfc_small_cap_fund_31_october_2026_2026-10.xlsx": "ca05cb7a2e666ae30cffc69d3341f0a2586311e302e6118097d2ab31629dbba8",
+    "HDFC_monthly_hdfc_technology_fund_31_october_2026_2026-10.xlsx": "c2e5c126acfcec3165732aaa6fb53894174d8ee788deeb039ec7fce07c37b1ca",
+    "HDFC_monthly_hdfc_transportation_and_logistics_fund_31_october_2026_2026-10.xlsx": "54992fee06d73cafc629dc4d8e7fd7d2c527fb797c13306002cea3ba9803dd40",
+    "HDFC_monthly_hdfc_ultra_short_term_fund_31_october_2026_2026-10.xlsx": "03e605d4112bcab5bc0b20ab266c703b3a99ba6c80a6ef56b18783fba13d77fb",
+    "HDFC_monthly_hdfc_ultra_short_to_short_term_fund_31_october_2026_2026-10.xlsx": "2e2ddbe3cde9f82588bee18e333b212f7df97a1e5ff741f6839788912dc4f95c",
+    "HDFC_monthly_hdfc_value_fund_31_october_2026_2026-10.xlsx": "2fc97268c7dd5eb18316e61a8f79355598c097952b7e9f357d60ad22da864041",
+    "HDFC_multi_cap_fund_2026-10.xlsx": "f62ea3515595d5b9313d47d34666c03553d36a6b19135dc2efe0cf4bf15a9663",
+    "HDFC_small_cap_fund_2026-10.xlsx": "ca05cb7a2e666ae30cffc69d3341f0a2586311e302e6118097d2ab31629dbba8",
+    "ICICI_monthly_portfolio_2026-10.zip": "3516af523457037984407ea60b3eac20983ac4440d4fb13982b43bd4f1386b9d",
+    "ICICI_september_2026_2026-09.xlsx": "068736912873b86266e64117b9a0c6f91f3a37db268b5426c1bea555fa1baea4",
+    "MOTILAL_monthly_portfolio_2026-09.xlsx": "a8f6e99afd435b3dff96ea13d69c2da09bab064beb552bb017f5dfc1a16b8e38",
+    "MOTILAL_monthly_portfolio_2026-10.xlsx": "ae402466ee38a45b43f161d802753d17fbfcea1ab76cfa82f8b9decce4af76f3",
+    "NAVAll.txt": "3a9f3b8df1234129121bfb27ba1ee5ac567cbfd66c2da284282d71cae6428628",
+    "NIPPON_d_ownload_2026-09.xlsx": "f919d37560e3e697d7c1ba8eb49be25eb8c0a4cadc7dfeb7fbb79a300c168521",
+    "NIPPON_monthly_portfolio_2026-10.xls": "b977e274f58608b800a6b8333df4d2f621ed3679e9a5bb0ee906414157cab111",
+    "PPFAS_monthly_portfolio_2026-10.xls": "dd0f3e14c29d3f37df1248058a0663d0d11d2654fca5459463e1dc4f8460beb1",
+    "SBI_monthly_portfolio_2026-10.xlsx": "3561f640a28a09e947b9bcd3516b7680a59a3849226b27d4d8023fcf2fddbf7f"
+  },
+  "row_counts": {
+    "fund_master": 159,
+    "plan_isins": 872,
+    "holdings": 316,
+    "ter": 312,
+    "nav_history": 79185,
+    "aliases": 3
+  },
+  "quality_summary": {
+    "hard_fail": 0,
+    "warn": 153,
+    "passed": 12
+  },
+  "benchmark": {
+    "scheme_id": "BENCH_NIFTY50_HDFC_DG",
+    "amfi_code": "119063",
+    "name": "HDFC Nifty 50 Index Fund - Direct Plan - Growth Option"
+  },
+  "fingerprint": "1743f8f5eb7ff336",
+  "run_id": "2026-09-20261125T193022Z-1743f8",
+  "log": {
+    "run_id": "2026-09-20261125T193022Z-1743f8",
+    "month": "2026-09",
+    "universe": {
+      "navall_rows": 14481,
+      "equity_rows_raw": 3832,
+      "debt_index_rows_excluded": 435,
+      "equity_rows": 3397,
+      "with_growth_isin": 701,
+      "with_aum": 687,
+      "watchlist_added": 8,
+      "portfolios_found": 177,
+      "selected": 158,
+      "plan_rows": 872,
+      "amc_counts": {
+        "ICICI": 47,
+        "SBI": 37,
+        "HDFC": 36,
+        "NIPPON": 30,
+        "PPFAS": 3,
+        "MOTILAL": 2,
+        "BANDHAN": 1,
+        "MIRAE": 1,
+        "TATA": 1
+      },
+      "global_benchmark_hint": true
+    },
+    "discovery": {
+      "ICICI": {
+        "discovered": 8
+      },
+      "SBI": {
+        "discovered": 0
+      },
+      "HDFC": {
+        "discovered": 1,
+        "downloaded": 1,
+        "cached": 0,
+        "failed": 0
+      },
+      "NIPPON": {
+        "discovered": 38
+      },
+      "PPFAS": {
+        "discovered": 0
+      },
+      "MOTILAL": {
+        "discovered": 0,
+        "cached": 1
+      },
+      "BANDHAN": {
+        "discovered": 0,
+        "cached": 1
+      }
+    },
+    "cross_file_duplicate_rows_dropped": 0,
+    "alias": {
+      "disclosure_schemes": 78,
+      "matched": 3,
+      "unmatched": 75,
+      "match_rate_pct": 3.8
+    },
+    "parse": {
+      "ICICI": {
+        "files": 1,
+        "parsed": 0,
+        "duplicate_files_skipped": 0,
+        "notes": [
+          "ICICI_september_2026_2026-09.xlsx: BadZipFile: File is not a zip file"
+        ]
+      },
+      "SBI": {
+        "files": 0,
+        "parsed": 0,
+        "duplicate_files_skipped": 0,
+        "notes": []
+      },
+      "HDFC": {
+        "files": 1,
+        "parsed": 0,
+        "duplicate_files_skipped": 0,
+        "notes": []
+      },
+      "NIPPON": {
+        "files": 1,
+        "parsed": 0,
+        "duplicate_files_skipped": 0,
+        "notes": [
+          "NIPPON_d_ownload_2026-09.xlsx: ValueError: invalid literal for int() with base 10: 'RiskParameter_product'"
+        ]
+      },
+      "PPFAS": {
+        "files": 0,
+        "parsed": 0,
+        "duplicate_files_skipped": 0,
+        "notes": []
+      },
+      "MOTILAL": {
+        "files": 1,
+        "parsed": 1,
+        "duplicate_files_skipped": 0,
+        "notes": []
+      },
+      "BANDHAN": {
+        "files": 1,
+        "parsed": 1,
+        "duplicate_files_skipped": 0,
+        "notes": []
+      }
+    },
+    "stocks": {
+      "distinct_isins": 305,
+      "raw_spellings": 305,
+      "multi_name_isins": 0,
+      "pct_multi_name": 0.0
+    },
+    "aggregated_duplicate_isins": 0,
+    "ter": {
+      "source_rows": 4350,
+      "mapped_rows": 312,
+      "matched_schemes": 156,
+      "universe_coverage_pct": 98.7
+    },
+    "nav": {
+      "rows": 79185,
+      "codes": 159,
+      "fetch_errors": 0
+    },
+    "quality": {
+      "hard_fail": 0,
+      "warn": 153,
+      "passed": 12
+    }
+  }
+}

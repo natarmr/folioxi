@@ -1,11 +1,11 @@
 {
   "month": "2026-10",
-  "generated_at": "2026-11-24T20:27:00+00:00",
-  "run_id": "2026-10-20261124T202509Z-688ceb",
+  "generated_at": "2026-11-25T19:54:39+00:00",
+  "run_id": "2026-10-20261125T195314Z-88de2c",
   "totals": {
     "hard_fail": 0,
-    "warn": 5,
-    "passed": 462
+    "warn": 1,
+    "passed": 468
   },
   "checks": [
     {
@@ -2793,6 +2793,36 @@
     },
     {
       "scope": "scheme",
+      "scheme_id": "INF179KC1AR9",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 98.79,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1AR9",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF179KC1AR9",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
       "scheme_id": "INF179K01BB8",
       "check": "weight_sum",
       "level": "hard",
@@ -4563,6 +4593,16 @@
     },
     {
       "scope": "scheme",
+      "scheme_id": "INF247L01999",
+      "check": "row_drift",
+      "level": "warn",
+      "status": "pass",
+      "value": 0.0,
+      "threshold": "+/-30% vs previous month",
+      "detail": "current=34 previous=34"
+    },
+    {
+      "scope": "scheme",
       "scheme_id": "INF247L01CW5",
       "check": "weight_sum",
       "level": "hard",
@@ -4590,6 +4630,16 @@
       "value": 0,
       "threshold": "0 < weight_pct <= 100",
       "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF247L01CW5",
+      "check": "row_drift",
+      "level": "warn",
+      "status": "pass",
+      "value": 0.0,
+      "threshold": "+/-30% vs previous month",
+      "detail": "current=22 previous=22"
     },
     {
       "scope": "scheme",
@@ -4622,44 +4672,14 @@
       "detail": "zero or negative weights are dropped before validation"
     },
     {
-      "scope": "run",
-      "scheme_id": "INF200KA11W9",
-      "check": "coverage_ter",
+      "scope": "scheme",
+      "scheme_id": "INF194KB1AL4",
+      "check": "row_drift",
       "level": "warn",
-      "status": "warn",
-      "value": false,
-      "threshold": "",
-      "detail": "no TER row mapped to this portfolio"
-    },
-    {
-      "scope": "run",
-      "scheme_id": "INF109KA1TX4",
-      "check": "coverage_ter",
-      "level": "warn",
-      "status": "warn",
-      "value": false,
-      "threshold": "",
-      "detail": "no TER row mapped to this portfolio"
-    },
-    {
-      "scope": "run",
-      "scheme_id": "INF179KC1AR9",
-      "check": "coverage_holdings",
-      "level": "warn",
-      "status": "warn",
-      "value": false,
-      "threshold": "",
-      "detail": "no holdings rows in curated output"
-    },
-    {
-      "scope": "run",
-      "scheme_id": "INF179KC1AR9",
-      "check": "coverage_ter",
-      "level": "warn",
-      "status": "warn",
-      "value": false,
-      "threshold": "",
-      "detail": "no TER row mapped to this portfolio"
+      "status": "pass",
+      "value": 0.0269,
+      "threshold": "+/-30% vs previous month",
+      "detail": "current=267 previous=260"
     },
     {
       "scope": "run",
@@ -4683,18 +4703,6 @@
     }
   ],
   "exceptions": [
-    {
-      "scheme_id": "INF109KA1TX4",
-      "reason": "no TER row mapped to this portfolio"
-    },
-    {
-      "scheme_id": "INF179KC1AR9",
-      "reason": "no holdings rows in curated output"
-    },
-    {
-      "scheme_id": "INF200KA11W9",
-      "reason": "no TER row mapped to this portfolio"
-    },
     {
       "scheme_id": "INF204KC1FO4",
       "reason": "no holdings rows in curated output"

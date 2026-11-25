@@ -1,0 +1,2291 @@
+{
+  "month": "2026-09",
+  "generated_at": "2026-11-25T19:52:59+00:00",
+  "run_id": "2026-09-20261125T193022Z-1743f8",
+  "totals": {
+    "hard_fail": 0,
+    "warn": 153,
+    "passed": 12
+  },
+  "checks": [
+    {
+      "scope": "run",
+      "scheme_id": "",
+      "check": "contract_holdings",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "fundface.contract.validate_dataset('holdings')",
+      "detail": "official contract validator"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "",
+      "check": "nav_cadence",
+      "level": "hard",
+      "status": "pass",
+      "value": {
+        "dates": 252,
+        "median_gap_days": 1.0
+      },
+      "threshold": ">=200 distinct NAV dates and median gap <=7 days in trailing 365 days",
+      "detail": "trailing 365 days ending 2026-09-30; expected daily trading series"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF247L01999",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 96.71,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF247L01999",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF247L01999",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF247L01CW5",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 99.29,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF247L01CW5",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF247L01CW5",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF194KB1AL4",
+      "check": "weight_sum",
+      "level": "hard",
+      "status": "pass",
+      "value": 87.01,
+      "threshold": "80.0..105.0 pct of NAV",
+      "detail": "equity-like % of NAV; residual is cash/debt/derivatives"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF194KB1AL4",
+      "check": "isin_format",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+      "detail": "12-character stock ISIN"
+    },
+    {
+      "scope": "scheme",
+      "scheme_id": "INF194KB1AL4",
+      "check": "positive_weight",
+      "level": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 < weight_pct <= 100",
+      "detail": "zero or negative weights are dropped before validation"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF879O01019",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01608",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01CR2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01HY3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01BL4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01AF8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01489",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01180",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01562",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01323",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01370",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01362",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01305",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KA1RZ8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01T28",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01BE2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1RE6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01431",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01495",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KA1RT1",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01574",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1Q80",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01560",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA15E8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01KZ8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01222",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1BV9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01613",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01BZ4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01PI0",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1O90",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01BB8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01GK4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01464",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01537",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01506",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01BU5",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1GL9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA1473",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1IF7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01IF1",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1097",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01BI0",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01968",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01GB3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01AV5",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01GE7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA11W9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA11W9",
+      "check": "coverage_ter",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no TER row mapped to this portfolio"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01LA9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1092",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC15W9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01AN2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01AE0",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01426",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC19S9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01927",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01406",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1LG4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1GE9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KA1TX4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KA1TX4",
+      "check": "coverage_ter",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no TER row mapped to this portfolio"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01BC0",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01271",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1159",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF879O01092",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1AR9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1AR9",
+      "check": "coverage_ter",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no TER row mapped to this portfolio"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01446",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01214",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1290",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01CT2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1BJ4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01VS4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1F67",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC19J8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01E35",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01IE3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1U27",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KB12W7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1YA0",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1HL7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1JL3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1BL9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1472",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01VR6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KB15Z3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1EB5",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC17X3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC17B9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1BR7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1AD3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01AQ4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179K01GF8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA1V76",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K1A211",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K1A377",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC19Y7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1GX4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC19H2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KB17W7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1BN6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1D69",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA13P9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01415",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K01BB5",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1HF9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1N75",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1DD2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1W25",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1550",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA17O3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200K01339",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1AX7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1279",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA18Z7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1GR6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204K01IM6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF879O01365",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KB19Y8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109K1A393",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KA12G2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1Z89",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1357",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC1U84",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1GF1",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1GD6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1IB6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC18C5",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1FF3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1EH1",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1CB9",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1CX2",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1IN1",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1BZ0",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1IP6",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC10E8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1FO4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1654",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KA1SH3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1787",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1GH7",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA13Y1",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC15U3",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC17I4",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1415",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1CB8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC13J1",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF204KC1BV8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF179KC1IL5",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KA1A48",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF200KB1530",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "INF109KC10X8",
+      "check": "coverage_holdings",
+      "level": "warn",
+      "status": "warn",
+      "value": false,
+      "threshold": "",
+      "detail": "no holdings rows in curated output"
+    },
+    {
+      "scope": "run",
+      "scheme_id": "BENCH_NIFTY50_HDFC_DG",
+      "check": "coverage_benchmark",
+      "level": "hard",
+      "status": "pass",
+      "value": true,
+      "threshold": "",
+      "detail": "benchmark NAV series present"
+    }
+  ],
+  "exceptions": [
+    {
+      "scheme_id": "INF109K01415",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01431",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01464",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01506",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01613",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01AF8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01AN2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01AV5",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01BB5",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01BI0",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01BL4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01BU5",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01BZ4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01E35",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01IF1",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K01PI0",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K1A211",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K1A377",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109K1A393",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KA1TX4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KB17W7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC10E8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC10X8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC13J1",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC15U3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC15W9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC17B9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC17I4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC17X3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC18C5",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC19H2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC19J8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC19S9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC19Y7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1D69",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1F67",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1GE9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1LG4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1N75",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1O90",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1Q80",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1RE6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1U27",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1U84",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1W25",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1YA0",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF109KC1Z89",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01426",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01574",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01608",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01BB8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01BE2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01CR2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01GF8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01KZ8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179K01LA9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KA1RT1",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KA1RZ8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1AR9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1AX7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1BJ4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1BN6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1BR7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1BV9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1BZ0",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1CB9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1EB5",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1FF3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1GD6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1GF1",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1GH7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1GL9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1GR6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1GX4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1HF9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1HL7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1IB6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1IF7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1IL5",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1IN1",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1IP6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF179KC1JL3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01180",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01214",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01222",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01271",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01305",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01339",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01362",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01370",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01446",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01495",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01537",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01560",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01BC0",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01CT2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01T28",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01VR6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200K01VS4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA11W9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA13P9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA13Y1",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA1473",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA15E8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA17O3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA18Z7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA1A48",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KA1V76",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1092",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1159",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1290",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1357",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1415",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1472",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1530",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1654",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1787",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF200KB1AD3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01323",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01406",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01489",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01562",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01927",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01968",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01AE0",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01AQ4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01GB3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01GE7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01GK4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01HY3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01IE3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204K01IM6",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KA12G2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KA1SH3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KB12W7",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KB15Z3",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KB19Y8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1097",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1279",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1550",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1BL9",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1BV8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1CB8",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1CX2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1DD2",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1EH1",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF204KC1FO4",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF879O01019",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF879O01092",
+      "reason": "no holdings rows in curated output"
+    },
+    {
+      "scheme_id": "INF879O01365",
+      "reason": "no holdings rows in curated output"
+    }
+  ],
+  "replaced_from_previous": [],
+  "hard_failed_schemes": [],
+  "levels": {
+    "weight_sum": "hard",
+    "isin_format": "hard",
+    "duplicate_isin": "hard_unless_aggregated",
+    "contract_holdings": "hard",
+    "positive_weight": "hard",
+    "row_drift": "warn",
+    "coverage_holdings": "warn",
+    "coverage_ter": "warn",
+    "coverage_nav": "warn",
+    "coverage_benchmark": "hard",
+    "nav_cadence": "hard"
+  },
+  "thresholds": {
+    "weight_sum": "80.0..105.0 pct of NAV",
+    "isin_format": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+    "duplicate_isin": "aggregated by sum before validation",
+    "row_drift": "+/-30% vs previous month",
+    "contract_holdings": "fundface.contract.validate_dataset('holdings')",
+    "positive_weight": "0 < weight_pct <= 100",
+    "nav_cadence": ">=200 distinct NAV dates and median gap <=7 days in trailing 365 days"
+  }
+}

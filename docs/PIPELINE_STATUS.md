@@ -1,6 +1,9 @@
 # Pipeline status — Track A
 
-Month curated: **2026-10** (latest available). Contract: **v1.0** frozen
+Months curated: **2026-10** (complete) and **2026-09** (partial smoke run: only
+the two manually supplied Bandhan/Motilal disclosures; five AMCs' September
+files are JS-rendered and not discoverable headlessly — see `manual_steps.txt`).
+Contract: **v1.0** frozen
 (`docs/CONTRACT.md`, tag `contract-v1.0`). Review branch: **`track-a/pipeline-data`**;
 the earlier self-authored-contract work is preserved on `backup/track-a-precontract`.
 
@@ -62,7 +65,9 @@ in `stock_names.csv`, and `holdings.canonical_name` uses the canonical choice.
 
 From `data/curated/2026-10/quality_report.json`:
 
-- Hard failures: **0**; warnings: **5**; passed checks: **462**.
+- Hard failures: **0**; warnings: **1**; passed checks: **468**.
+  The only remaining warning is `INF204KC1FO4` Nippon India MNC Fund: its
+  disclosure sheet is genuinely absent from Nippon's October workbook.
 - Replaced from previous month: 0 (this is the first curated month).
 - Warnings: 4 coverage gaps across 3 schemes — HDFC Yield Fund and Nippon MNC
   Fund have no disclosure sheet (holdings + TER), plus 2 TER-only gaps.
