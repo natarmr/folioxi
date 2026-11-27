@@ -12,7 +12,7 @@
 
 [![Card design preview](https://img.shields.io/badge/CARD-preview-F3D688?style=for-the-badge)](web/card-preview.html)
 
-[Design preview](web/card-preview.html) · [Methodology](web/app/methodology/page.tsx) · [Scoring rules](docs/SCORING.md)
+[Design preview](web/card-preview.html) · [Methodology & scoring rules](docs/SCORING.md)
 
 </div>
 
@@ -32,8 +32,8 @@ npm run dev          # http://127.0.0.1:3000
 ```
 
 The **SCOUT SAMPLE** button renders a synthetic, PII-free card without a PDF.
-For the full methodology — including what we *cannot* calculate — open
-`/methodology` in the app or read [docs/SCORING.md](docs/SCORING.md).
+For the full methodology — including what we *cannot* calculate — read
+[docs/SCORING.md](docs/SCORING.md).
 
 |  |  |
 | --- | --- |
