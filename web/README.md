@@ -1,4 +1,48 @@
-# fundface card (static, local-only)
+# FolioXI card
+
+## v2 front-end (browser-only)
+
+The card is a static Next.js app. A CAS PDF is read by `pdf.js`, parsed and
+scored in the browser by `lib/cas`, `lib/ingest` and `lib/engine`, then rendered
+after the PII gate. There is **no server route, no PDF upload, no storage, no
+account and no login**. The password is held in component state for the tab and
+cleared after a successful parse. Reference data ships as a same-origin static
+bundle in `public/reference/latest.json` (exported from the frozen contract by
+`scripts/export_web_reference.py`).
+
+```powershell
+cd D:\code\gitcas\web
+npm install
+npm run dev          # http://127.0.0.1:3000
+```
+
+`npm run build`, `npm run typecheck` and `npm run check:privacy` verify it. The
+privacy gate fails the build if a POST path, storage API, cookie access or
+telemetry beacon reappears in `app/`, `components/` or `lib/`.
+The **SCOUT SAMPLE** button uses `public/sample-result.json` (synthetic). The
+password field has a show/hide toggle; after a drop, the intake area shows a
+live step-by-step status ("loading reference data", "reading PDF", "extracting
+transactions", "matching and scoring") and a final line with the measured parse
+time and fund/transaction counts. Loading a saved Result JSON is a small
+secondary link, not the main flow.
+
+`HoloPlayerCard` caches the captured foil image in memory per `Result`, so the
+report view reuses the intake page's capture instead of re-rendering a plain
+card. While a first capture is in flight the component shows a sized shimmer
+placeholder, never the unstyled fallback card.
+
+Prism lives in `components/Prism.tsx` (`components/Prism.css`), mounted behind
+the report in `components/ReportView.tsx`; its colour bands come from
+`lib/tiers.ts`. DotField (`components/DotField.tsx` + `.css`) is the interactive
+green-to-gold dot background on the intake page in `app/page.tsx`. HoloCard
+(`components/HoloCard.tsx` + `.css`) gives the generated card a gold foil finish;
+`components/HoloPlayerCard.tsx` captures the real PlayerCard to an image (via
+`html-to-image`) so the foil follows the actual scores, falling back to the plain
+card if capture fails. `components/LatticeLoader.tsx` + `.css` show the timed
+"Parsing CAS" state while the local engine works. Card geometry is in
+`components/PlayerCard.tsx`, styles in `app/globals.css`.
+
+## Static card (previous, still present)
 
 A dependency-free HTML/CSS/JS player card for an engine `Result`. It never
 makes network calls and never uploads a CAS file.

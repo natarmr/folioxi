@@ -1,5 +1,10 @@
 # Deployment notes (v1)
 
+> **v2 direction (2026-11-26):** this local-first path is being replaced by a
+> static website that parses the CAS entirely in the browser — no `/api/analyze`,
+> no server-side Python, no storage, no accounts. See `docs/V2_PLAN.md`. The
+> notes below describe the current v1 deployment.
+
 ## What is actually deployed
 
 The v1 card is a **static frontend**. There is no application server, database

@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": false,
+    "declaration": false,
+    "outDir": "C:/Users/ramra/AppData/Local/Temp/opencode/fundface-parity"
+  },
+  "include": ["lib/engine/**/*.ts", "lib/ingest/**/*.ts", "lib/cas/**/*.ts"],
+  "exclude": ["lib/cas/index.ts"]
+}

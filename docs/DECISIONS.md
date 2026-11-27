@@ -234,3 +234,28 @@ Running log: decision, why, alternatives rejected. Update in place; newest at bo
 - **Why:** no GitHub remote exists here, so a hosted-runner probe cannot be run. The
   workflow records HTTP status from every run; fallback is a self-hosted runner or
   local schedule. No evasion is attempted.
+
+## 2026-11-26 — v2 is a website: PDF in, card + report out, nothing stored
+- **Why:** the product cannot ask people to clone a repo or install Python. The
+  whole path (CAS parse → engine → card → report) must run in the browser.
+- **Rejected:** any installed companion or local Python backend behind the site;
+  that makes v2 a failure, not a fallback.
+- **Gate:** browser output must match the Python oracle field-for-field on a real
+  CAMS and a real CDSL/NSDL statement before any UI work is built on it.
+
+## 2026-11-26 — No accounts, no auth, no persistence in v2
+- **Why:** user decision; "take PDF, make card + report" is the entire goal.
+  Hosting accounts or storing user data would break the founding privacy premise.
+- **Rejected:** cloud accounts, login, saved-card history, `localStorage` /
+  `sessionStorage` / IndexedDB / cookies, service-worker data caches, telemetry.
+  A user-triggered PNG/report download is an output, not app state.
+
+## 2026-11-26 — v2 coverage uses additive 1.x changes, not contract 2.0
+- **Why:** `fund_master.amc` is an unconstrained `str`, so new AMCs are new rows;
+  `holdings.instrument_type` is a `Literal`, so debt/demat go into **new**
+  datasets rather than being pushed into `holdings`. No unit, key or nullability
+  change is needed.
+- **Rejected:** 2.0, renaming/reinterpreting columns, adding debt rows to
+  `holdings`, synthetic holdings for NAV-only products.
+- **Process:** proposals live in `docs/V2_CONTRACT_PROPOSALS.md`; the contract
+  owner applies accepted entries. No frozen file was edited to write them.

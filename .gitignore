@@ -38,3 +38,6 @@ Thumbs.db
 .idea/
 .env
 *.local
+
+# Local security-audit run artifacts (not part of the deliverable)
+security_audit/

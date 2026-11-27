@@ -1,0 +1,15 @@
+{
+  "latest": "latest.json",
+  "months": [
+    "2026-10"
+  ],
+  "row_counts": {
+    "fund_master": 159,
+    "plan_isins": 872,
+    "holdings": 12304,
+    "ter": 318,
+    "nav_history": 79475,
+    "aliases": 154
+  },
+  "bytes": 7780008
+}

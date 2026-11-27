@@ -43,3 +43,43 @@ Scaffold + docs + first commit; raw data for 5 AMCs, NAVAll and TER (or an expli
 list of what is missing and why); EDA on every fetched file; two joins with numbers;
 smoke-test overlap; `docs/EDA_REPORT.md`; devlogs per phase; all committed. No product
 code beyond EDA utilities.
+
+## v2 — in (locked 2026-11-26)
+
+See `docs/V2_PLAN.md` for the phases and gates.
+
+- A **static website**: pick a CAS PDF, enter its password in the page, get a
+  six-stat card and a report. Parsing and scoring happen **in the browser**;
+  nothing is uploaded and nothing is stored.
+- **No accounts, no auth, no login, no persistence** — no server-side or
+  browser-side storage, no saved cards or history. A user-triggered card image
+  / report download is an output, not app state.
+- Same six stats, archetypes and honesty rules as v1; percentiles computed
+  against a shipped static cohort distribution, never live user data.
+- **Additive 1.x contract changes only**, proposed in
+  `docs/V2_CONTRACT_PROPOSALS.md` and applied by the contract owner: wider AMC
+  coverage ranked by real-CAS frequency, plus debt/hybrid and demat data in
+  new datasets (the `holdings` equity-only rule is unchanged).
+- Shareable card image and static methodology / SEO pages from public data.
+
+## v2 — out
+
+- Any server-side CAS handling, any POST of a PDF, a local installed companion,
+  a repo checkout requirement, or a Python backend behind the site — in-browser
+  parsing is a hard requirement, not a preference.
+- Accounts, authentication, cloud storage, browser storage of any user data,
+  telemetry.
+- Buy/sell advice; fuzzy auto-accepted scheme matches; synthetic holdings for
+  NAV-only products; proxy/IP evasion; the GPL/AGPL `mupdf` extra.
+- Contract 2.0: no column removal/rename, unit or key change.
+
+## v2 success criteria
+
+1. **Privacy:** a browser network harness proves zero POSTs and zero requests
+   carrying PDF bytes, a password or holding data; no storage APIs are used.
+2. **Correctness:** one real CAMS and one CDSL/NSDL statement parse in the
+   browser and every `Result` field matches the Python oracle.
+3. **Coverage:** ≥90% of schemes in the target CAS set join to reference data,
+   measured on real statements and rechecked each month.
+4. **Shape:** card + report generated without an account, without a server and
+   without anything leaving the device.

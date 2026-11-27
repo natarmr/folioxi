@@ -12,7 +12,9 @@ frozen v1 contract, monthly data pipeline, six-stat engine, real-CAS ingest
 are built and tested. See [SCORING.md](docs/SCORING.md) for every formula and
 [ENGINE.md](docs/ENGINE.md) for the engine interface.
 
-- [Scope](docs/SCOPE.md) — what v1 includes and how success is measured
+- [Scope](docs/SCOPE.md) — what v1 includes, plus the locked v2 scope
+- [v2 plan](docs/V2_PLAN.md) — phases, gates and the in-browser parsing spike
+- [v2 contract proposals](docs/V2_CONTRACT_PROPOSALS.md) — additive 1.x only, awaiting owner approval
 - [Architecture](docs/ARCHITECTURE.md) — intended components and data flow
 - [Contract](docs/CONTRACT.md) — dataset shapes and change rules
 - [Data sources](docs/DATA_SOURCES.md) — where data comes from, licences, caveats

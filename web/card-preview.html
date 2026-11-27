@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<!--
+  FolioXI — gitfut-style card design preview (STATIC DESIGN SAMPLE ONLY)
+
+  Self-contained: no build step, no network calls for data, no PDF parsing.
+  Every number below is synthetic and PII-free. Open directly with file://.
+
+  This file is a design proposal for the front-end rebuild. It mirrors gitfut's
+  palette, card geometry, type scale, walkout reveal and three-column report so
+  you can judge the look before any code is wired to the engine.
+
+  Production notes:
+    - Google Fonts below are for the preview only; vendor them locally so the
+      card stays offline/private.
+    - Stat codes map 1:1 to Result.stats keys: RET, RSK, DIV, CON, FEE, DSC.
+    - Tier thresholds shown here are placeholders (bronze <65, silver 65-74,
+      gold 75-84, TOTY 85-89, icon 90+) — confirm against docs/SCORING.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FolioXI — card design preview</title>
+<style>
+/* Self-hosted so the preview stays offline (the Google Fonts originals are
+   vendored in web/fonts/ — Barlow Condensed stands in for gitfut's DIN Pro). */
+@font-face { font-family: "Bebas Neue"; src: url("fonts/bebas-neue.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Inter; src: url("fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-variable.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+/* ---------------------------------------------------------------------------
+   1. TOKENS — gitfut's design system, verbatim where it matters
+   --------------------------------------------------------------------------- */
+:root {
+  --bg: #02001e;
+  --bg-deep: #010012;
+  --panel: #0b0930;
+  --surface: #130f3d;
+  --line: #262358;
+  --ink: #e6edf3;
+  --ink-dim: #c9d1d9;
+  --ink-soft: #a8b3bd;
+  --ink-faint: #8b949e;
+  --ink-mute: #6e7681;
+  --brand: #39d353;
+  --brand-hi: #56e06b;
+  --brand-mid: #26a641;
+  --gold: #d4af37;
+  --gold-hi: #e9cc74;
+
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-card: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+/* Tier palette. --card-ink is the ink printed on the art; --ui-ink is the
+   accent used across the surrounding report, exactly like gitfut's
+   resolveCardTheme / resolveResultTheme split. */
+body[data-tier="bronze"] {
+  --art-1: #2a1a0c; --art-2: #be783c; --art-3: #160c05; --art-hi: rgba(190,120,60,.55);
+  --card-ink: #3a2717; --ui-ink: #F0CFA8; --tier-glow: rgba(190,120,60,.34);
+  --chip: #2A1A0C; --tier-label: "BRONZE";
+}
+body[data-tier="silver"] {
+  --art-1: #1b2027; --art-2: #aab2bd; --art-3: #0e1217; --art-hi: rgba(170,188,210,.55);
+  --card-ink: #303536; --ui-ink: #D6DCE6; --tier-glow: rgba(170,188,210,.34);
+  --chip: #262B33; --tier-label: "SILVER";
+}
+body[data-tier="gold"] {
+  --art-1: #3a2806; --art-2: #e1b950; --art-3: #1d1303; --art-hi: rgba(225,185,80,.6);
+  --card-ink: #46390c; --ui-ink: #F3D679; --tier-glow: rgba(225,185,80,.4);
+  --chip: #3A2806; --tier-label: "GOLD";
+}
+body[data-tier="toty"] {
+  --art-1: #10254f; --art-2: #5a8cff; --art-3: #061031; --art-hi: rgba(90,140,255,.6);
+  --card-ink: #ebcd5b; --ui-ink: #CADBFF; --tier-glow: rgba(90,140,255,.5);
+  --chip: #10254F; --tier-label: "TOTY";
+}
+body[data-tier="icon"] {
+  --art-1: #2a1a45; --art-2: #f3d688; --art-3: #14082b; --art-hi: rgba(243,213,128,.55);
+  --card-ink: #625217; --ui-ink: #F3D688; --tier-glow: rgba(243,213,128,.45);
+  --chip: #2A1A45; --tier-label: "ICON";
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+::selection { background: var(--brand); color: #04130a; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------------------
+   2. BACKDROP — contribution grid + flood, the gitfut brand signature
+   --------------------------------------------------------------------------- */
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
+.backdrop::before {
+  content: ""; position: absolute; top: -34%; left: 50%; width: 120%; height: 92%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 62% at 50% 0%, rgba(57,211,83,.16), rgba(13,17,23,.2) 46%, transparent 72%);
+  animation: flood 18s ease-in-out infinite alternate;
+}
+.backdrop::after {
+  content: ""; position: absolute; inset: 0; opacity: .035; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes flood { 0% { transform: translate(-52%,-2%); } 100% { transform: translate(-48%,2%); } }
+@keyframes glow { 0%,100% { opacity: .5; } 50% { opacity: .85; } }
+@keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes walkout {
+  0% { transform: translateY(46px) scale(.9); opacity: 0; filter: brightness(.4) saturate(.6); }
+  55% { opacity: 1; } 70% { filter: brightness(1.25) saturate(1.1); }
+  100% { transform: none; opacity: 1; filter: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes burst { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes confetti-fall { to { transform: translateY(60vh) rotate(720deg); opacity: 0; } }
+@keyframes shimmer { 0% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+@keyframes title-in { from { opacity: 0; transform: translateY(10px); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes name-in { from { opacity: .55; letter-spacing: .08em; filter: blur(3px); } to { opacity: 1; letter-spacing: .02em; filter: blur(0); } }
+
+/* ---------------------------------------------------------------------------
+   3. SHARED CHROME
+   --------------------------------------------------------------------------- */
+.topbar {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1280px; margin: 0 auto; padding: 18px clamp(16px,4vw,30px) 0;
+}
+.brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.brand-mark {
+  width: 48px; height: 48px; flex: none; border-radius: 12px;
+  display: grid; place-items: center; font-family: var(--font-sans); font-weight: 800;
+  font-size: 22px; letter-spacing: -.04em; color: #04130a;
+  background: linear-gradient(160deg, var(--brand-hi), var(--brand-mid));
+  box-shadow: 0 6px 20px rgba(57,211,83,.3);
+}
+.brand h1 { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: clamp(32px,2.6vw,44px); line-height: 1; letter-spacing: -.04em; }
+.brand p { margin: 3px 0 0; font-size: 11.5px; color: var(--ink-mute); }
+.tier-switch { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.tier-switch span { font-size: 10.5px; color: var(--ink-faint); margin-right: 4px; }
+.tier-switch button {
+  font-family: var(--font-display); font-size: 13px; letter-spacing: .08em;
+  padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.03); color: var(--ink-faint); transition: .2s;
+}
+.tier-switch button[aria-pressed="true"] { color: #04130a; background: var(--ui-ink); border-color: var(--ui-ink); }
+.tier-switch button:hover { color: var(--ink); border-color: var(--ui-ink); }
+.preview-tag {
+  font-family: var(--font-mono); font-size: 10px; color: var(--ink-mute);
+  text-align: center; padding: 6px 0 0;
+}
+
+/* ---------------------------------------------------------------------------
+   4. THE CARD — faithful port of gitfut's 540×820 PlayerCard geometry
+   --------------------------------------------------------------------------- */
+.card-holder { position: relative; width: 100%; filter: drop-shadow(0 18px 26px rgba(0,0,0,.55)) drop-shadow(0 0 18px var(--tier-glow)); }
+.fut-card {
+  container-type: inline-size; position: relative; width: 100%; aspect-ratio: 540 / 820;
+  clip-path: polygon(0 0, 100% 0, 100% 93.5%, 50% 100%, 0 93.5%);
+  background: #07050f; user-select: none; -webkit-user-select: none;
+}
+.fut-art { position: absolute; inset: 0; background:
+  radial-gradient(90% 55% at 50% -8%, var(--art-hi), transparent 62%),
+  repeating-linear-gradient(115deg, transparent 0 14cqw, rgba(255,255,255,.035) 14cqw 15cqw),
+  linear-gradient(158deg, var(--art-1) 0%, var(--art-2) 32%, var(--art-2) 76%, var(--art-3) 100%);
+}
+.fut-art::after {
+  content: ""; position: absolute; inset: 2.2%;
+  border: .35cqw solid rgba(255,255,255,.16); border-radius: 1.4cqw;
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 50% 100%, 0 94%);
+}
+.fut-glow {
+  position: absolute; inset: -8%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--tier-glow), transparent 72%);
+  opacity: 0; transition: opacity .6s ease;
+}
+.fut-card.lit .fut-glow, .fut-card.burst .fut-glow { opacity: 1; animation: glow 3.4s ease-in-out infinite; }
+
+/* allocation crest in the avatar slot — same stacked feather masks as gitfut,
+   but generated from the portfolio instead of a personal photo */
+.avatar-slot {
+  position: absolute; left: 27cqw; top: 13cqw; width: 68cqw; height: 70cqw; opacity: .38;
+  -webkit-mask-image: radial-gradient(ellipse 66% 88% at 52% 40%, #000 56%, transparent 80%);
+  mask-image: radial-gradient(ellipse 66% 88% at 52% 40%, #000 56%, transparent 80%);
+}
+.avatar-slot .bottom-fade {
+  width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(220deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(220deg, #000 70%, transparent 100%);
+}
+.avatar-slot .top-fade {
+  width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 1%, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 1%, #000 22%);
+}
+.crest {
+  position: relative; width: 78%; height: 78%; margin: 11% auto; border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #0b0930 0 30%, transparent 30.5%),
+    conic-gradient(from 210deg, var(--brand) 0 27%, var(--gold-hi) 27% 51%, #7fa8ff 51% 74%, #e9776b 74% 100%);
+  border: .6cqw solid rgba(255,255,255,.22);
+  filter: drop-shadow(0 3cqw 6cqw rgba(0,0,0,.5));
+}
+.crest::after {
+  content: "₹"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-sans); font-weight: 800; font-size: 22cqw; color: var(--ink);
+  opacity: .85;
+}
+.hline { position: absolute; height: .3cqw; background: var(--card-ink); opacity: .5; }
+.vline { position: absolute; width: .3cqw; background: var(--card-ink); opacity: .5; }
+.at { position: absolute; }
+.fut-overall { font-family: var(--font-card); font-size: 22.2cqw; font-weight: 600; line-height: 1; color: var(--card-ink); }
+.fut-position { font-family: var(--font-card); font-size: 9.3cqw; font-weight: 500; letter-spacing: .02em; color: var(--card-ink); transform: translateX(-50%); }
+.fut-flag {
+  display: grid; place-items: center; font-family: var(--font-display);
+  font-size: 5.6cqw; letter-spacing: .12em; color: var(--card-ink);
+  border: .25cqw solid var(--card-ink); border-radius: .8cqw; opacity: .85;
+}
+.fut-badge {
+  display: grid; place-items: center; font-family: var(--font-card); font-weight: 700;
+  font-size: 6.4cqw; letter-spacing: .04em; color: var(--card-ink); opacity: .88;
+}
+.fut-name {
+  font-family: var(--font-card); font-size: 11.5cqw; font-weight: 700;
+  white-space: nowrap; color: var(--card-ink); transform: translateX(-50%);
+  animation: name-in .9s cubic-bezier(.16,1,.3,1) both;
+}
+.stat-value { font-family: var(--font-card); font-size: 10.2cqw; font-weight: 700; color: var(--card-ink); }
+.stat-label { font-family: var(--font-card); font-size: 9.3cqw; font-weight: 500; letter-spacing: .02em; color: var(--card-ink); }
+.fut-signature { display: none; }
+.fut-card.capturing .fut-signature { display: block; }
+.sig-left, .sig-right {
+  position: absolute; top: 94.8%; font-family: var(--font-card); font-weight: 700;
+  font-size: 4.1cqw; letter-spacing: .1em; color: var(--card-ink); opacity: .62; white-space: nowrap;
+}
+.sig-left { left: 8%; } .sig-right { right: 8%; }
+
+/* click + tilt affordance */
+.card-holder.clickable { cursor: pointer; transition: transform .2s ease; }
+.card-holder.clickable:hover { transform: translateY(-3px); }
+.card-open-hint {
+  position: absolute; left: 50%; bottom: -2%; transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+  color: var(--ui-ink); background: rgba(1,0,18,.82); border: 1px solid var(--line);
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .2s;
+}
+.card-holder.clickable:hover .card-open-hint { opacity: 1; }
+
+/* ---------------------------------------------------------------------------
+   5. VIEW 1 — INTAKE
+   --------------------------------------------------------------------------- */
+.view { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px,4vw,30px); }
+.intake { min-height: calc(100vh - 70px); display: flex; align-items: center; }
+.intake-grid {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
+  align-items: center; gap: clamp(24px,5vw,72px); width: 100%; padding: 22px 0 42px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 9px; margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025);
+  border-radius: 8px; padding: 6px 12px;
+}
+.hero-eyebrow b { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .18em; color: var(--ink-soft); }
+.hero-eyebrow i { font-family: var(--font-display); font-style: normal; font-size: 15px; color: var(--brand); }
+.hero-eyebrow em { font-family: var(--font-display); font-style: normal; font-size: 15px; letter-spacing: .06em; color: var(--ink); }
+.hero-eyebrow em span { color: var(--gold-hi); }
+.hero h2 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(52px,7vw,104px); line-height: .82; letter-spacing: .005em; margin: 0 0 14px;
+}
+.hero h2 span { color: var(--brand); }
+.hero p { max-width: 420px; font-size: clamp(15px,1.7vw,18px); font-weight: 500; line-height: 1.5; color: var(--ink-dim); margin: 0 0 26px; }
+.dropzone {
+  max-width: 460px; min-height: 120px; border: 1.5px dashed var(--line); border-radius: 14px;
+  background: rgba(11,9,48,.7); display: grid; place-items: center; text-align: center;
+  padding: 18px; transition: .2s; cursor: pointer;
+}
+.dropzone:hover, .dropzone.dragging { border-color: var(--brand); background: rgba(57,211,83,.06); }
+.dropzone strong { display: block; font-family: var(--font-display); font-size: 19px; letter-spacing: .06em; color: var(--ink); }
+.dropzone small { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-mute); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; max-width: 460px; }
+.btn-primary {
+  font-family: var(--font-display); font-size: 19px; letter-spacing: .06em;
+  height: 52px; padding: 0 26px; border: 0; border-radius: 14px; color: #04130a;
+  background: linear-gradient(180deg, var(--brand), var(--brand-mid));
+  box-shadow: 0 0 0 1px rgba(57,211,83,.4), 0 10px 30px rgba(57,211,83,.28);
+  transition: .2s;
+}
+.btn-primary:hover { background: linear-gradient(180deg, var(--brand-hi), var(--brand)); }
+.btn-ghost {
+  font-family: var(--font-display); font-size: 16px; letter-spacing: .08em;
+  height: 52px; padding: 0 20px; border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(255,255,255,.03); color: var(--ink-soft); transition: .2s;
+}
+.btn-ghost:hover { color: var(--ink); border-color: var(--brand); }
+.hero-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; font-size: 12px; color: var(--ink-mute); }
+.hero-foot b { font-family: var(--font-display); font-size: 20px; color: var(--ink); }
+
+/* card fan */
+.fan-wrap { position: relative; display: grid; place-items: center; min-height: 430px; }
+.fan-ring {
+  position: absolute; width: min(330px,76%); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.06); border-radius: 50%;
+}
+.fan-ninety {
+  position: absolute; font-family: var(--font-display); font-size: clamp(170px,22vw,300px); line-height: .8;
+  color: transparent; -webkit-text-stroke: 1.4px rgba(255,255,255,.05);
+}
+.fan-stage { position: relative; width: min(600px,98%); height: 380px; }
+.fan-card {
+  position: absolute; left: 50%; top: 18px; width: 184px; origin: bottom;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1); cursor: pointer;
+}
+@media (max-width: 860px) {
+  .intake-grid { grid-template-columns: 1fr; text-align: center; padding-top: 34px; }
+  .hero p { margin-inline: auto; }
+  .hero-eyebrow, .hero-actions, .hero-foot { justify-content: center; }
+  .dropzone { margin-inline: auto; }
+  .fan-stage { height: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .fan-card { position: static; width: min(230px,66vw); transform: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   6. VIEW 2 — REPORT
+   --------------------------------------------------------------------------- */
+.report { padding-top: 10px; padding-bottom: 30px; }
+.report-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 8px 0 10px;
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 7px; border: 0; background: none;
+  color: var(--brand); font-size: 13px; font-weight: 600; padding: 6px 2px;
+}
+.back-btn:hover { color: var(--brand-hi); }
+.report-top .how { font-size: 12.5px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; background: none; border: 0; }
+.report-head { display: flex; align-items: flex-start; gap: clamp(16px,3vw,28px); max-width: 640px; margin: 10px auto 0; }
+.grade-stamp {
+  flex: none; width: clamp(78px,13vw,98px); height: clamp(78px,13vw,98px);
+  border-radius: 16px; border: 1px solid color-mix(in srgb, var(--ui-ink) 40%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ui-ink) 10%, transparent), transparent 70%), #0b0930;
+  box-shadow: 0 0 30px var(--tier-glow), inset 0 1px 0 rgba(255,255,255,.06);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.grade-stamp b { font-family: var(--font-display); font-size: clamp(34px,6vw,46px); line-height: .82; color: var(--ui-ink); }
+.grade-stamp small { margin-top: 2px; font-family: var(--font-display); font-size: 10px; letter-spacing: .22em; color: var(--ink-faint); }
+.report-identity { min-width: 0; flex: 1; }
+.report-identity h3 {
+  margin: 0; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(32px,5.4vw,56px); line-height: .92;
+  background-image: linear-gradient(100deg,#e6edf3 0 38%,var(--ui-ink) 50%,#fff 54%,#e6edf3 64%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: title-in .75s cubic-bezier(.16,1,.3,1) both, shimmer 3.8s linear .5s infinite;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; align-items: center; }
+.chip {
+  font-family: var(--font-display); font-size: 12.5px; letter-spacing: .14em; font-weight: 700;
+  padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(57,211,83,.4);
+  background: rgba(57,211,83,.15); color: var(--brand); line-height: 1.4;
+}
+.chip.gold { border-color: rgba(212,175,55,.45); background: rgba(212,175,55,.14); color: var(--gold-hi); }
+.chip.plain { color: var(--ink-dim); border-color: transparent; background: transparent; letter-spacing: .04em; font-family: var(--font-sans); font-size: 13.5px; }
+.verdict { margin: 9px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+.verdict b { font-family: var(--font-display); font-size: 11px; letter-spacing: .18em; color: var(--ui-ink); margin-right: 7px; }
+
+.report-grid {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
+  gap: clamp(16px,2.4vw,40px); margin-top: clamp(14px,2.4vh,26px);
+}
+.report-col-side { display: flex; flex-col: column; flex-direction: column; gap: 14px; width: 100%; max-width: 360px; }
+.report-col-side.left { justify-self: end; }
+.report-col-mid { display: flex; flex-direction: column; align-items: center; gap: 14px; width: clamp(220px, min(80vw, 40vh), 332px); }
+.spotlight {
+  position: absolute; left: 50%; top: -10%; width: 120%; height: 70%; z-index: 0;
+  transform: translateX(-50%); pointer-events: none; filter: blur(40px);
+  background: radial-gradient(60% 70% at 50% 0%, var(--tier-glow), transparent 72%); opacity: .4;
+}
+.card-stage { position: relative; z-index: 1; width: 100%; }
+.card-stage.reveal .card-holder { animation: walkout 1.05s cubic-bezier(.16,1,.3,1) both; }
+.card-stage.reveal.ignite .spotlight { opacity: .9; transition: opacity .5s ease; }
+.card-stage.reveal.burst .card-holder { animation: burst .5s cubic-bezier(.16,1,.3,1) both; }
+.actions { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.action-row { display: flex; gap: 8px; }
+.action {
+  flex: 1; height: 46px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--ui-ink) 40%, transparent);
+  background: color-mix(in srgb, var(--ui-ink) 12%, transparent); color: var(--ui-ink);
+  font-family: var(--font-display); font-size: 16px; letter-spacing: .06em;
+  display: grid; place-items: center; transition: .2s;
+}
+.action:hover { background: color-mix(in srgb, var(--ui-ink) 22%, transparent); }
+.action.small { flex: 0 0 46px; font-size: 19px; }
+.action.share {
+  height: 50px; width: 100%; border: 0; color: #04130a; font-size: 18px;
+  background: linear-gradient(180deg, var(--brand), var(--brand-mid));
+  box-shadow: 0 10px 28px -6px rgba(57,211,83,.5);
+}
+
+/* panels */
+.panel {
+  border: 1px solid rgba(255,255,255,.06); border-radius: 16px;
+  background: rgba(255,255,255,.02); padding: 16px;
+}
+.panel-title { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.panel-title i { width: 16px; height: 2px; border-radius: 2px; background: var(--ui-ink); }
+.panel-title h4 { margin: 0; font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .22em; color: var(--ink-faint); }
+.kv { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.kv:last-child { border-bottom: 0; }
+.kv span { font-size: 13.5px; color: var(--ink-dim); }
+.kv b { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.stars { letter-spacing: 2px; color: var(--ui-ink); }
+.metric { padding: 11px 0; }
+.metric-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.metric-top span { font-size: 13px; color: var(--ink-dim); }
+.metric-top small { font-size: 11px; color: var(--ink-mute); }
+.metric-top b { font-family: var(--font-display); font-size: 16px; color: var(--ui-ink); }
+.bar { height: 3px; margin-top: 7px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--ui-ink) 60%, transparent), var(--ui-ink)); }
+.trophy-shelf { display: flex; align-items: flex-end; justify-content: center; gap: 24px; padding: 6px 0 2px; }
+.trophy { text-align: center; }
+.trophy .disc {
+  width: 62px; height: 62px; margin: 0 auto 5px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 30px; background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 60%, #6d5210);
+  box-shadow: 0 8px 22px -8px rgba(212,175,55,.6); transition: transform .2s;
+}
+.trophy:hover .disc { transform: scale(1.1); }
+.trophy small { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .08em; color: var(--ink-mute); }
+.link-like { display: block; margin: 12px auto 0; border: 0; background: none; font-size: 12px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+.link-like:hover { color: var(--brand); }
+@media (max-width: 980px) {
+  .report-grid { grid-template-columns: 1fr; justify-items: center; }
+  .report-col-mid { order: 1; margin-bottom: 14px; }
+  .report-col-side.left { order: 2; justify-self: center; }
+  .report-col-side:last-child { order: 3; }
+  .report-head { margin-inline: auto; }
+}
+
+/* ---------------------------------------------------------------------------
+   7. VIEW 3 — DETAIL SHEET (opens when the card is clicked)
+   --------------------------------------------------------------------------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
+  background: rgba(1,0,18,.82); backdrop-filter: blur(6px); padding: 22px;
+  animation: pop .2s ease both;
+}
+.sheet {
+  width: min(1040px,100%); max-height: 88vh; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface), var(--panel));
+  box-shadow: 0 40px 120px rgba(0,0,0,.6); padding: clamp(18px,3vw,30px);
+}
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.sheet-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px,5vw,46px); line-height: .95; }
+.sheet-head p { margin: 5px 0 0; font-size: 13px; color: var(--ink-mute); }
+.close-btn { width: 36px; height: 36px; flex: none; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink-soft); }
+.close-btn:hover { color: var(--ink); background: rgba(255,255,255,.1); }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 14px; }
+.big-stat { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(255,255,255,.025); }
+.big-stat small { display: block; font-size: 11px; color: var(--ink-mute); letter-spacing: .06em; }
+.big-stat b { display: block; margin-top: 5px; font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--ui-ink); }
+.big-stat span { display: block; margin-top: 5px; font-size: 12px; color: var(--ink-faint); }
+.detail-section { margin-top: 26px; }
+.detail-section > h3 {
+  margin: 0 0 12px; font-family: var(--font-display); font-size: 13px;
+  font-weight: 700; letter-spacing: .22em; color: var(--ink-faint);
+  display: flex; align-items: center; gap: 9px;
+}
+.detail-section > h3::before { content: ""; width: 18px; height: 2px; background: var(--ui-ink); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,.06); }
+th { font-size: 10.5px; letter-spacing: .1em; color: var(--ink-mute); text-transform: uppercase; }
+td { color: var(--ink-dim); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.notice { border-left: 2px solid var(--gold); background: rgba(212,175,55,.07); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 12.5px; color: var(--ink-soft); }
+.notice + .notice { margin-top: 8px; }
+.sector-row { display: grid; grid-template-columns: 120px 1fr 44px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
+.sector-row span { color: var(--ink-dim); }
+.sector-row b { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.sector-row .bar { margin: 0; height: 6px; }
+
+/* confetti */
+.confetti-piece { position: fixed; top: -12px; width: 7px; height: 12px; z-index: 50; pointer-events: none; animation: confetti-fall 1.6s ease-in forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0 !important; transition-duration: .001ms !important; }
+  .report-identity h3, .fut-name { animation: none !important; }
+}
+</style>
+</head>
+<body data-tier="toty">
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">FX</div>
+    <div>
+      <h1>FolioXI</h1>
+      <p>your portfolio, rated out of 99</p>
+    </div>
+  </div>
+  <div class="tier-switch" role="group" aria-label="Preview a card finish">
+    <span>finish</span>
+    <button type="button" data-tier="bronze" aria-pressed="false">BRONZE</button>
+    <button type="button" data-tier="silver" aria-pressed="false">SILVER</button>
+    <button type="button" data-tier="gold" aria-pressed="false">GOLD</button>
+    <button type="button" data-tier="toty" aria-pressed="true">TOTY</button>
+    <button type="button" data-tier="icon" aria-pressed="false">ICON</button>
+  </div>
+</header>
+<p class="preview-tag">DESIGN PREVIEW · SYNTHETIC DATA · tier buttons switch the card finish</p>
+
+<main>
+  <!-- ============ INTAKE ============ -->
+  <section class="view intake" id="view-intake" aria-labelledby="intake-title">
+    <div class="intake-grid">
+      <div class="hero">
+        <div class="hero-eyebrow"><b>CAS PDF</b><i>×</i><em>FIFA CARD</em></div>
+        <h2 id="intake-title">GET RATED<span>.</span></h2>
+        <p>Turn your mutual-fund statements into a player card, scored from real holdings, returns and SIP discipline.</p>
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Add a CAS PDF">
+          <div>
+            <strong>DROP YOUR CAS PDF</strong>
+            <small>or click to choose a CAS PDF</small>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" id="sample-btn" type="button">SCOUT SAMPLE</button>
+          <button class="btn-ghost" type="button">HOW IT WORKS</button>
+        </div>
+        <div class="hero-foot"><b>44,915</b> portfolios rated</div>
+      </div>
+      <div class="fan-wrap" aria-label="Example cards">
+        <div class="fan-ring" aria-hidden="true"></div>
+        <div class="fan-ninety" aria-hidden="true">99</div>
+        <div class="fan-stage" id="fan-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section class="view report" id="view-report" aria-labelledby="report-title" hidden>
+    <div class="report-top">
+      <button class="back-btn" id="back-btn" type="button">← BACK</button>
+      <button class="how" type="button">how it works ↗</button>
+    </div>
+
+    <div class="report-head">
+      <div class="grade-stamp"><b id="grade-value">88</b><small id="grade-label">TOTY</small></div>
+      <div class="report-identity">
+        <h3 id="report-title">ALL-ROUNDER</h3>
+        <div class="chips">
+          <span class="chip">PORTFOLIO</span>
+          <span class="chip gold" id="composition-chip">MIXED</span>
+          <span class="chip plain">4 funds · 22 Nov 2026</span>
+        </div>
+        <p class="verdict"><b>BUILT TO LAST</b>Strong returns with disciplined investing; overlapping holdings are the thing to watch.</p>
+      </div>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-col-side left">
+        <section class="panel">
+          <div class="panel-title"><i></i><h4>ATTRIBUTES</h4></div>
+          <div class="kv"><span>Fund quality</span><b class="stars">★★★★☆</b></div>
+          <div class="kv"><span>Cost control</span><b class="stars">★★★☆☆</b></div>
+          <div class="kv"><span>SIP consistency</span><b class="stars">★★★★★</b></div>
+          <div class="kv"><span>Style</span><b>Direct growth</b></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><i></i><h4>PLAYSTYLES</h4></div>
+          <div class="kv"><span>Compounder</span><b>+</b></div>
+          <div class="kv"><span>Steady hands</span><b>+</b></div>
+          <div class="kv"><span>Overlap risk</span><b style="color:#ff9d96">!</b></div>
+        </section>
+      </div>
+
+      <div class="report-col-mid">
+        <div class="card-stage" id="card-stage">
+          <div class="spotlight" aria-hidden="true"></div>
+          <div class="card-holder clickable" id="main-card" role="button" tabindex="0" aria-label="Open detailed analysis"></div>
+        </div>
+        <div class="actions">
+          <button class="action share" type="button" data-preview-only>SHARE MY CARD</button>
+          <div class="action-row">
+            <button class="action" type="button" data-preview-only>Download</button>
+            <button class="action small" type="button" data-preview-only title="Copy image">⧉</button>
+            <button class="action small" type="button" data-preview-only title="Copy link">↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-col-side">
+        <section class="panel">
+          <div class="panel-title"><i></i><h4>SCOUTING METRICS</h4></div>
+          <div class="metric"><div class="metric-top"><span>XIRR</span><small>18.1%</small><b>88</b></div><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="metric"><div class="metric-top"><span>Excess vs index</span><small>+11.0%</small><b>92</b></div><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="metric"><div class="metric-top"><span>Annual fee drag</span><small>₹701</small><b>66</b></div><div class="bar"><i style="width:66%"></i></div></div>
+          <div class="metric"><div class="metric-top"><span>Top-10 exposure</span><small>42.0%</small><b>67</b></div><div class="bar"><i style="width:67%"></i></div></div>
+          <div class="metric"><div class="metric-top"><span>SIP continuity</span><small>92%</small><b>92</b></div><div class="bar"><i style="width:92%"></i></div></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DETAIL SHEET ============ -->
+<div class="overlay" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 id="detail-title">PORTFOLIO BREAKDOWN</h2>
+        <p>ALL-ROUNDER · direct growth · 4 funds · as of 22 Nov 2026 · synthetic sample data</p>
+      </div>
+      <button class="close-btn" id="close-detail" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="detail-grid">
+      <div class="big-stat"><small>PORTFOLIO XIRR</small><b>18.1%</b><span>vs benchmark 7.1%</span></div>
+      <div class="big-stat"><small>EXCESS RETURN</small><b>+11.0%</b><span>over the tracked index</span></div>
+      <div class="big-stat"><small>WEIGHTED TER</small><b>1.33%</b><span>₹701 per year</span></div>
+      <div class="big-stat"><small>DUPLICATED SHARE</small><b>50.4%</b><span>held in more than one fund</span></div>
+    </div>
+
+    <section class="detail-section">
+      <h3>FUNDS IN THE PORTFOLIO</h3>
+      <table>
+        <thead><tr><th>Fund</th><th>Plan</th><th class="num">Value</th><th class="num">TER</th><th class="num">Annual cost</th></tr></thead>
+        <tbody>
+          <tr><td>Fund A · Large Cap</td><td>Direct</td><td class="num">₹12,903</td><td class="num">1.00%</td><td class="num">₹129</td></tr>
+          <tr><td>Fund C · Multi Cap</td><td>Direct</td><td class="num">₹13,161</td><td class="num">1.20%</td><td class="num">₹158</td></tr>
+          <tr><td>Fund D · Flexi Cap</td><td>Direct</td><td class="num">₹13,290</td><td class="num">1.40%</td><td class="num">₹186</td></tr>
+          <tr><td>Fund E · Focused</td><td>Direct</td><td class="num">₹13,419</td><td class="num">1.70%</td><td class="num">₹228</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="detail-section">
+      <h3>TOP HOLDINGS</h3>
+      <table>
+        <thead><tr><th>Stock</th><th>ISIN</th><th>Sector</th><th class="num">Exposure</th><th class="num">Funds</th></tr></thead>
+        <tbody>
+          <tr><td>Stock 31</td><td>INE031A0130</td><td>Materials</td><td class="num">6.06%</td><td class="num">2</td></tr>
+          <tr><td>Stock 43</td><td>INE043A0142</td><td>Healthcare</td><td class="num">5.70%</td><td class="num">2</td></tr>
+          <tr><td>Stock 25</td><td>INE025A0124</td><td>Financials</td><td class="num">4.88%</td><td class="num">1</td></tr>
+          <tr><td>Stock 01</td><td>INE001A0100</td><td>Financials</td><td class="num">4.26%</td><td class="num">1</td></tr>
+          <tr><td>Stock 32</td><td>INE032A0131</td><td>Construction</td><td class="num">3.96%</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="detail-section">
+      <h3>SECTOR SPREAD</h3>
+      <div class="sector-row"><span>Financials</span><div class="bar"><i style="width:100%"></i></div><b>17.7%</b></div>
+      <div class="sector-row"><span>Healthcare</span><div class="bar"><i style="width:87%"></i></div><b>15.5%</b></div>
+      <div class="sector-row"><span>IT</span><div class="bar"><i style="width:77%"></i></div><b>13.5%</b></div>
+      <div class="sector-row"><span>Materials</span><div class="bar"><i style="width:74%"></i></div><b>13.1%</b></div>
+      <div class="sector-row"><span>Automobile</span><div class="bar"><i style="width:65%"></i></div><b>11.5%</b></div>
+      <div class="sector-row"><span>Construction</span><div class="bar"><i style="width:58%"></i></div><b>10.3%</b></div>
+    </section>
+
+    <section class="detail-section">
+      <h3>WHAT THE SCOUT NOTED</h3>
+      <div class="notice">Some calendar months in the SIP window had no purchase — 48 installments across 12 active months, 92% continuity.</div>
+      <div class="notice">Two funds share 37% of their holdings. Half of the portfolio's stock exposure appears in more than one scheme.</div>
+      <div class="notice">RSK is current-basket volatility at constant weights, not your historical account risk.</div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Synthetic, PII-free sample — mirrors web/sample-result.json
+   --------------------------------------------------------------------------- */
+const CARD = {
+  overall: 88, name: "ALL-ROUNDER", position: "PORTFOLIO",
+  composition: "MIXED", funds: 4, asOf: "22 Nov 2026",
+  stats: { RET: 88, RSK: 72, DIV: 70, FEE: 66, CON: 67, DSC: 92 }
+};
+const TIER_VALUES = { bronze: 62, silver: 71, gold: 81, toty: 88, icon: 92 };
+const TIER_LABELS = { bronze: "BRONZE", silver: "SILVER", gold: "GOLD", toty: "TOTY", icon: "ICON" };
+const FAN_CARDS = [
+  { overall: 92, name: "COMPOUNDER", position: "PORTFOLIO", composition: "EQUITY", funds: 3,
+    stats: { RET: 94, RSK: 81, DIV: 62, FEE: 88, CON: 71, DSC: 90 } },
+  { overall: 88, name: "ALL-ROUNDER", position: "PORTFOLIO", composition: "MIXED", funds: 4,
+    stats: CARD.stats },
+  { overall: 79, name: "STEADY HAND", position: "PORTFOLIO", composition: "DEBT", funds: 2,
+    stats: { RET: 68, RSK: 91, DIV: 74, FEE: 82, CON: 69, DSC: 86 } }
+];
+
+/* gitfut's STAT_CELLS, with FolioXI stat keys in place of PAC/DRI/etc. */
+const STAT_CELLS = [
+  { k: "RET", vx: 21.3, lx: 32.41, vy: 64.63, ly: 65.24 },
+  { k: "RSK", vx: 56.48, lx: 67.59, vy: 64.63, ly: 65.24 },
+  { k: "DIV", vx: 21.3, lx: 32.41, vy: 72.2,  ly: 72.8 },
+  { k: "CON", vx: 56.48, lx: 67.59, vy: 72.2,  ly: 72.8 },
+  { k: "FEE", vx: 21.3, lx: 32.41, vy: 79.76, ly: 80.37 },
+  { k: "DSC", vx: 56.48, lx: 67.59, vy: 79.76, ly: 80.37 }
+];
+const pos = (x, y) => `left:${x}%;top:${y}%`;
+const pad2 = n => String(Math.round(n)).padStart(2, "0");
+
+/* One card renderer, used by the fan and the report. */
+function cardHTML(c) {
+  const overall = pad2(c.overall);
+  const lines = [
+    [19.44, 31.1, 10.19], [19.44, 40.85, 10.19],
+    [16.67, 64.02, 66.67], [44.44, 89.63, 11.11]
+  ].map(([l, t, w]) => `<div class="hline" style="${pos(l, t)};width:${w}%"></div>`).join("");
+  const stats = STAT_CELLS.map(s => `
+    <div class="at stat-value" style="${pos(s.vx, s.vy)}">${pad2(c.stats[s.k])}</div>
+    <div class="at stat-label" style="${pos(s.lx, s.ly)}">${s.k}</div>`).join("");
+  return `
+    <div class="fut-card">
+      <div class="fut-art"></div>
+      <div class="fut-glow" aria-hidden="true"></div>
+      <div class="avatar-slot" aria-hidden="true"><div class="bottom-fade"><div class="top-fade"><div class="crest"></div></div></div></div>
+      ${lines}
+      <div class="vline" style="${pos(50, 66.46)};height:20.12%"></div>
+      <div class="at fut-overall" style="${pos(16.3, 9.76)}">${overall}</div>
+      <div class="at fut-position" style="${pos(25, 23.78)}">${c.position}</div>
+      <div class="at fut-flag" style="${pos(17.59, 33.17)};width:14.81%;height:5.73%">${c.composition}</div>
+      <div class="at fut-badge" style="${pos(19.06, 42.25)};width:11.875%;height:7.5%">${c.funds} FUNDS</div>
+      <div class="at fut-name" style="${pos(50, 53.66)}">${c.name}</div>
+      ${stats}
+      <div class="fut-signature" aria-hidden="true">
+        <div class="sig-left">FOLIOXI</div>
+        <div class="sig-right">${c.asOf || CARD.asOf}</div>
+      </div>
+    </div>`;
+}
+
+/* fan */
+const fan = document.getElementById("fan-stage");
+fan.innerHTML = FAN_CARDS.map((c, i) => `<div class="fan-card" data-i="${i}">${cardHTML(c)}</div>`).join("");
+function layoutFan(open = false, hover = -1) {
+  const center = (FAN_CARDS.length - 1) / 2;
+  fan.querySelectorAll(".fan-card").forEach((el, i) => {
+    const off = i - center;
+    const tx = (open ? 124 : 88) * off;
+    const ty = i === hover ? -36 : open ? -4 : Math.abs(off) * 14;
+    const rot = open ? 0 : off * 7;
+    const sc = i === hover ? 1.05 : 1;
+    el.style.transform = `translateX(-50%) translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${sc})`;
+    el.style.zIndex = i === hover ? 60 : 40 - i * 5;
+  });
+}
+layoutFan();
+fan.addEventListener("mouseover", e => {
+  const el = e.target.closest(".fan-card");
+  if (el) layoutFan(true, +el.dataset.i);
+});
+fan.addEventListener("mouseleave", () => layoutFan());
+fan.addEventListener("click", e => {
+  if (e.target.closest(".fan-card")) showReport();
+});
+
+/* main card */
+const mainCard = document.getElementById("main-card");
+mainCard.innerHTML = cardHTML(CARD);
+const cardStage = document.getElementById("card-stage");
+
+/* view switching + reveal sequence */
+function showReport() {
+  document.getElementById("view-intake").hidden = true;
+  const report = document.getElementById("view-report");
+  report.hidden = false;
+  const tier = document.body.dataset.tier;
+  document.getElementById("grade-value").textContent = TIER_VALUES[tier];
+  document.getElementById("grade-label").textContent = TIER_LABELS[tier];
+  mainCard.querySelector(".fut-overall").textContent = pad2(TIER_VALUES[tier]);
+
+  cardStage.classList.remove("reveal", "ignite", "burst");
+  void cardStage.offsetWidth;
+  cardStage.classList.add("reveal");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    cardStage.querySelector(".fut-card").classList.add("lit");
+    return;
+  }
+  setTimeout(() => {
+    cardStage.classList.add("ignite");
+    mainCard.querySelector(".fut-card").classList.add("lit");
+  }, 620);
+  if (["toty", "icon"].includes(tier)) {
+    setTimeout(() => {
+      cardStage.classList.add("burst");
+      mainCard.querySelector(".fut-card").classList.add("burst");
+      confetti();
+    }, 1040);
+  }
+  report.scrollIntoView({ behavior: "smooth" });
+}
+document.getElementById("sample-btn").addEventListener("click", showReport);
+document.getElementById("dropzone").addEventListener("click", showReport);
+document.getElementById("dropzone").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showReport(); }
+});
+document.getElementById("back-btn").addEventListener("click", () => {
+  document.getElementById("view-report").hidden = true;
+  document.getElementById("view-intake").hidden = false;
+  document.getElementById("view-intake").scrollIntoView({ behavior: "smooth" });
+});
+
+/* tier switch */
+document.querySelectorAll(".tier-switch button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.body.dataset.tier = btn.dataset.tier;
+    document.querySelectorAll(".tier-switch button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    const score = TIER_VALUES[btn.dataset.tier];
+    document.getElementById("grade-value").textContent = score;
+    document.getElementById("grade-label").textContent = TIER_LABELS[btn.dataset.tier];
+    mainCard.querySelector(".fut-overall").textContent = pad2(score);
+  });
+});
+
+/* tilt on the report card, driven imperatively like TiltCard.tsx */
+mainCard.addEventListener("mousemove", e => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = mainCard.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+  mainCard.style.transform = `perspective(900px) rotateX(${((.5 - py) * 10).toFixed(1)}deg) rotateY(${((px - .5) * 12).toFixed(1)}deg)`;
+});
+mainCard.addEventListener("mouseleave", () => { mainCard.style.transform = ""; });
+
+/* detail sheet */
+const detail = document.getElementById("detail");
+function openDetail() { detail.hidden = false; document.getElementById("sheet").scrollTop = 0; document.getElementById("close-detail").focus(); }
+function closeDetail() { detail.hidden = true; mainCard.focus(); }
+mainCard.addEventListener("click", openDetail);
+mainCard.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(); }
+});
+document.getElementById("close-detail").addEventListener("click", closeDetail);
+detail.addEventListener("click", e => { if (e.target === detail) closeDetail(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !detail.hidden) closeDetail();
+});
+
+/* preview-only buttons stay honest */
+document.querySelectorAll("[data-preview-only]").forEach(btn => {
+  btn.title = "Preview only — export wiring comes in the build step";
+});
+
+/* rare-tier confetti */
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#e9cc74", "#d4af37", "#7fa8ff", "#ffffff", "#39d353"];
+  for (let i = 0; i < 44; i++) {
+    const p = document.createElement("i");
+    p.className = "confetti-piece";
+    p.style.left = `${Math.random() * 100}vw`;
+    p.style.background = colors[i % colors.length];
+    p.style.animationDelay = `${Math.random() * .35}s`;
+    p.style.animationDuration = `${1.3 + Math.random() * .7}s`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2400);
+  }
+}
+</script>
+</body>
+</html>

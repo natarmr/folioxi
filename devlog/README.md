@@ -32,3 +32,9 @@ prefixed `A-`, Track B entries `B-`; earlier entries are the scoping/EDA phase.
 | 2026-11-22 | [B-10 — One function, one schema, and an API I kept optional](B-10-interface-and-api.md) |
 | 2026-11-22 | [B-11 — The tests that let me sleep, and the gap I cannot close alone](B-11-tests-and-privacy.md) |
 | 2026-11-23 | [B-12 — Closing the fee gap after Track A finished](B-12-closing-the-fee-gap.md) |
+| 2026-11-26 | [V-01 — Scoping v2 as a website that never sees your CAS](2026-11-26-v2-scope.md) |
+| 2026-11-27 | [V-02 — v2 Phase 1: can a browser read a CAS?](2026-11-27-v2-spike.md) |
+| 2026-11-27 | [V-03 — v2 Phase 1: three ports and a matching transaction tape](2026-11-27-v2-port-progress.md) |
+| 2026-11-27 | [V-04 — v2 card is now browser-only](2026-11-27-v2-browser-card.md) |
+| 2026-11-28 | [V-05 — Removing the v2 caveats](2026-11-28-caveat-sweep.md) |
+| 2026-11-28 | [V-06 — Removing the card-open flash](2026-11-28-card-flash.md) |

@@ -27,7 +27,7 @@ def test_analyze_returns_result_json():
     response = client.post("/analyze", json=_payload())
     assert response.status_code == 200
     body = response.json()
-    assert body["schema_version"] == "1.0"
+    assert body["schema_version"] == "1.1"
     assert 0 <= body["overall"] <= 99
     assert "stats" in body and "analytics" in body
 
