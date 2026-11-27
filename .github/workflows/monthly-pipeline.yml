@@ -15,9 +15,6 @@ on:
         required: false
         type: string
 
-permissions:
-  contents: write
-
 concurrency:
   group: monthly-pipeline-${{ github.ref }}
   cancel-in-progress: false
@@ -25,7 +22,12 @@ concurrency:
 jobs:
   curate:
     runs-on: ubuntu-latest
+    # Keep the write token scoped to the single job that actually commits data.
+    permissions:
+      contents: write
     steps:
+      # Owner action: pin this ref to a reviewed commit SHA so the write-capable
+      # job cannot execute code that changed without source review.
       - uses: actions/checkout@v4
         with:
           ref: track-a/pipeline-data
@@ -41,12 +43,20 @@ jobs:
       - name: Resolve month
         id: month
         shell: bash
+        # Pass the untrusted dispatch input through the environment: direct
+        # ${{ }} substitution into a run: script is a shell-injection vector.
+        env:
+          MONTH_INPUT: ${{ inputs.month }}
         run: |
-          if [ -n "${{ inputs.month }}" ]; then
-            echo "value=${{ inputs.month }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "value=$(date -d 'last month' +%Y-%m)" >> "$GITHUB_OUTPUT"
+          month="$MONTH_INPUT"
+          if [ -z "$month" ]; then
+            month=$(date -d 'last month' +%Y-%m)
           fi
+          if ! [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]]; then
+            echo "Invalid month '$month': expected YYYY-MM" >&2
+            exit 1
+          fi
+          echo "value=$month" >> "$GITHUB_OUTPUT"
 
       - name: Probe AMC reachability from this runner
         shell: bash
@@ -68,7 +78,8 @@ jobs:
           cat docs/runtime/reachability.txt
 
       - name: Run pipeline
-        run: uv run pipeline run --month ${{ steps.month.outputs.value }}
+        shell: bash
+        run: uv run pipeline run --month "${{ steps.month.outputs.value }}"
 
       - name: Upload curated month
         uses: actions/upload-artifact@v4

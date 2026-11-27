@@ -327,6 +327,20 @@ def run_month(month: str = DEFAULT_MONTH, *, amc: str | None = None,
         run_id=run_id, nav_history=nav_hist,
     )
     log["quality"] = report["totals"]
+    # Scheme-level hard failures were already replaced with the previous month's
+    # rows inside validate_run. Run-level hard failures have no such remedy, so
+    # refuse to publish a curated month that failed one of them.
+    run_hard = [
+        c for c in report["checks"]
+        if c.get("scope") == "run" and c.get("status") == "fail"
+        and c.get("level") != "hard_unless_aggregated"
+    ]
+    if run_hard:
+        names = ", ".join(sorted({c["check"] for c in run_hard}))
+        raise RuntimeError(
+            f"{month}: hard validation failure(s) at run level ({names}); "
+            "curated data not written"
+        )
     # Recompute fund_master sums from the validated holdings.
     fund_master, _ = _fund_master(candidates, clean, month=month)
 

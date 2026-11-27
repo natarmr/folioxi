@@ -20,7 +20,7 @@ TER_COLUMNS = [
 ]
 NAV_COLUMNS = ["date", "amfi_code", "scheme_id", "nav", "plan", "option", "is_benchmark"]
 from fundface.pipeline.config import INTERIM, RAW
-from fundface.pipeline.io import save_raw
+from fundface.pipeline.io import save_raw, sha256, verified_raw
 
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["January", "February", "March", "April", "May", "June", "July",
@@ -92,9 +92,11 @@ def fetch_aum(month: str) -> tuple[pd.DataFrame, dict[str, str]]:
             indent=2), encoding="utf-8")
     name = f"AMFI_AAUM_schemewise_{fy_id}_{period_id}.json"
     dest = RAW / name
-    if dest.exists():
+    if dest.exists() and verified_raw(name):
         payload = json.loads(dest.read_text(encoding="utf-8"))
     else:
+        if client is None:
+            client = AMFIClient()  # cached metadata was stale or the payload was altered
         payload = retry_call(
             client.aum.average_aum_schemewise,
             fy_id=fy_id, period_id=period_id, str_type="Categorywise", mf_id=0,
@@ -146,7 +148,7 @@ def fetch_ter(month: str, fetcher: Any | None = None) -> Path:
     amfi_month = f"{mm}-{yyyy}"
     candidates = [RAW / f"AMFI_TER_{amfi_month}.xlsx", RAW / f"AMFI_TER_{month}.xlsx"]
     for path in candidates:
-        if path.exists():
+        if path.exists() and verified_raw(path.name):
             return path
     response = requests.get(
         TER_URL,
@@ -283,7 +285,12 @@ def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
                      timeout: float) -> tuple[list[dict[str, Any]], str | None]:
     """Fetch and parse one cached (scheme, window) chunk; never raise."""
     dest = cache / f"{code}_{start}_{end}.json"
-    if dest.exists():
+    digest_path = dest.with_suffix(dest.suffix + ".sha256")
+    intact = dest.exists() and (
+        not digest_path.exists()
+        or digest_path.read_text(encoding="utf-8").strip() == sha256(dest.read_bytes())
+    )
+    if intact:
         payload = json.loads(dest.read_text(encoding="utf-8"))
     else:
         try:
@@ -291,6 +298,7 @@ def _fetch_nav_chunk(client, cache: Path, code: str, start: str, end: str,
         except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the run
             return [], f"{code} {start}..{end}: {type(exc).__name__}: {exc}"
         dest.write_text(json.dumps(payload), encoding="utf-8")
+        digest_path.write_text(sha256(dest.read_bytes()), encoding="utf-8")
         if pause:
             time.sleep(pause)
 

@@ -1,17 +1,10 @@
 import type { NextConfig } from "next";
-
-// The only cross-origin call the site makes is the user-triggered export of an
-// already PII-scanned Result to the stateless card/report render service.
-const exportOrigin = new URL(
-  process.env.NEXT_PUBLIC_EXPORT_API_BASE ?? "http://127.0.0.1:8000",
-).origin;
+import { privacyCsp } from "./lib/csp";
 
 const privacyHeaders = [
   {
     key: "Content-Security-Policy",
-    // Static assets are same-origin; the export origin is added for the two
-    // download POSTs only. No storage, cookies or telemetry is used.
-    value: `default-src 'self'; connect-src 'self' ${exportOrigin}; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'none'; base-uri 'self'; form-action 'none'`,
+    value: privacyCsp(),
   },
   { key: "Referrer-Policy", value: "no-referrer" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -20,6 +13,11 @@ const privacyHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The scheduled GitHub Actions job builds a pure static site for Pages.
+  // Local development keeps the normal Next.js server and its response headers.
+  ...(process.env.STATIC_EXPORT === "1"
+    ? { output: "export" as const, images: { unoptimized: true } }
+    : {}),
   async headers() {
     return [{ source: "/:path*", headers: privacyHeaders }];
   },

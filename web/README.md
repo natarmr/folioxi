@@ -26,6 +26,13 @@ transactions", "matching and scoring") and a final line with the measured parse
 time and fund/transaction counts. Loading a saved Result JSON is a small
 secondary link, not the main flow.
 
+`/methodology` is a static "How it works & glossary" page with plain-language
+explanations, the exact scoring formulas, the overall/tier/archetype rules, a
+31-term glossary and an explicit "what we cannot calculate" section. It is
+linked from the header on the intake page and from the report view. The page is
+a five-page HUD-style interface (tabs + prev/next) so no single screen is a long
+scroll; the content data lives in `lib/methodology-data.ts`.
+
 `HoloPlayerCard` caches the captured foil image in memory per `Result`, so the
 report view reuses the intake page's capture instead of re-rendering a plain
 card. While a first capture is in flight the component shows a sized shimmer

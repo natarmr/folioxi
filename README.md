@@ -157,6 +157,7 @@ and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the rest.
 - [Decisions](docs/DECISIONS.md) — running decision log
 - [Scoring](docs/SCORING.md) / [Engine](docs/ENGINE.md) — stats and API
 - [Deployment](docs/DEPLOYMENT.md) — static card, data refresh, CI caveats
+- [Automatic refresh](docs/AUTO_REFRESH.md) — daily GitHub Actions job and the one-time GitHub/Pages setup
 - [EDA report](docs/EDA_REPORT.md) — findings from the data exploration
 - [Devlog](devlog/README.md) — build notes, written as I go
 

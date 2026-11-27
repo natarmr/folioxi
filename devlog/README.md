@@ -38,3 +38,6 @@ prefixed `A-`, Track B entries `B-`; earlier entries are the scoping/EDA phase.
 | 2026-11-27 | [V-04 — v2 card is now browser-only](2026-11-27-v2-browser-card.md) |
 | 2026-11-28 | [V-05 — Removing the v2 caveats](2026-11-28-caveat-sweep.md) |
 | 2026-11-28 | [V-06 — Removing the card-open flash](2026-11-28-card-flash.md) |
+| 2026-11-28 | [V-07 — A place for the terms and the formulas](2026-11-28-methodology-page.md) |
+| 2026-11-28 | [V-08 — HUD methodology, paginated](2026-11-28-hud-methodology.md) |
+| 2026-11-27 | [V-09 — Automatic reference refresh on GitHub Actions](2026-11-27-auto-refresh.md) |

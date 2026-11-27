@@ -1,0 +1,121 @@
+name: refresh-reference
+
+# Refreshes the PUBLIC reference data only. No CAS PDF, password or user
+# holding is ever present in this job. The published branch is force-pushed as
+# a single commit each run so the 7.8 MB bundle does not grow git history.
+on:
+  schedule:
+    - cron: '23 3 * * *'   # daily, 03:23 UTC / 08:53 IST
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Month to curate (YYYY-MM); blank = previous month'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-reference
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --frozen
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Resolve month
+        id: month
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.month }}" ]; then
+            echo "value=${{ inputs.month }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=$(date -d 'last month' +%Y-%m)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache raw disclosures
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ steps.month.outputs.value }}-${{ hashFiles('data/MANIFEST.csv') }}
+          restore-keys: |
+            raw-${{ steps.month.outputs.value }}-
+            raw-
+
+      - name: Probe runner reachability
+        shell: bash
+        run: |
+          mkdir -p docs/runtime
+          {
+            echo "run_at: $(date -u +%FT%TZ)"
+            echo "runner: GitHub-hosted ubuntu-latest"
+            for url in \
+              https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio \
+              https://www.sbimf.com/portfolios \
+              https://amc.ppfas.com/downloads/factsheet/ \
+              https://portal.amfiindia.com/spages/NAVAll.txt; do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' -A 'fundface-research/0.1' --max-time 30 "$url" || true)
+              echo "$code $url"
+            done
+          } > docs/runtime/reachability.txt
+          cat docs/runtime/reachability.txt
+
+      - name: Curate, validate and export reference bundle
+        run: uv run python scripts/refresh_reference.py --month ${{ steps.month.outputs.value }} --scheduled
+
+      - name: Upload run artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-${{ steps.month.outputs.value }}
+          path: |
+            web/public/reference/
+            data/curated/${{ steps.month.outputs.value }}/
+            docs/runtime/reachability.txt
+          if-no-files-found: error
+
+      - name: Build static site with the fresh bundle
+        working-directory: web
+        env:
+          STATIC_EXPORT: '1'
+        run: npm run build
+
+      - name: Publish static site to web-bundle branch
+        shell: bash
+        env:
+          MONTH: ${{ steps.month.outputs.value }}
+        run: |
+          set -euo pipefail
+          # A linked worktree shares .git/config, so the checkout action's
+          # credentials apply. A standalone git init would not inherit them.
+          rm -rf /tmp/fundface-pages
+          git worktree prune
+          git worktree add --detach /tmp/fundface-pages
+          cd /tmp/fundface-pages
+          git checkout --orphan pages-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -R "$GITHUB_WORKSPACE/web/out/." .
+          git config user.name "reference-bot"
+          git config user.email "reference-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Reference ${MONTH} — $(date -u +%FT%TZ)"
+          git push --force origin HEAD:web-bundle

@@ -10,6 +10,7 @@ import LatticeLoader from "@/components/LatticeLoader";
 import { safeResult } from "@/lib/pii";
 import { prismColors, tierFor } from "@/lib/tiers";
 import type { Result, StatCode } from "@/lib/types";
+import Link from "next/link";
 import { parseCasPdf } from "@/lib/cas";
 import { casDataToPortfolio, portfolioFromCdslCas } from "@/lib/ingest";
 import { analyze } from "@/lib/engine";
@@ -48,6 +49,7 @@ export default function Home() {
   const [parseStep, setParseStep] = useState("");
   const [loadedInfo, setLoadedInfo] = useState<string | null>(null);
   const bundleRef = useRef<ContractBundle | null>(null);
+  const [dataStamp, setDataStamp] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [loaderStatus, setLoaderStatus] = useState<"working" | "done" | "error" | null>(null);
   const loaderTimerRef = useRef<number | null>(null);
@@ -64,6 +66,24 @@ export default function Home() {
 
   useEffect(() => () => {
     if (loaderTimerRef.current !== null) window.clearTimeout(loaderTimerRef.current);
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/reference/index.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((index: { source_month?: string; nav_asof?: string; generated_at?: string }) => {
+        if (!alive) return;
+        const month = index.source_month ?? "?";
+        const nav = index.nav_asof ?? "?";
+        const age = index.nav_asof
+          ? Math.round((Date.now() - new Date(`${index.nav_asof}T00:00:00Z`).getTime()) / 86_400_000)
+          : null;
+        const stale = age !== null && age > 45;
+        setDataStamp(`DATA ${month} · NAV ${nav}${stale ? ` · ${age} DAYS OLD` : ""}`);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
   }, []);
 
   useEffect(() => {
@@ -243,6 +263,10 @@ export default function Home() {
             <p>every portfolio gets a rating</p>
           </div>
         </div>
+        <div className="topbar-meta">
+          {dataStamp && <span className="data-stamp">{dataStamp}</span>}
+          <Link href="/methodology" className="topbar-method">HOW IT WORKS</Link>
+        </div>
       </header>
 
       {view === "intake" ? (
@@ -292,6 +316,7 @@ export default function Home() {
                     style={{ width: "100%", padding: "13px 42px 13px 14px", fontSize: 13, boxSizing: "border-box", borderRadius: 6, border: "1px solid rgba(255,255,255,.25)", background: "rgba(0,0,0,.35)", color: "inherit" }}
                   />
                   <button
+                    className="password-eye"
                     type="button"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}

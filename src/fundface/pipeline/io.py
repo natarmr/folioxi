@@ -28,6 +28,31 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def manifest_digest(name: str) -> str | None:
+    """Last recorded sha256 for data/raw/<name>, or None if never manifested."""
+    if not MANIFEST.exists():
+        return None
+    digest: str | None = None
+    with MANIFEST.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if Path(row.get("local_path", "")).name == name:
+                digest = row.get("sha256") or None
+    return digest
+
+
+def verified_raw(name: str) -> bool:
+    """A cached raw file is reusable only if its recorded hash still matches.
+
+    Files with no manifest row (operator-supplied manual downloads) remain
+    usable, preserving the documented manual-step workflow.
+    """
+    dest = RAW / name
+    if not dest.is_file():
+        return False
+    expected = manifest_digest(name)
+    return expected is None or sha256(dest.read_bytes()) == expected
+
+
 def save_raw(name: str, data: bytes, *, source: str, url: str, notes: str = "") -> Path:
     """Write bytes under data/raw/<name>, cache on hash, append one manifest row."""
     RAW.mkdir(parents=True, exist_ok=True)

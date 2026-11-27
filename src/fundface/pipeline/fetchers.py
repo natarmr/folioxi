@@ -40,6 +40,20 @@ def clean_url(url: str) -> str:
     return urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
 
 
+def _allowed_hosts(amc_key: str, page: str) -> set[str]:
+    """Hosts we may download from: the configured disclosure page and HDFC's CDN."""
+    hosts = {urlsplit(page).netloc.lower()}
+    if amc_key == "HDFC":
+        hosts.add("files.hdfcfund.com")
+    return {h for h in hosts if h}
+
+
+def _is_allowed_href(href: str, allowed: set[str]) -> bool:
+    """Only absolute http(s) URLs on an allowlisted host are downloadable."""
+    parts = urlsplit(href)
+    return parts.scheme in {"http", "https"} and parts.netloc.lower() in allowed
+
+
 def month_tokens(month: str) -> list[str]:
     y, m = month.split("-")
     name = MONTH_NAMES[int(m) - 1]
@@ -56,9 +70,13 @@ def _cache_path(amc_key: str, month: str) -> Path:
 def discover_links(amc_key: str, month: str, fetcher: Fetcher, *, refresh: bool = False) -> list[Link]:
     """Scrape the AMC disclosure page and return monthly portfolio file links."""
     cache = _cache_path(amc_key, month)
-    if cache.exists() and not refresh:
-        return [Link(**x) for x in json.loads(cache.read_text(encoding="utf-8"))]
     page = DISCLOSURE_PAGES[amc_key]
+    allowed = _allowed_hosts(amc_key, page)
+    if cache.exists() and not refresh:
+        cached = [Link(**x) for x in json.loads(cache.read_text(encoding="utf-8"))]
+        # Re-validate cached URLs too: a stale/tampered cache must not bypass
+        # the host allowlist that fresh discovery enforces.
+        return [x for x in cached if _is_allowed_href(x.url, allowed)]
     try:
         response = fetcher.get(page)
     except Exception as exc:  # noqa: BLE001 - record and let caller continue
@@ -86,9 +104,10 @@ def discover_links(amc_key: str, month: str, fetcher: Fetcher, *, refresh: bool 
                 continue
             if href.startswith("/"):
                 href = f"{urlsplit(page).scheme}://{urlsplit(page).netloc}{href}"
-            if href.startswith("http"):
-                links.append(Link(title=text or Path(urlparse(href).path).name,
-                                  url=href, source_page=page))
+            if not _is_allowed_href(href, allowed):
+                continue
+            links.append(Link(title=text or Path(urlparse(href).path).name,
+                              url=href, source_page=page))
 
     tokens = [t.lower() for t in month_tokens(month)]
     dated = [x for x in links if any(t in (x.title + " " + x.url).lower() for t in tokens)]

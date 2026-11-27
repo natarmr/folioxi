@@ -6,6 +6,7 @@ import DetailSheet from "./DetailSheet";
 import type { Result } from "@/lib/types";
 import { inr, pct } from "@/lib/format";
 import { downloadExport, type ExportKind } from "@/lib/export";
+import Link from "next/link";
 
 type Phase = "walkout" | "settled" | "stats";
 
@@ -49,6 +50,7 @@ export default function ReportView({ result, onBack }: { result: Result; onBack:
       <section className={`view report ${phase === "stats" ? "show-stats" : ""}`} aria-label="Portfolio report">
         <div className="report-top">
           <button className="back-btn" onClick={onBack}>← BACK</button>
+          <Link href="/methodology" className="report-method-link">HOW IT WORKS</Link>
         </div>
 
         <div className="report-head">

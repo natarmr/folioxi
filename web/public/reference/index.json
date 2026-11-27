@@ -11,5 +11,10 @@
     "nav_history": 79475,
     "aliases": 154
   },
-  "bytes": 7780008
+  "bytes": 7780096,
+  "source_month": "2026-10",
+  "nav_asof": "2026-10-31",
+  "contract_version": "1.0",
+  "rules_version": "2026.11",
+  "generated_at": "2026-11-27T18:11:36Z"
 }

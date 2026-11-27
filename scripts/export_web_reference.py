@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_ROOT = ROOT / "data" / "curated"
 OUT_DIR = ROOT / "web" / "public" / "reference"
 DATASETS = ("fund_master", "plan_isins", "holdings", "ter", "nav_history", "aliases")
+RULES_VERSION = "2026.11"  # bump when scoring decisions change; methodology page follows
 
 
 def jsonable(value: Any) -> Any:
@@ -59,6 +60,7 @@ def export(month: str, data_root: Path) -> Path:
     # plain row objects the contract adapter expects.
     datasets: dict[str, dict[str, Any]] = {}
     counts: dict[str, int] = {}
+    nav_asof: str | None = None
     for name in DATASETS:
         path = month_dir / f"{name}.parquet"
         if not path.exists():
@@ -68,6 +70,8 @@ def export(month: str, data_root: Path) -> Path:
             {key: jsonable(value) for key, value in row.items()}
             for row in frame.to_dict(orient="records")
         ]
+        if name == "nav_history" and "date" in frame.columns and len(frame):
+            nav_asof = str(jsonable(frame["date"].max()))
         columns = list(frame.columns)
         datasets[name] = {
             "columns": columns,
@@ -75,9 +79,13 @@ def export(month: str, data_root: Path) -> Path:
         }
         counts[name] = len(rows)
 
+    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     bundle = {
         "month": month,
         "contract_version": manifest.get("contract_version", "1.0"),
+        "rules_version": RULES_VERSION,
+        "nav_asof": nav_asof,
+        "generated_at": generated_at,
         "benchmark": manifest.get("benchmark"),
         "source_month": manifest.get("source_month"),
         "row_counts": counts,
@@ -94,6 +102,11 @@ def export(month: str, data_root: Path) -> Path:
         "months": [month],
         "row_counts": counts,
         "bytes": latest.stat().st_size,
+        "source_month": manifest.get("source_month", month),
+        "nav_asof": nav_asof,
+        "contract_version": manifest.get("contract_version", "1.0"),
+        "rules_version": RULES_VERSION,
+        "generated_at": generated_at,
     }
     (OUT_DIR / "index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
     return latest

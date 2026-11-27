@@ -29,3 +29,19 @@ contract files directly.
   from NAV only; they have no `holdings` rows by design and are exempt from the
   holdings-coverage warning. Equity watchlist funds remain `is_equity=True` and
   require disclosure parsers before their holdings are complete.
+
+## 2026-11-27 — proposed (NOT applied; awaiting contract owner)
+
+- **1.x proposal — full-row validation.** `loader.validate_dataset` currently
+  iterates `rows[:2000]` (`src/fundface/contract/loader.py:67`), so field-level
+  pydantic checks (ranges, enums, nullability, dtypes) are not applied to rows at
+  index >= 2000, although column-presence and duplicate-PK checks cover the whole
+  frame. The committed 2026-10 manifest records 12,304 holdings and 79,475
+  nav_history rows, so the skipped tail is operative.
+- Proposed change: validate **every** row while retaining the documented schema,
+  units and keys (no breaking change). Performance can be preserved with a
+  vectorised/dtype pre-pass, but the contract must not silently accept a
+  field-invalid tail row. Add a regression test with a violation at index 2000.
+- This is a frozen-contract file, so the change is only proposed here. The
+  contract owner must apply it and bump the version before `loader.py` or the
+  fixtures change.
