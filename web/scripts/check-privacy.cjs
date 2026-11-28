@@ -37,15 +37,9 @@ for (const file of SCAN_DIRS.flatMap(filesIn)) {
   const source = readFileSync(file, "utf8");
   source.split(/\r?\n/).forEach((line, index) => {
     for (const [name, re] of FORBIDDEN) {
-      if (name === "server POST" && /\/export\//.test(source)) continue;
       if (re.test(line)) hits.push(`${path.relative(WEB, file)}:${index + 1} ${name}`);
     }
   });
-  // The only POST allowed is the user-triggered Result export; CAS upload or
-  // any other server write is still a hard failure.
-  if (/method\s*:\s*["']POST["']/i.test(source) && !/\/export\//.test(source)) {
-    hits.push(`${path.relative(WEB, file)}: server POST outside the /export/ download routes`);
-  }
 }
 
 if (existsSync(path.join(WEB, "app/api"))) {
@@ -59,4 +53,4 @@ if (hits.length) {
   console.error("Privacy gate FAILED:\n" + hits.join("\n"));
   process.exit(1);
 }
-console.log("Privacy gate passed: only /export/ POSTs, no persistence, no cookies, static assets present.");
+console.log("Privacy gate passed: no POSTs, no persistence, no cookies, static assets present.");

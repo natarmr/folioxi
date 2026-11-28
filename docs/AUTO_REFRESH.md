@@ -54,11 +54,7 @@ Add `--skip-pipeline` to re-export an already curated month.
    - Source: **Deploy from a branch**
    - Branch: **`web-bundle`**, folder **`/ (root)`**
    - Save.
-5. If you use the CARD PNG / REPORT PDF buttons on the deployed site, set a
-   repository variable `NEXT_PUBLIC_EXPORT_API_BASE` pointing at your export
-   service. Without it those two buttons POST to `http://127.0.0.1:8000` and
-   will fail from a hosted page. The card itself needs no backend.
-6. Open **Actions → refresh-reference → Run workflow** and watch the first run.
+5. Open **Actions → refresh-reference → Run workflow** and watch the first run.
    Check the uploaded artifact for `index.json` (`nav_asof`, `generated_at`)
    and confirm `web-bundle` was created. Your Pages URL should show the card.
 

@@ -5,7 +5,6 @@ import HoloPlayerCard from "./HoloPlayerCard";
 import DetailSheet from "./DetailSheet";
 import type { Result } from "@/lib/types";
 import { inr, pct } from "@/lib/format";
-import { downloadExport, type ExportKind } from "@/lib/export";
 import Link from "next/link";
 
 type Phase = "walkout" | "settled" | "stats";
@@ -13,21 +12,7 @@ type Phase = "walkout" | "settled" | "stats";
 export default function ReportView({ result, onBack }: { result: Result; onBack: () => void }) {
   const [phase, setPhase] = useState<Phase>("walkout");
   const [detailOpen, setDetailOpen] = useState(false);
-  const [exporting, setExporting] = useState<ExportKind | null>(null);
-  const [exportError, setExportError] = useState("");
   const closeDetail = useCallback(() => setDetailOpen(false), []);
-
-  const handleExport = async (kind: ExportKind) => {
-    setExportError("");
-    setExporting(kind);
-    try {
-      await downloadExport(result, kind);
-    } catch (e) {
-      setExportError(e instanceof Error ? e.message : "Download failed.");
-    } finally {
-      setExporting(null);
-    }
-  };
 
   // Card arrives large, shrinks to its resting size, then the surrounding
   // stats panels arrive. Prism mounts underneath from the first frame and
@@ -93,15 +78,8 @@ export default function ReportView({ result, onBack }: { result: Result; onBack:
             </div>
             <div className="actions">
               <div className="action-row">
-                <button className="action" type="button" onClick={() => void handleExport("card")} disabled={exporting !== null}>
-                  {exporting === "card" ? "…" : "CARD PNG"}
-                </button>
-                <button className="action" type="button" onClick={() => void handleExport("report")} disabled={exporting !== null}>
-                  {exporting === "report" ? "…" : "REPORT PDF"}
-                </button>
-                <button className="action small" type="button" title="Back to intake" onClick={onBack}>↩</button>
+                <button className="action small" type="button" title="Back to intake" onClick={onBack}>↩ BACK TO INTAKE</button>
               </div>
-              {exportError && <p className="export-error" role="alert">{exportError}</p>}
             </div>
           </div>
 

@@ -194,8 +194,8 @@ to every card field.
 **Reference bundle compacted:** `scripts/export_web_reference.py` now writes a
 columnar `latest.json` (7.8 MB, down from 15.3 MB), expanded client-side by
 `web/lib/reference.ts`. `web/scripts/check-privacy.cjs` now rejects any server POST in the product
-source except the separate workstream's dev-only `/export/*` download routes
-(which the intake page never calls). Next.js was upgraded to
+source. The download buttons and the `/export/*` client code were removed; the
+site is 100% static. Next.js was upgraded to
 16.4.6; `npm audit` reports 0 vulnerabilities.
 
 **Server path removed:** `web/app/api/analyze/route.ts` is deleted; the intake
