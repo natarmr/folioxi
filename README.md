@@ -6,13 +6,14 @@
 
 **your mutual fund portfolio, rated out of 99** 🃏
 
-![Turn any CAS into a player card, scored locally, self-hostable anywhere](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=800&color=39D353&center=true&vCenter=true&width=680&height=42&lines=Turn+any+CAS+into+a+player+card.;Six+stats+from+your+real+holdings.;No+upload.+No+account.+Just+your+browser.)
+![Turn any CAS into a player card, scored live in your browser, no upload required](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=800&color=39D353&center=true&vCenter=true&width=680&height=42&lines=Turn+any+CAS+into+a+player+card.;Six+stats+from+your+real+holdings.;Live+at+folioxi.ramratan.in.;No+upload.+No+account.+Just+your+browser.)
 
 <br/>
 
+[![Live site](https://img.shields.io/badge/LIVE-folioxi.ramratan.in-39D353?style=for-the-badge)](https://folioxi.ramratan.in/)
 [![Card design preview](https://img.shields.io/badge/CARD-preview-F3D688?style=for-the-badge)](web/card-preview.html)
 
-[Design preview](web/card-preview.html) · [Methodology & scoring rules](docs/SCORING.md)
+[Open FolioXI](https://folioxi.ramratan.in/) · [Design preview](web/card-preview.html) · [Methodology & scoring rules](docs/SCORING.md)
 
 </div>
 
@@ -20,20 +21,20 @@
 
 ## 🃏 Try it
 
-There is no hosted service — FolioXI runs on your machine. Pick up a CAS
-statement (the consolidated statement your AMC/CAMS emails you), drop it into
-the browser, and get a card. The PDF is read and parsed locally; nothing is
-uploaded and nothing is stored.
+Open **[folioxi.ramratan.in](https://folioxi.ramratan.in/)**, drop in a CAS
+statement (the consolidated statement your AMC/CAMS emails you), enter the CAS
+password, and get a card. The PDF is read and parsed in your browser — it is
+never uploaded, and nothing is stored. No account, no login.
+
+The **SCOUT SAMPLE** button renders a synthetic, PII-free card without a PDF.
+
+To run the same app locally:
 
 ```powershell
 cd web
 npm install
 npm run dev          # http://127.0.0.1:3000
 ```
-
-The **SCOUT SAMPLE** button renders a synthetic, PII-free card without a PDF.
-For the full methodology — including what we *cannot* calculate — read
-[docs/SCORING.md](docs/SCORING.md).
 
 |  |  |
 | --- | --- |
@@ -42,26 +43,26 @@ For the full methodology — including what we *cannot* calculate — read
 | `scripts/analyze_cas_reports.py` | local Python oracle and PII-scanned Markdown/JSON reports |
 | `data/curated/<month>/` | frozen public contract datasets that feed the scoring |
 
-## ⚙️ How the scouting works
+## ⚙️ How the scoring works
 
 Six signals from a CAS statement and public fund disclosures, each mapped to a
 card stat. No surveys, no self-reporting, no broker login — just your holdings,
 your dated cash flows, and the funds' published data.
 
-|  | Stat | Scouted from |
+|  | Stat | Computed from |
 | --- | --- | --- |
 | **DIV** | Diversification | Overlap between your funds and duplicated stock exposures (matched by ISIN) |
-| **RET** | Returns | Your money-weighted return (XIRR) against the same cash flows replayed into a Nifty 50 index fund |
-| **FEE** | Fees | Value-weighted **Total TER** of the plans you actually hold |
+| **RET** | Return vs benchmark | Your money-weighted return (XIRR) against the same cash flows replayed into a Nifty 50 index fund |
+| **FEE** | Annual fee drag | Value-weighted **Total TER** of the plans you actually hold |
 | **CON** | Concentration | Top-10 stock exposure and largest sector bucket |
 | **DSC** | SIP discipline | How consistently and regularly your recurring purchases actually happened |
-| **RSK** | Risk | Annualised volatility of today's basket valued on 365 days of NAV history |
+| **RSK** | Risk / volatility | Annualised volatility of today's basket valued on 365 days of NAV history |
 
 Every stat is an integer **0–99 where higher is healthier**, and a stat can be
 `null` when the data for it does not exist. We say so and name the smallest data
-addition instead of inventing a proxy — a holdings-only CDSL/NSDL statement
-leaves RET and DSC blank, for example. These are portfolio-health signals, not
-buy/sell advice.
+addition instead of inventing a proxy. A holdings-only CDSL/NSDL statement, for
+example, leaves RET blank and scores DSC as 0 because it has no dated SIP tape.
+These are portfolio-health signals, not buy/sell advice.
 
 Your **overall** is the headline. The weights are fixed:
 
@@ -73,34 +74,23 @@ overall = round( (0.15·DIV + 0.20·RET + 0.15·FEE + 0.15·CON + 0.15·DSC + 0.
 Missing stats are dropped and the remaining weights are renormalised; the card
 tells you how many of the six made it into the rating.
 
-Every card walks out in a finish:
+### The card's finish
+
+The UI assigns the card's finish from the overall band:
 
 <div align="center">
 
-![Bronze](https://img.shields.io/badge/BRONZE-0--39-CD7F32?style=flat-square&labelColor=2A1A0C)
-![Silver](https://img.shields.io/badge/SILVER-40--59-AAB2BD?style=flat-square&labelColor=262B33)
-![Gold](https://img.shields.io/badge/GOLD-60--79-E6B422?style=flat-square&labelColor=3A2806)
-![Icon](https://img.shields.io/badge/ICON-80--99-F3D688?style=flat-square&labelColor=2A145)
+![Silver](https://img.shields.io/badge/SILVER-below_60-AAB2BD?style=flat-square&labelColor=262B33)
+![Gold](https://img.shields.io/badge/GOLD-60--69-E6B422?style=flat-square&labelColor=3A2806)
+![Crimson](https://img.shields.io/badge/CRIMSON-70--79-D41111?style=flat-square&labelColor=2A0A0A)
+![Icon](https://img.shields.io/badge/ICON-80--90-F3D688?style=flat-square&labelColor=2A145)
+![Blue](https://img.shields.io/badge/BLUE-91%2B-1E78D6?style=flat-square&labelColor=0A1A3A)
 
 </div>
 
-Your **archetype** is read from the shape of your stats, not from a quiz:
-
-| Archetype | Earned when |
-| --- | --- |
-| **The All-Rounder** | All six stats present, all ≥ 60, overall ≥ 75 |
-| **The Overlapper** | DIV < 40 and at least 3 funds |
-| **Index Hugger** | At least half your mapped schemes are index funds |
-| **The Rollercoaster** | RSK < 40 |
-| **The Concentrator** | CON < 40 |
-| **The Fee Payer** | FEE < 60 |
-| **The Underperformer** | RET < 40 |
-| **SIP Machine** | DSC ≥ 85 |
-| **The Mixed Bag** | Anything else |
-
-### The rulebook
-
-The exact formulas, thresholds and judgment calls live in
+The card also carries an archetype label read from the shape of your scores — a
+description, not a recommendation. The full rulebook, every formula and the
+glossary are on the site's `/methodology` page and in
 [docs/SCORING.md](docs/SCORING.md). A few worth knowing up front:
 
 - **DIV is neutral for a single fund (60)** — overlap needs two funds to mean
@@ -112,8 +102,8 @@ The exact formulas, thresholds and judgment calls live in
   analytic, but it does not set the stat.
 - **RSK holds today's units constant** — it is the volatility of your current
   basket, not the risk of your historical account. The card says so.
-- **Zero open holdings** give blank stats and `No Open Holdings`, never a
-  flattering bronze rating.
+- **Zero open holdings** show blank stats, `No Open Holdings` and an overall of
+  0 rather than a made-up score.
 
 ## 🔒 Privacy, by construction
 
@@ -125,12 +115,12 @@ The exact formulas, thresholds and judgment calls live in
   investor name, PAN, email, phone and folio never do.
 - `safeResult()` runs a PII gate before paint — a hit refuses to render. The
   Python reporter applies the same rule before writing any file.
-- `npm run check:privacy` fails the build if a PDF-upload POST, storage API,
-  cookie access or telemetry beacon reappears in the web app.
+- Run `npm run check:privacy` in `web/`; it exits non-zero if a POST path,
+  storage API, cookie access or telemetry beacon reappears in the web app.
 
 ## 🧱 Under the hood
 
-**Browser card:** Next.js · TypeScript · pdf.js · HTML canvas foil rendering
+**Browser card:** Next.js · TypeScript · pdf.js · WebGL/canvas foil rendering
 **Python oracle:** `fundface.engine` · pandas · pyarrow · casparser · pytest
 **Data:** frozen v1 contract, monthly pipeline over five target AMCs, public
 AMFI disclosures and NAV history. No personal CAS data is ever fetched or
@@ -144,7 +134,7 @@ uv run pipeline run --month 2026-10
 
 For the real curated bundle, set `DATA_ROOT` to the **month parent** directory
 (`data/curated`), never to a month itself. See [web/README.md](web/README.md)
-and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the rest.
+and [docs/AUTO_REFRESH.md](docs/AUTO_REFRESH.md) for the rest.
 
 ## 📚 Docs
 
@@ -157,8 +147,7 @@ and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the rest.
 - [Decisions](docs/DECISIONS.md) — running decision log
 - [Scoring](docs/SCORING.md) / [Engine](docs/ENGINE.md) — stats and API
 - [Deployment](docs/DEPLOYMENT.md) — static card, data refresh, CI caveats
-- [Automatic refresh](docs/AUTO_REFRESH.md) — daily GitHub Actions job and the one-time GitHub/Pages setup
-- The site is 100% static: no backend, no download buttons, no laptop required.
+- [Automatic refresh](docs/AUTO_REFRESH.md) — daily GitHub Actions job and the one-time Pages setup
 - [EDA report](docs/EDA_REPORT.md) — findings from the data exploration
 - [Devlog](devlog/README.md) — build notes, written as I go
 
@@ -166,6 +155,6 @@ and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the rest.
 
 **Built with** Next.js · TypeScript · pdf.js · Python · pandas
 
-[Local by default](web/README.md) · no hosted service yet — self-host it today
+[Live site](https://folioxi.ramratan.in/) · [Local setup](web/README.md)
 
 </div>
