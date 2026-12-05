@@ -1,0 +1,20 @@
+{
+  "latest": "latest.json",
+  "months": [
+    "2026-11"
+  ],
+  "row_counts": {
+    "fund_master": 159,
+    "plan_isins": 872,
+    "holdings": 3695,
+    "ter": 318,
+    "nav_history": 9035,
+    "aliases": 36
+  },
+  "bytes": 1363209,
+  "source_month": "2026-11",
+  "nav_asof": "2026-11-30",
+  "contract_version": "1.0",
+  "rules_version": "2026.11",
+  "generated_at": "2026-12-05T12:17:52Z"
+}
