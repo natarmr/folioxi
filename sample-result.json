@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.1",
+  "as_of": "2026-11-22",
+  "source": "manual",
+  "n_schemes": 4,
+  "unmapped_schemes": [],
+  "stats": {
+    "DIV": 70,
+    "RET": 99,
+    "FEE": 66,
+    "CON": 67,
+    "DSC": 92,
+    "RSK": 99
+  },
+  "overall": 84,
+  "tier": "icon",
+  "archetype": "The All-Rounder",
+  "composition": "mixed",
+  "stat_labels": {
+    "DIV": "Diversification (overlap)",
+    "RET": "Return vs benchmark",
+    "FEE": "Annual fee drag",
+    "CON": "Concentration",
+    "DSC": "SIP discipline",
+    "RSK": "Current-basket volatility (constant weights, not your historical risk)"
+  },
+  "analytics": {
+    "xirr": {
+      "rate": 0.18119202703237536,
+      "npv_at_rate": -0.00006828299956396222,
+      "iterations": 25,
+      "span_days": 372,
+      "reason": null,
+      "notes": []
+    },
+    "benchmark": {
+      "benchmark_xirr": {
+        "rate": 0.0706644743680954,
+        "npv_at_rate": -0.000058890269428957254,
+        "iterations": 25,
+        "span_days": 372,
+        "reason": null,
+        "notes": []
+      },
+      "terminal_value": 49889.18011394772,
+      "units_tracked": 474.8804223444736,
+      "notes": []
+    },
+    "excess_return": 0.11052755266427995,
+    "overlap": {
+      "pairs": [
+        {
+          "scheme_a": "FUND_A",
+          "scheme_b": "FUND_C",
+          "overlap": 0.0
+        },
+        {
+          "scheme_a": "FUND_A",
+          "scheme_b": "FUND_D",
+          "overlap": 0.0
+        },
+        {
+          "scheme_a": "FUND_A",
+          "scheme_b": "FUND_E",
+          "overlap": 0.0
+        },
+        {
+          "scheme_a": "FUND_C",
+          "scheme_b": "FUND_D",
+          "overlap": 0.3733456489241808
+        },
+        {
+          "scheme_a": "FUND_C",
+          "scheme_b": "FUND_E",
+          "overlap": 0.0
+        },
+        {
+          "scheme_a": "FUND_D",
+          "scheme_b": "FUND_E",
+          "overlap": 0.15152425910349548
+        }
+      ],
+      "n_funds": 4,
+      "mean_pairwise": 0.08747831800461271,
+      "max_pairwise": 0.3733456489241808,
+      "duplicated_share": 0.5041907314429331,
+      "top_duplicated": [
+        {
+          "isin": "INE031A0130",
+          "name": "Stock 31",
+          "industry": "Materials",
+          "exposure": 0.060621768356251146,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE043A0142",
+          "name": "Stock 43",
+          "industry": "Healthcare",
+          "exposure": 0.056958202430624306,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE032A0131",
+          "name": "Stock 32",
+          "industry": "Construction",
+          "exposure": 0.03956253026413481,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE044A0143",
+          "name": "Stock 44",
+          "industry": "Automobile",
+          "exposure": 0.03639652132680914,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE033A0132",
+          "name": "Stock 33",
+          "industry": "Financials",
+          "exposure": 0.031011516314387,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE045A0144",
+          "name": "Stock 45",
+          "industry": "Consumer Goods",
+          "exposure": 0.028294962749586018,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE034A0133",
+          "name": "Stock 34",
+          "industry": "Information Technology",
+          "exposure": 0.026102185291458038,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE046A0145",
+          "name": "Stock 46",
+          "industry": "Energy",
+          "exposure": 0.02375299045127926,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE035A0134",
+          "name": "Stock 35",
+          "industry": "Healthcare",
+          "exposure": 0.022818438541402315,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE047A0146",
+          "name": "Stock 47",
+          "industry": "Materials",
+          "exposure": 0.020768064953625286,
+          "fund_count": 2,
+          "is_foreign": false
+        }
+      ],
+      "total_exposure": 0.9499999999999997,
+      "equity_coverage": 0.9499999999999997,
+      "notes": []
+    },
+    "fees": {
+      "rows": [
+        {
+          "scheme_id": "FUND_A",
+          "plan": "Direct",
+          "value": 12903.225806451614,
+          "ter": 0.01,
+          "annual_cost_inr": 129.03225806451613
+        },
+        {
+          "scheme_id": "FUND_C",
+          "plan": "Direct",
+          "value": 13161.290322580646,
+          "ter": 0.012,
+          "annual_cost_inr": 157.93548387096774
+        },
+        {
+          "scheme_id": "FUND_D",
+          "plan": "Direct",
+          "value": 13290.322580645161,
+          "ter": 0.014,
+          "annual_cost_inr": 186.06451612903226
+        },
+        {
+          "scheme_id": "FUND_E",
+          "plan": "Direct",
+          "value": 13419.354838709678,
+          "ter": 0.017,
+          "annual_cost_inr": 228.12903225806454
+        }
+      ],
+      "total_value": 52774.19354838709,
+      "weighted_ter": 0.013286063569682155,
+      "annual_cost_inr": 701.1612903225807,
+      "benchmark_ter": 0.006,
+      "excess_ter": 0.0072860635696821545,
+      "excess_cost_inr": 384.51612903225816,
+      "projection": {
+        "10y_cost_no_return": 6606.919953949,
+        "20y_cost_no_return": 12386.704743098495,
+        "10y_benchmark_cost_no_return": 3082.3110663255748,
+        "20y_benchmark_cost_no_return": 5984.5977519681555
+      },
+      "notes": []
+    },
+    "concentration": {
+      "top10_share": 0.4203425750519214,
+      "top10_stocks": [
+        {
+          "isin": "INE031A0130",
+          "name": "Stock 31",
+          "industry": "Materials",
+          "exposure": 0.060621768356251146,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE043A0142",
+          "name": "Stock 43",
+          "industry": "Healthcare",
+          "exposure": 0.056958202430624306,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE025A0124",
+          "name": "Stock 25",
+          "industry": "Financials",
+          "exposure": 0.04880303876424572,
+          "fund_count": 1,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE001A0100",
+          "name": "Stock 01",
+          "industry": "Financials",
+          "exposure": 0.04255626033573172,
+          "fund_count": 1,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE032A0131",
+          "name": "Stock 32",
+          "industry": "Construction",
+          "exposure": 0.03956253026413481,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE044A0143",
+          "name": "Stock 44",
+          "industry": "Automobile",
+          "exposure": 0.03639652132680914,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE033A0132",
+          "name": "Stock 33",
+          "industry": "Financials",
+          "exposure": 0.031011516314387,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE026A0125",
+          "name": "Stock 26",
+          "industry": "Information Technology",
+          "exposure": 0.029018460466097306,
+          "fund_count": 1,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE045A0144",
+          "name": "Stock 45",
+          "industry": "Consumer Goods",
+          "exposure": 0.028294962749586018,
+          "fund_count": 2,
+          "is_foreign": false
+        },
+        {
+          "isin": "INE034A0133",
+          "name": "Stock 34",
+          "industry": "Information Technology",
+          "exposure": 0.026102185291458038,
+          "fund_count": 2,
+          "is_foreign": false
+        }
+      ],
+      "sectors": [
+        {
+          "sector": "Financials",
+          "exposure": 0.17655074890136035
+        },
+        {
+          "sector": "Healthcare",
+          "exposure": 0.15457627557505876
+        },
+        {
+          "sector": "Information Technology",
+          "exposure": 0.13548913439599572
+        },
+        {
+          "sector": "Materials",
+          "exposure": 0.13059912199575846
+        },
+        {
+          "sector": "Automobile",
+          "exposure": 0.11481079291427879
+        },
+        {
+          "sector": "Construction",
+          "exposure": 0.10327516025868178
+        },
+        {
+          "sector": "Consumer Goods",
+          "exposure": 0.09788405406084777
+        },
+        {
+          "sector": "Energy",
+          "exposure": 0.08681471189801854
+        }
+      ],
+      "foreign_share": 0.012250128509745044,
+      "hhi": 0.02787655037318261,
+      "total_exposure": 0.9499999999999997,
+      "notes": []
+    },
+    "discipline": {
+      "sip_count": 48,
+      "active_months": 12,
+      "span_months": 13,
+      "continuity": 0.9230769230769231,
+      "regularity": 0.9419439538033972,
+      "notes": [
+        "Some calendar months in the SIP window had no purchase."
+      ]
+    },
+    "volatility": {
+      "annualized_vol": 0.08651862275933964,
+      "daily_obs": 259,
+      "coverage": 1.0,
+      "window_days": 365,
+      "notes": []
+    }
+  },
+  "warnings": [
+    "Some calendar months in the SIP window had no purchase."
+  ],
+  "data_needs": []
+}
